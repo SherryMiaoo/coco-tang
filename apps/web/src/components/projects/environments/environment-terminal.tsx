@@ -84,10 +84,10 @@ export function EnvironmentTerminal({
 				"'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
 			theme: {
 				background: "#00000000",
-				// The app's own lime accent (--palm, index.css) as the cursor —
-				// the one place inside a live shell session where that accent
-				// can mean something concrete: this cursor is live right now.
-				cursor: "#9ed957",
+				// The app's own accent (--palm, index.css) as the cursor — the
+				// one place inside a live shell session where that accent can
+				// mean something concrete: this cursor is live right now.
+				cursor: "#4e83fd",
 				cursorAccent: "#0d1117",
 			},
 		});
@@ -249,8 +249,8 @@ export function EnvironmentTerminal({
 						</span>
 					)}
 					{state === "connected" && (
-						<span className="flex items-center gap-1.5 font-medium text-[#9ed957]">
-							<span className="size-1.5 rounded-full bg-[#9ed957] animate-pulse" />
+						<span className="flex items-center gap-1.5 font-medium text-[#3370ff]">
+							<span className="size-1.5 rounded-full bg-[#3370ff] animate-pulse" />
 							{t("environments.detail.terminal.connected")}
 						</span>
 					)}
