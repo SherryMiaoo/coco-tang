@@ -93,15 +93,15 @@ function ChangePasswordPage() {
 								<div className="mb-10 flex items-center gap-3">
 									<div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/6 shadow-sm shadow-black/40">
 										<img
-											src="/paca-logo-dark.svg"
+											src="/tang-logo.png"
 											alt={t("brand.logoAlt")}
-											width={127}
-											height={175}
-											className="h-auto w-5 brightness-0 invert"
+											width={256}
+											height={256}
+											className="size-9 object-cover"
 										/>
 									</div>
 									<span className="text-xl font-bold tracking-tight text-white">
-										paca
+										Tang
 									</span>
 								</div>
 
@@ -156,7 +156,7 @@ function ChangePasswordPage() {
 										<KeyRound className="size-3.5 text-(--lagoon)" />
 									</div>
 									<span className="text-sm font-bold tracking-tight text-(--sea-ink)">
-										paca
+										Tang
 									</span>
 								</div>
 

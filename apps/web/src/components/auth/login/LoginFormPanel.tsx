@@ -55,7 +55,7 @@ export function LoginFormPanel({
 	});
 	const branding = useBranding();
 	const logoUrl = branding?.logo_thumb_url ?? branding?.logo_url;
-	const logoSrc = logoUrl ?? "/paca-logo.svg";
+	const logoSrc = logoUrl ?? "/tang-logo.png";
 	const brandName = branding?.brand_name;
 
 	const rememberMeField = (
@@ -99,12 +99,12 @@ export function LoginFormPanel({
 					<img
 						src={logoSrc}
 						alt={t("brand.logoAlt")}
-						width={127}
-						height={175}
-						className="h-auto w-8"
+						width={256}
+						height={256}
+						className="size-8 rounded object-contain"
 					/>
 					<span className="text-base font-bold tracking-tight text-(--sea-ink)">
-						{brandName ?? "paca"}
+						{brandName ?? "Tang"}
 					</span>
 				</div>
 

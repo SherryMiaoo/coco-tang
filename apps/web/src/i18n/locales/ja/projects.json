@@ -236,11 +236,11 @@
 			},
 			"connections": {
 				"title": "接続",
-				"description": "Paca がリポジトリにアクセスするために使う GitHub アプリとアクセストークンです。プロジェクトには異なる組織の接続を複数持てます。各接続は、すべてのプロジェクトで共有するか、このプロジェクトに限定されます。",
+				"description": "Tang がリポジトリにアクセスするために使う GitHub アプリとアクセストークンです。プロジェクトには異なる組織の接続を複数持てます。各接続は、すべてのプロジェクトで共有するか、このプロジェクトに限定されます。",
 				"add": "{{provider}} を追加",
 				"empty": {
 					"title": "接続はまだありません",
-					"description": "Paca がリポジトリにアクセスできるよう接続を追加してください。アプリを使うか、プラットフォームにアプリがない場合はアクセストークンを貼り付けます。",
+					"description": "Tang がリポジトリにアクセスできるよう接続を追加してください。アプリを使うか、プラットフォームにアプリがない場合はアクセストークンを貼り付けます。",
 					"noPermission": "Git 接続を管理できる人に追加を依頼してください。"
 				},
 				"scope": {
@@ -252,11 +252,11 @@
 				"remove": "削除"
 			},
 			"webhook": {
-				"title": "このリポジトリのイベントが Paca に届いていません",
-				"description": "Paca はこの接続を通じてこのリポジトリに Webhook を登録できませんでした。",
+				"title": "このリポジトリのイベントが Tang に届いていません",
+				"description": "Tang はこの接続を通じてこのリポジトリに Webhook を登録できませんでした。",
 				"permissionHint": "最も多い原因は、トークンに Webhook を管理する権限がないことです（GitLab は Maintainer ロール、GitHub は Webhooks 権限）。トークンにその権限を付与して（GitLab では Maintainer ロールの新しいトークンを作成し、接続として追加）、再試行してください。",
 				"retry": "再試行",
-				"descriptionNotTried": "Paca はまだこのリポジトリに Webhook を登録していません(たとえば、以前のバージョンのプラグインから引き継がれたリポジトリです)。登録すると、イベントの受信が始まります。",
+				"descriptionNotTried": "Tang はまだこのリポジトリに Webhook を登録していません(たとえば、以前のバージョンのプラグインから引き継がれたリポジトリです)。登録すると、イベントの受信が始まります。",
 				"register": "Webhook を登録",
 				"failed": "Webhook をまだ登録できませんでした。"
 			},
@@ -284,7 +284,7 @@
 			"projectRoleHint": "このプロジェクト内でエージェントが読み取り・変更できる範囲を制御します。",
 			"agentTypeLabel": "エージェントタイプ",
 			"agentTypeLLM": "LLM（APIキー）",
-			"agentTypeLLMHint": "Pacaがモデル API を直接呼び出し、Paca をホストしているサーバー上のサンドボックス化されたコンテナでエージェントを実行します。",
+			"agentTypeLLMHint": "Pacaがモデル API を直接呼び出し、Tang をホストしているサーバー上のサンドボックス化されたコンテナでエージェントを実行します。",
 			"agentTypeACP": "ACP（ローカルCLI）",
 			"agentTypeACPHint": "自分で実行するコーディングCLI（Claude Code、Codex、Gemini CLI、またはカスタムACPサーバー）に処理を委任します。",
 			"agentTypeProviderCLI": "プロバイダーCLI",
@@ -549,8 +549,8 @@
 				},
 				"system": {
 					"title": "システム MCP サーバー",
-					"description": "Paca がすべてのエージェントに提供します。編集はできません。",
-					"pacaDetail": "Paca 組み込みツール（プロジェクト、タスク、ドキュメント）"
+					"description": "Tang がすべてのエージェントに提供します。編集はできません。",
+					"pacaDetail": "Tang 組み込みツール（プロジェクト、タスク、ドキュメント）"
 				}
 			},
 			"envVars": {
@@ -601,7 +601,7 @@
 				},
 				"system": {
 					"title": "システムスキル",
-					"description": "Paca に同梱され、すべてのエージェントで利用できます。編集はできません。"
+					"description": "Tang に同梱され、すべてのエージェントで利用できます。編集はできません。"
 				}
 			},
 			"activity": {
@@ -2114,7 +2114,7 @@
 			}
 		},
 		"comments": {
-			"empty": "コメントはまだありません。Paca ブラウザ拡張機能をインストールすると、このポートフォワードのプレビューの要素に直接コメントできます。",
+			"empty": "コメントはまだありません。Tang ブラウザ拡張機能をインストールすると、このポートフォワードのプレビューの要素に直接コメントできます。",
 			"status": {
 				"open": "未解決",
 				"resolved": "解決済み"

@@ -41,19 +41,17 @@ export function BrandPanel() {
 				<div className="mb-8 flex items-center gap-3">
 					<div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/6 shadow-sm shadow-black/40">
 						<img
-							src={logoUrl ?? "/paca-logo-dark.svg"}
+							src={logoUrl ?? "/tang-logo.png"}
 							alt={t("brand.logoAlt")}
-							width={127}
-							height={175}
+							width={256}
+							height={256}
 							className={
-								logoUrl
-									? "h-auto w-5 object-contain"
-									: "h-auto w-5 brightness-0 invert"
+								logoUrl ? "h-auto w-5 object-contain" : "size-9 object-cover"
 							}
 						/>
 					</div>
 					<span className="text-xl font-bold tracking-tight text-white">
-						{brandName ?? "paca"}
+						{brandName ?? "Tang"}
 					</span>
 					{brandName ? null : (
 						<span className="rounded-full border border-white/20 bg-white/8 px-2 py-0.5 text-xs font-semibold uppercase tracking-widest text-white/60">

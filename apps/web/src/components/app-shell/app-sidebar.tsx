@@ -1244,12 +1244,11 @@ function ProjectSwitcher({
 		isLoadingMore: isFetchingNextPage,
 		onLoadMore: () => void fetchNextPage(),
 	});
-	const { resolvedMode } = useThemeMode();
 	const branding = useBranding();
 	// Outside a project the switcher stands for the workspace, under its brand.
 	const label = currentProjectId
 		? (currentProject?.name ?? t("projectSwitcher.projects"))
-		: (branding?.brand_name ?? "paca");
+		: (branding?.brand_name ?? "Tang");
 
 	const { data: user } = useQuery(currentUserQueryOptions);
 
@@ -1265,9 +1264,7 @@ function ProjectSwitcher({
 			) : (
 				<img
 					src={
-						branding?.logo_thumb_url ??
-						branding?.logo_url ??
-						(resolvedMode === "dark" ? "/paca-logo-dark.svg" : "/paca-logo.svg")
+						branding?.logo_thumb_url ?? branding?.logo_url ?? "/tang-logo.png"
 					}
 					alt={t("brand.logoAlt")}
 					className="size-8 shrink-0"

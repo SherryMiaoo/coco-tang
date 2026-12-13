@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Actualización disponible",
-			"upstream": "Paca lanzó la versión {{version}}.",
+			"upstream": "Tang lanzó la versión {{version}}.",
 			"fork": "Tu versión {{version}} está disponible.",
 			"current": "Estás en la {{version}}.",
 			"viewRelease": "Ver versión",
@@ -150,7 +150,7 @@
 		"gettingStarted": {
 			"title": "Primeros pasos",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Completa estos pasos para aprovechar todo el potencial de Paca.",
+			"subtitle": "Completa estos pasos para aprovechar todo el potencial de Tang.",
 			"steps": {
 				"createProject": {
 					"title": "Crea tu primer proyecto",
@@ -186,7 +186,7 @@
 			}
 		},
 		"about": {
-			"title": "Cómo funciona Paca",
+			"title": "Cómo funciona Tang",
 			"descriptionLead": "Combina la creatividad humana con la velocidad de la IA en un tablero scrumban compartido. Las tareas fluyen a través del ciclo",
 			"workflow": "Planificar → Actuar → Verificar → Adaptar",
 			"descriptionTrail": "con total transparencia sobre quién — humano o IA — hizo qué.",

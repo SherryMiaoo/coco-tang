@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Atualização disponível",
-			"upstream": "O Paca lançou a versão {{version}}.",
+			"upstream": "O Tang lançou a versão {{version}}.",
 			"fork": "Sua versão {{version}} está disponível.",
 			"current": "Você está na {{version}}.",
 			"viewRelease": "Ver release",
@@ -150,7 +150,7 @@
 		"gettingStarted": {
 			"title": "Comece agora",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Complete estas etapas para desbloquear todo o poder do Paca.",
+			"subtitle": "Complete estas etapas para desbloquear todo o poder do Tang.",
 			"steps": {
 				"createProject": {
 					"title": "Crie seu primeiro projeto",
@@ -186,7 +186,7 @@
 			}
 		},
 		"about": {
-			"title": "Como o Paca funciona",
+			"title": "Como o Tang funciona",
 			"descriptionLead": "Combine a criatividade humana com a velocidade da IA em um quadro scrumban compartilhado. As tarefas fluem por",
 			"workflow": "Planejar → Agir → Verificar → Adaptar",
 			"descriptionTrail": "com total transparência sobre quem — humano ou IA — fez o quê.",

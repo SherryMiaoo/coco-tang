@@ -236,11 +236,11 @@
 			},
 			"connections": {
 				"title": "Conexiones",
-				"description": "Las aplicaciones de GitHub y los tokens de acceso que Paca usa para llegar a sus repositorios. Un proyecto puede tener varios, de distintas organizaciones; cada uno es compartido por todos los proyectos o limitado a este.",
+				"description": "Las aplicaciones de GitHub y los tokens de acceso que Tang usa para llegar a sus repositorios. Un proyecto puede tener varios, de distintas organizaciones; cada uno es compartido por todos los proyectos o limitado a este.",
 				"add": "Añadir {{provider}}",
 				"empty": {
 					"title": "Aún no hay conexiones",
-					"description": "Añada una conexión para que Paca pueda llegar a sus repositorios. Use una aplicación, o pegue un token de acceso si su plataforma no tiene aplicaciones.",
+					"description": "Añada una conexión para que Tang pueda llegar a sus repositorios. Use una aplicación, o pegue un token de acceso si su plataforma no tiene aplicaciones.",
 					"noPermission": "Pida a alguien que pueda gestionar conexiones Git que añada una."
 				},
 				"scope": {
@@ -252,11 +252,11 @@
 				"remove": "Quitar"
 			},
 			"webhook": {
-				"title": "Los eventos de este repositorio no llegan a Paca",
-				"description": "Paca no pudo registrar un webhook en este repositorio mediante esta conexión.",
+				"title": "Los eventos de este repositorio no llegan a Tang",
+				"description": "Tang no pudo registrar un webhook en este repositorio mediante esta conexión.",
 				"permissionHint": "La causa más habitual es un token sin permiso para gestionar webhooks (el rol Maintainer en GitLab, el permiso Webhooks en GitHub). Dé ese permiso al token (en GitLab, cree un token nuevo con el rol Maintainer y añádalo como conexión) y vuelva a intentarlo.",
 				"retry": "Reintentar",
-				"descriptionNotTried": "Paca todavía no ha registrado un webhook en este repositorio (por ejemplo, se trasladó desde una versión anterior del plugin). Regístralo para empezar a recibir eventos.",
+				"descriptionNotTried": "Tang todavía no ha registrado un webhook en este repositorio (por ejemplo, se trasladó desde una versión anterior del plugin). Regístralo para empezar a recibir eventos.",
 				"register": "Registrar webhook",
 				"failed": "Todavía no se pudo registrar el webhook."
 			},
@@ -284,11 +284,11 @@
 			"projectRoleHint": "Controla lo que el agente puede leer y modificar en este proyecto.",
 			"agentTypeLabel": "Tipo de agente",
 			"agentTypeLLM": "LLM (clave de API)",
-			"agentTypeLLMHint": "Paca llama directamente a la API de un modelo y ejecuta el agente en un contenedor aislado en el servidor donde está alojado Paca.",
+			"agentTypeLLMHint": "Tang llama directamente a la API de un modelo y ejecuta el agente en un contenedor aislado en el servidor donde está alojado Tang.",
 			"agentTypeACP": "ACP (CLI local)",
 			"agentTypeACPHint": "Delega en una CLI de código que tú mismo ejecutas — Claude Code, Codex, Gemini CLI o un servidor ACP personalizado.",
 			"agentTypeProviderCLI": "CLI de proveedor",
-			"agentTypeProviderCLIHint": "Ejecuta Claude Code, Codex, Cursor o Gemini CLI en un entorno estático alojado por Paca, controlado de la misma forma que un agente LLM.",
+			"agentTypeProviderCLIHint": "Ejecuta Claude Code, Codex, Cursor o Gemini CLI en un entorno estático alojado por Tang, controlado de la misma forma que un agente LLM.",
 			"agentTypeProviderCLIGlobalDisabledHint": "Solo disponible para agentes de proyecto. Créalo desde la página de Agentes de un proyecto.",
 			"modelSection": "Modelo",
 			"providerLabel": "Proveedor",
@@ -311,7 +311,7 @@
 			"acpCommandLabel": "Comando",
 			"acpCommandPlaceholder": "npx -y my-acp-server",
 			"acpCommandHint": "Comando separado por espacios usado para iniciar tu servidor ACP.",
-			"acpGuidance": "Las herramientas, servidores MCP y skills no se configuran aquí — provienen de la configuración local de tu cliente ACP, que se ejecuta con tus propias credenciales de git/gh (clonar, hacer push y abrir PRs funcionan de forma nativa). Después de crear este agente, te guiaremos para conectar el bridge local, instalar la skill de Paca y configurar el servidor MCP.",
+			"acpGuidance": "Las herramientas, servidores MCP y skills no se configuran aquí — provienen de la configuración local de tu cliente ACP, que se ejecuta con tus propias credenciales de git/gh (clonar, hacer push y abrir PRs funcionan de forma nativa). Después de crear este agente, te guiaremos para conectar el bridge local, instalar la skill de Tang y configurar el servidor MCP.",
 			"cliSection": "CLI de proveedor",
 			"cliProviderLabel": "Proveedor de CLI",
 			"cliProviderClaudeCode": "Claude Code",
@@ -401,7 +401,7 @@
 			"stepSkillMcpSkillLabel": "Instala la skill:",
 			"stepSkillMcpConnectLabel": "Conecta el servidor MCP:",
 			"stepSkillMcpConnectLabelConfig": "Añade esto a {{file}} (combínalo con cualquier sección \"{{section}}\" existente):",
-			"step3NotAvailable": "La instalación automática está disponible para Claude Code, Gemini CLI y Codex. {{provider}} aún no tiene un instalador de prompts personalizados conocido — las herramientas MCP de Paca de abajo funcionan igualmente sin ella.",
+			"step3NotAvailable": "La instalación automática está disponible para Claude Code, Gemini CLI y Codex. {{provider}} aún no tiene un instalador de prompts personalizados conocido — las herramientas MCP de Tang de abajo funcionan igualmente sin ella.",
 			"step3ViewContent": "Ver instrucciones de la skill",
 			"step4NoKeyYet": "Genera una clave para revelar los comandos de configuración.",
 			"step4GenerateButton": "Generar clave",
@@ -500,7 +500,7 @@
 				"acpProviderCustom": "Personalizado…",
 				"acpCommandLabel": "Comando",
 				"acpCommandHint": "Comando separado por espacios usado para iniciar tu servidor ACP.",
-				"acpGuidanceBanner": "Las herramientas, servidores MCP y skills de este agente se configuran en tu cliente ACP local, que se ejecuta con tus propias credenciales de git/gh — no en Paca.",
+				"acpGuidanceBanner": "Las herramientas, servidores MCP y skills de este agente se configuran en tu cliente ACP local, que se ejecuta con tus propias credenciales de git/gh — no en Tang.",
 				"cliConfiguration": "Configuración de CLI de proveedor",
 				"cliProviderLabel": "Proveedor de CLI",
 				"cliProviderClaudeCode": "Claude Code",
@@ -551,8 +551,8 @@
 				},
 				"system": {
 					"title": "Servidores MCP del sistema",
-					"description": "Proporcionados por Paca a todos los agentes. No se pueden editar.",
-					"pacaDetail": "Herramientas integradas de Paca (proyectos, tareas, documentos)"
+					"description": "Proporcionados por Tang a todos los agentes. No se pueden editar.",
+					"pacaDetail": "Herramientas integradas de Tang (proyectos, tareas, documentos)"
 				}
 			},
 			"envVars": {
@@ -597,13 +597,13 @@
 					"urlLabel": "URL",
 					"cancel": "Cancelar",
 					"addSkill": "Añadir skill",
-					"nameReserved": "Ese nombre está reservado para el andamiaje interno de Paca. Elige otro.",
+					"nameReserved": "Ese nombre está reservado para el andamiaje interno de Tang. Elige otro.",
 					"nameInvalid": "El nombre de la skill no puede ser \".\", \"..\" ni contener una barra.",
 					"addFailed": "No se pudo añadir la skill. Inténtalo de nuevo."
 				},
 				"system": {
 					"title": "Habilidades del sistema",
-					"description": "Incluidas con Paca y disponibles para todos los agentes. No se pueden editar."
+					"description": "Incluidas con Tang y disponibles para todos los agentes. No se pueden editar."
 				}
 			},
 			"activity": {
@@ -2116,7 +2116,7 @@
 			}
 		},
 		"comments": {
-			"empty": "Aún no hay comentarios. Instala la extensión de navegador de Paca para comentar directamente sobre elementos de la vista previa de este reenvío de puerto.",
+			"empty": "Aún no hay comentarios. Instala la extensión de navegador de Tang para comentar directamente sobre elementos de la vista previa de este reenvío de puerto.",
 			"status": {
 				"open": "Abierto",
 				"resolved": "Resuelto"
