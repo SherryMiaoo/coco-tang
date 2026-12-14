@@ -104,6 +104,14 @@ var providerAPIKeyEnvVar = map[string]string{
 	// needs so Goose's own openai client resolves it to
 	// {base_url}/v1/chat/completions.
 	"fluxionai": "OPENAI_API_KEY",
+	// "tokenplus" (api.tokenplus.cn) is the same OpenAI-compatible
+	// aggregator shape as fluxionai above: keyed to OPENAI_API_KEY and
+	// aliased to "openai" below (gooseProviderID) so buildAgentContainerEnv's
+	// OPENAI_HOST branch takes effect for its base_url — see
+	// data/llm_models.json's "tokenplus" entry ("https://api.tokenplus.cn",
+	// no path, so Goose resolves {base_url}/v1/chat/completions). Not a
+	// Goose-native provider.
+	"tokenplus": "OPENAI_API_KEY",
 }
 
 // gooseProviderID translates a Paca llm_provider value onto the provider id
@@ -141,6 +149,8 @@ var providerAPIKeyEnvVar = map[string]string{
 //     the deliberate "route through Goose's own openai client" case
 //     explained above providerAPIKeyEnvVar's "fluxionai" entry, not a
 //     same-vendor rename like the others in this list.
+//   - "tokenplus" -> "openai": the same OpenAI-compatible relay case as
+//     fluxionai, for TokenPlus (api.tokenplus.cn).
 var gooseProviderID = map[string]string{
 	"gemini":       "google",
 	"deepseek":     "custom_deepseek",
@@ -151,6 +161,7 @@ var gooseProviderID = map[string]string{
 	"dashscope":    "alibaba",
 	"aiml":         "aimlapi",
 	"fluxionai":    "openai",
+	"tokenplus":    "openai",
 }
 
 // resolveProviderEnv maps a Paca llm_provider value onto the Goose

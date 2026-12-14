@@ -334,6 +334,24 @@
     ],
     "base_url": "https://api.together.xyz/v1"
   },
+  "tokenplus": {
+    "models": [
+      "deepseek/deepseek-v4.1-flash-1017",
+      "minimax/m3.1-flash",
+      "minimax/m4",
+      "moonshot-ai/kimi-k3.1-pro",
+      "qwen/qwen4-35b-a3b",
+      "qwen/qwen4-max",
+      "stepfun/step-5",
+      "stepfun/step-5-preview",
+      "tencent/hy4",
+      "tencent/hy4-flash",
+      "xiaomi/mimo-v2.6-flash",
+      "z-ai/glm-5.3-flash",
+      "z-ai/glm-5.4"
+    ],
+    "base_url": "https://api.tokenplus.cn"
+  },
   "vercel_ai_gateway": {
     "models": [
       "anthropic/claude-haiku-4.5",

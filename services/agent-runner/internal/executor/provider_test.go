@@ -117,6 +117,18 @@ func TestResolveProviderEnv_NewDirectProvidersResolveToThemselves(t *testing.T) 
 	}
 }
 
+// TestResolveProviderEnv_TokenPlusRoutesThroughGoosesOpenAIProvider covers
+// the TokenPlus relay preset (api.tokenplus.cn): an OpenAI-compatible
+// aggregator, deliberately keyed to OPENAI_API_KEY and aliased to "openai"
+// so data/llm_models.json's base_url is applied through OPENAI_HOST (the
+// only host-override Goose actually reads) — same shape as fluxionai.
+func TestResolveProviderEnv_TokenPlusRoutesThroughGoosesOpenAIProvider(t *testing.T) {
+	provider, envVar := resolveProviderEnv("tokenplus")
+	if provider != "openai" || envVar != "OPENAI_API_KEY" {
+		t.Errorf("got (%q, %q), want (openai, OPENAI_API_KEY)", provider, envVar)
+	}
+}
+
 // TestResolveCLIProviderEnv_SetsISSandbox is a regression test for a live
 // incident: GOOSE_MODE=auto makes Goose's claude-code provider spawn
 // `claude` with --dangerously-skip-permissions (see
