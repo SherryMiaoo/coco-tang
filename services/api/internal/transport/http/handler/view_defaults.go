@@ -115,7 +115,7 @@ func defaultProjectViewInputs(projectID uuid.UUID, taskTypes []*taskdom.TaskType
 	return []sprintdom.CreateViewInput{
 		{
 			ProjectID:   projectID,
-			Name:        "Table",
+			Name:        "表格",
 			ViewType:    sprintdom.ViewTypeTable,
 			Position:    0,
 			ViewContext: sprintdom.ViewContextBacklog,
@@ -128,7 +128,7 @@ func defaultProjectViewInputs(projectID uuid.UUID, taskTypes []*taskdom.TaskType
 		},
 		{
 			ProjectID:   projectID,
-			Name:        "Gantt",
+			Name:        "甘特图",
 			ViewType:    sprintdom.ViewTypeGantt,
 			Position:    0,
 			ViewContext: sprintdom.ViewContextTimeline,
@@ -154,7 +154,7 @@ func defaultSprintViewInputs(projectID, sprintID uuid.UUID, _ []*taskdom.TaskTyp
 		{
 			SprintID:    &sprintID,
 			ProjectID:   projectID,
-			Name:        "Board",
+			Name:        "看板",
 			ViewType:    sprintdom.ViewTypeBoard,
 			Position:    0,
 			ViewContext: sprintdom.ViewContextSprint,
@@ -163,7 +163,7 @@ func defaultSprintViewInputs(projectID, sprintID uuid.UUID, _ []*taskdom.TaskTyp
 		{
 			SprintID:    &sprintID,
 			ProjectID:   projectID,
-			Name:        "Table",
+			Name:        "表格",
 			ViewType:    sprintdom.ViewTypeTable,
 			Position:    1,
 			ViewContext: sprintdom.ViewContextSprint,

@@ -62,13 +62,13 @@ func TestE2EAssignedToMeTasks_CrossProjectExcludesDoneAndUnassigned(t *testing.T
 		"assigned-to-me-other-"+uuid.NewString(), "assignedtomeother1")
 
 	statusesA := listTaskStatusesViaAPI(t, env, client, token, projA)
-	todoIDA := statusIDByName(statusesA, "Todo")
-	doneIDA := statusIDByName(statusesA, "Done")
+	todoIDA := statusIDByName(statusesA, "等待开发")
+	doneIDA := statusIDByName(statusesA, "已完成")
 	if todoIDA == "" || doneIDA == "" {
 		t.Fatalf("expected default Todo/Done statuses in projA, got %+v", statusesA)
 	}
 	statusesB := listTaskStatusesViaAPI(t, env, client, token, projB)
-	todoIDB := statusIDByName(statusesB, "Todo")
+	todoIDB := statusIDByName(statusesB, "等待开发")
 	if todoIDB == "" {
 		t.Fatalf("expected default Todo status in projB, got %+v", statusesB)
 	}
@@ -122,7 +122,7 @@ func TestE2EAssignedToMeTasks_CursorPagination(t *testing.T) {
 	}
 
 	statuses := listTaskStatusesViaAPI(t, env, client, token, projID)
-	todoID := statusIDByName(statuses, "Todo")
+	todoID := statusIDByName(statuses, "等待开发")
 	if todoID == "" {
 		t.Fatalf("expected default Todo status, got %+v", statuses)
 	}

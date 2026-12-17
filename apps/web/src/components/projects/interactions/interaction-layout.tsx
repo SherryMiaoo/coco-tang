@@ -433,7 +433,7 @@ export function InteractionLayout({
 							projectId,
 							context,
 							{
-								name: "Board",
+								name: "看板",
 								view_type: "board",
 								config: buildDefaultViewConfig("Board"),
 							},
@@ -443,7 +443,7 @@ export function InteractionLayout({
 							projectId,
 							context,
 							{
-								name: "Table",
+								name: "表格",
 								view_type: "table",
 								config: buildDefaultViewConfig("Table"),
 							},
@@ -452,12 +452,12 @@ export function InteractionLayout({
 					])
 				: context === "timeline"
 					? createViewByContext(projectId, context, {
-							name: "Gantt",
+							name: "甘特图",
 							view_type: "gantt",
 							config: buildDefaultViewConfig("Gantt"),
 						})
 					: createViewByContext(projectId, context, {
-							name: "Table",
+							name: "表格",
 							view_type: "table",
 							config: buildDefaultViewConfig("Table"),
 						});

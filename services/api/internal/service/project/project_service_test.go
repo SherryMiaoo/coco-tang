@@ -293,11 +293,11 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 		statusNames[ts.Name] = ts.Category
 	}
 	expected := map[string]taskdom.StatusCategory{
-		"Refinement":  taskdom.StatusCategoryRefinement,
-		"Backlog":     taskdom.StatusCategoryBacklog,
-		"Todo":        taskdom.StatusCategoryTodo,
-		"In Progress": taskdom.StatusCategoryInProgress,
-		"Done":        taskdom.StatusCategoryDone,
+		"需求草稿": taskdom.StatusCategoryRefinement,
+		"待办列表": taskdom.StatusCategoryBacklog,
+		"等待开发": taskdom.StatusCategoryTodo,
+		"进行中":  taskdom.StatusCategoryInProgress,
+		"已完成":  taskdom.StatusCategoryDone,
 	}
 	for name, wantCat := range expected {
 		if gotCat, ok := statusNames[name]; !ok {
@@ -312,12 +312,12 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 		if first == nil || ts.Position < first.Position {
 			first = ts
 		}
-		if ts.IsDefault && ts.Name != "Backlog" {
-			t.Errorf("default status = %q, want Backlog", ts.Name)
+		if ts.IsDefault && ts.Name != "待办列表" {
+			t.Errorf("default status = %q, want 待办列表", ts.Name)
 		}
 	}
-	if first == nil || first.Name != "Refinement" {
-		t.Errorf("first status by position = %v, want Refinement", first)
+	if first == nil || first.Name != "需求草稿" {
+		t.Errorf("first status by position = %v, want 需求草稿", first)
 	}
 }
 

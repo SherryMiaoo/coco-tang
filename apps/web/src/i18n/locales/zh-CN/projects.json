@@ -23,8 +23,8 @@
 		"sprint": "迭代",
 		"backlog": "待办列表（无迭代）",
 		"activeSprint": "进行中",
-		"epic": "史诗",
-		"noEpic": "无史诗",
+		"epic": "需求主题",
+		"noEpic": "无需求主题",
 		"priority": "优先级",
 		"type": "类型",
 		"delete": "删除",
@@ -38,9 +38,9 @@
 		"updated_other": "已更新 {{count}} 个任务",
 		"updatedPartial": "已更新 {{updated}}/{{total}} 个任务",
 		"failedLine": "{{tasks}}：{{reason}}",
-		"epicsSkipped_one": "已跳过 {{count}} 个史诗：史诗不能属于另一个史诗。",
-		"epicsSkipped_other": "已跳过 {{count}} 个史诗：史诗不能属于另一个史诗。",
-		"onlyEpics": "史诗不能属于另一个史诗。",
+		"epicsSkipped_one": "已跳过 {{count}} 个需求主题：需求主题不能属于另一个需求主题。",
+		"epicsSkipped_other": "已跳过 {{count}} 个需求主题：需求主题不能属于另一个需求主题。",
+		"onlyEpics": "需求主题不能属于另一个需求主题。",
 		"deleted_one": "已删除 {{count}} 个任务",
 		"deleted_other": "已删除 {{count}} 个任务",
 		"deletedPartial": "已删除 {{deleted}}/{{total}} 个任务",
@@ -1515,7 +1515,7 @@
 				"fieldTaskType": "任务类型",
 				"fieldStoryPoints": "故事点",
 				"fieldTags": "标签",
-				"fieldEpic": "史诗"
+				"fieldEpic": "需求主题"
 			},
 			"autoAssign": {
 				"title": "任务自动分配",
@@ -1810,9 +1810,9 @@
 			"sprint": "冲刺",
 			"productBacklog": "产品待办列表",
 			"sprintNotStarted": "(未开始)",
-			"epic": "史诗",
-			"viewEpic": "查看史诗",
-			"removeEpic": "移除史诗",
+			"epic": "需求主题",
+			"viewEpic": "查看需求主题",
+			"removeEpic": "移除需求主题",
 			"parent": "父任务",
 			"viewParent": "查看父任务",
 			"removeParent": "移除父任务",
@@ -2172,9 +2172,9 @@
 		}
 	},
 	"epicPicker": {
-		"searchPlaceholder": "搜索史诗…",
-		"noEpicsFound": "未找到匹配的史诗",
-		"noEpicsYet": "该项目暂无史诗",
+		"searchPlaceholder": "搜索需求主题…",
+		"noEpicsFound": "未找到匹配的需求主题",
+		"noEpicsYet": "该项目暂无需求主题",
 		"loadingMore": "加载中…"
 	},
 	"board": {
@@ -2200,8 +2200,8 @@
 			"unassigned": "未分配",
 			"priorityLabel": "优先级",
 			"reporterTitle": "报告人",
-			"epicLabel": "史诗",
-			"noEpic": "无史诗",
+			"epicLabel": "需求主题",
+			"noEpic": "无需求主题",
 			"storyPointsTitle": "故事点",
 			"moveLeft": "移动到上一列",
 			"moveRight": "移动到下一列"
@@ -2214,8 +2214,8 @@
 			"unassigned": "未分配",
 			"type": "类型",
 			"priority": "优先级",
-			"epic": "史诗",
-			"noEpic": "无史诗",
+			"epic": "需求主题",
+			"noEpic": "无需求主题",
 			"copyId": "复制任务 ID ({{id}})",
 			"copyLink": "复制链接",
 			"delete": "删除任务"
@@ -2241,13 +2241,13 @@
 				"reporter": "报告人",
 				"startDate": "开始日期",
 				"dueDate": "截止日期",
-				"epic": "史诗",
+				"epic": "需求主题",
 				"created": "创建时间",
 				"waiting": "Waiting",
 				"tags": "标签"
 			},
 			"unassigned": "未分配",
-			"noEpic": "无史诗"
+			"noEpic": "无需求主题"
 		},
 		"addTaskRow": {
 			"addTask": "添加任务",
@@ -2355,9 +2355,9 @@
 				"label": "快速筛选",
 				"type": "类型",
 				"status": "状态",
-				"epic": "史诗",
-				"noEpic": "无史诗",
-				"loadMoreEpics": "加载更多史诗",
+				"epic": "需求主题",
+				"noEpic": "无需求主题",
+				"loadMoreEpics": "加载更多需求主题",
 				"clear": "清除筛选",
 				"assignee": "负责人",
 				"sprint": "冲刺",
@@ -2577,7 +2577,7 @@
 		},
 		"timeline": {
 			"title": "时间线",
-			"description": "在甘特图上展示史诗和长期规划。"
+			"description": "在甘特图上展示需求主题和长期规划。"
 		},
 		"sprintDetail": {
 			"notFound": "未找到冲刺或访问被拒绝。",
@@ -2681,7 +2681,7 @@
 			"importance": "重要程度",
 			"storyPoints": "故事点",
 			"type": "类型",
-			"epic": "史诗",
+			"epic": "需求主题",
 			"reporter": "报告人",
 			"startDate": "开始日期",
 			"dueDate": "截止日期",

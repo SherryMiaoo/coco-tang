@@ -250,13 +250,13 @@ func TestE2EAutomationNew_UpdateTaskTagsAddAndRemoveKeepTheRest(t *testing.T) {
 
 	p.build(t, "Tag edits",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("In Progress")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("进行中")}},
 			{"add", "action", "update_task", nnAddTag("added")},
 			{"rm", "action", "update_task", map[string]any{"update": map[string]any{"tags": []string{"drop"}, "tags_mode": "remove"}}},
 		},
 		[]nnEdge{{"t", "add", ""}, {"add", "rm", ""}})
 
-	p.setStatus(t, task, "In Progress")
+	p.setStatus(t, task, "进行中")
 	// Added without wiping "keep"; "drop" removed without wiping the rest.
 	p.wait(t, task, func(d map[string]any) bool { return nnSameSet(nnTags(d), []string{"keep", "added"}) })
 }
@@ -269,19 +269,19 @@ func TestE2EAutomationNew_UpdateTaskAssigneesAddKeepsExistingAndIsIdempotent(t *
 
 	autoID := p.build(t, "Add assignee",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("In Progress")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("进行中")}},
 			{"a", "action", "update_task", map[string]any{"update": map[string]any{
 				"assignee_ids": []string{second}, "assignees_mode": "add",
 			}}},
 		},
 		[]nnEdge{{"t", "a", ""}})
 
-	p.setStatus(t, task, "In Progress")
+	p.setStatus(t, task, "进行中")
 	p.wait(t, task, func(d map[string]any) bool { return nnSameSet(nnStrings(d, "assignee_ids"), []string{first, second}) })
 
 	// Fire again: the second member is already assigned, so nothing changes.
-	p.setStatus(t, task, "Todo")
-	p.setStatus(t, task, "In Progress")
+	p.setStatus(t, task, "等待开发")
+	p.setStatus(t, task, "进行中")
 	time.Sleep(2 * time.Second)
 	if got := nnStrings(p.get(t, task), "assignee_ids"); !nnSameSet(got, []string{first, second}) {
 		t.Fatalf("a second fire must not duplicate or drop assignees, got %v", got)
@@ -302,14 +302,14 @@ func TestE2EAutomationNew_UpdateTaskClearEmptiesFields(t *testing.T) {
 
 	p.build(t, "Clear on done",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("Done")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("已完成")}},
 			{"a", "action", "update_task", map[string]any{"update": map[string]any{
 				"clear": []string{"assignee_ids", "sprint_id", "due_date", "story_points", "tags"},
 			}}},
 		},
 		[]nnEdge{{"t", "a", ""}})
 
-	p.setStatus(t, task, "Done")
+	p.setStatus(t, task, "已完成")
 	p.wait(t, task, func(d map[string]any) bool {
 		return len(nnStrings(d, "assignee_ids")) == 0 && d["sprint_id"] == nil && d["due_date"] == nil &&
 			d["story_points"] == nil && len(nnTags(d)) == 0
@@ -334,7 +334,7 @@ func TestE2EAutomationNew_UpdateTaskDynamicFromParentAndToday(t *testing.T) {
 
 	p.build(t, "Dynamic update",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("In Progress")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("进行中")}},
 			{"a", "action", "update_task", map[string]any{"update": map[string]any{"dynamic": map[string]any{
 				"assignee_ids": map[string]any{"source": "parent"},
 				"due_date":     map[string]any{"source": "parent", "offset_days": -2},
@@ -343,7 +343,7 @@ func TestE2EAutomationNew_UpdateTaskDynamicFromParentAndToday(t *testing.T) {
 		},
 		[]nnEdge{{"t", "a", ""}})
 
-	p.setStatus(t, child, "In Progress")
+	p.setStatus(t, child, "进行中")
 	got := p.wait(t, child, func(d map[string]any) bool {
 		return nnSameSet(nnStrings(d, "assignee_ids"), []string{parentAssignee})
 	})
@@ -430,15 +430,15 @@ func TestE2EAutomationNew_CreateTaskIsIdempotentPerParentAndTitle(t *testing.T) 
 
 	p.build(t, "Review subtask",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("In Progress")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("进行中")}},
 			{"a", "action", "create_task", map[string]any{"create": map[string]any{"title": "Review {{task.title}}"}}},
 		},
 		[]nnEdge{{"t", "a", ""}})
 
-	p.setStatus(t, parent, "In Progress")
+	p.setStatus(t, parent, "进行中")
 	waitFor(t, 20*time.Second, "the subtask", func() bool { return len(p.children(t, parent)) == 1 })
-	p.setStatus(t, parent, "Todo")
-	p.setStatus(t, parent, "In Progress")
+	p.setStatus(t, parent, "等待开发")
+	p.setStatus(t, parent, "进行中")
 	time.Sleep(3 * time.Second)
 	if kids := p.children(t, parent); len(kids) != 1 {
 		t.Fatalf("firing again must not duplicate the subtask, got %d", len(kids))
@@ -455,7 +455,7 @@ func TestE2EAutomationNew_SiblingsAllDoneClosesParent(t *testing.T) {
 	parent := p.task(t, map[string]any{"title": "Parent"})
 	c1 := p.task(t, map[string]any{"title": "C1", "parent_task_id": parent})
 	c2 := p.task(t, map[string]any{"title": "C2", "parent_task_id": parent})
-	done := p.status("Done")
+	done := p.status("已完成")
 
 	p.build(t, "Close parent when siblings done",
 		[]nnNode{
@@ -473,11 +473,11 @@ func TestE2EAutomationNew_SiblingsAllDoneClosesParent(t *testing.T) {
 		},
 		[]nnEdge{{"t", "c", ""}, {"c", "a", "all_done"}})
 
-	p.setStatus(t, c1, "Done")
+	p.setStatus(t, c1, "已完成")
 	p.stays(t, parent, 2500*time.Millisecond, func(d map[string]any) bool { return d["status_id"] != done },
 		"the parent must stay open while a sibling is unfinished")
 
-	p.setStatus(t, c2, "Done")
+	p.setStatus(t, c2, "已完成")
 	p.wait(t, parent, func(d map[string]any) bool { return d["status_id"] == done })
 }
 
@@ -487,7 +487,7 @@ func TestE2EAutomationNew_ChildChangedTriggerClosesParentWhenAllChildrenDone(t *
 	parent := p.task(t, map[string]any{"title": "Parent"})
 	c1 := p.task(t, map[string]any{"title": "C1", "parent_task_id": parent})
 	c2 := p.task(t, map[string]any{"title": "C2", "parent_task_id": parent})
-	done := p.status("Done")
+	done := p.status("已完成")
 
 	p.build(t, "Parent follows children",
 		[]nnNode{
@@ -504,10 +504,10 @@ func TestE2EAutomationNew_ChildChangedTriggerClosesParentWhenAllChildrenDone(t *
 		},
 		[]nnEdge{{"t", "c", ""}, {"c", "a", "all_done"}})
 
-	p.setStatus(t, c1, "Done")
+	p.setStatus(t, c1, "已完成")
 	p.stays(t, parent, 2500*time.Millisecond, func(d map[string]any) bool { return d["status_id"] != done },
 		"the parent must stay open while a child is unfinished")
-	p.setStatus(t, c2, "Done")
+	p.setStatus(t, c2, "已完成")
 	p.wait(t, parent, func(d map[string]any) bool { return d["status_id"] == done })
 }
 
@@ -617,7 +617,7 @@ func TestE2EAutomationNew_LinkAddedTriggerAndLinkTaskAction(t *testing.T) {
 	// link_task: moving "Blocker" to In Progress makes it block "Blocked".
 	p.build(t, "Create link",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("In Progress")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("进行中")}},
 			{"a", "action", "link_task", map[string]any{"link": map[string]any{
 				"type": "blocks", "to": map[string]any{"kind": "other", "other_task_id": blocked},
 			}}},
@@ -631,7 +631,7 @@ func TestE2EAutomationNew_LinkAddedTriggerAndLinkTaskAction(t *testing.T) {
 		},
 		[]nnEdge{{"t", "a", ""}})
 
-	p.setStatus(t, blocker, "In Progress")
+	p.setStatus(t, blocker, "进行中")
 	waitFor(t, 20*time.Second, "the blocks link", func() bool { return len(p.links(t, blocker)) == 1 })
 	if links := p.links(t, blocked); len(links) != 1 {
 		t.Fatalf("the link shows on both tasks, got %d on the blocked one", len(links))
@@ -648,8 +648,8 @@ func TestE2EAutomationNew_LinkAddedTriggerAndLinkTaskAction(t *testing.T) {
 	p.wait(t, watched, func(d map[string]any) bool { return nnSameSet(nnTags(d), []string{"linked"}) })
 
 	// Re-running link_task is a no-op (the link already exists).
-	p.setStatus(t, blocker, "Todo")
-	p.setStatus(t, blocker, "In Progress")
+	p.setStatus(t, blocker, "等待开发")
+	p.setStatus(t, blocker, "进行中")
 	time.Sleep(2 * time.Second)
 	if links := p.links(t, blocker); len(links) != 1 {
 		t.Fatalf("an existing link must not be duplicated, got %d", len(links))
@@ -702,7 +702,7 @@ func TestE2EAutomationNew_NotifyDeliversOneNotificationPerRecipient(t *testing.T
 
 	p.build(t, "Tell people",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("In Progress")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("进行中")}},
 			// The assignee is named twice (role + explicit): still one notification.
 			{"a", "action", "notify", map[string]any{"notify": map[string]any{
 				"recipients": []string{"assignees", "reporter"}, "member_ids": []string{assignee},
@@ -711,7 +711,7 @@ func TestE2EAutomationNew_NotifyDeliversOneNotificationPerRecipient(t *testing.T
 		},
 		[]nnEdge{{"t", "a", ""}})
 
-	p.setStatus(t, task, "In Progress")
+	p.setStatus(t, task, "进行中")
 
 	type row struct {
 		Message   string `db:"message"`
@@ -758,7 +758,7 @@ func TestE2EAutomationNew_RelativeDateConditionSplitsOverdueFromOnTime(t *testin
 
 	p.build(t, "Overdue check",
 		[]nnNode{
-			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("In Progress")}},
+			{"t", "trigger", "status_changed", map[string]any{"status_id": p.status("进行中")}},
 			{"c", "condition", "condition", map[string]any{"branches": []map[string]any{
 				{"handle": "late", "tree": map[string]any{"field": "due_date", "operator": "less_than", "value": "now"}},
 				{"handle": "soon", "tree": map[string]any{"field": "due_date", "operator": "less_than", "value": "now+2d"}},
@@ -770,7 +770,7 @@ func TestE2EAutomationNew_RelativeDateConditionSplitsOverdueFromOnTime(t *testin
 		[]nnEdge{{"t", "c", ""}, {"c", "late", "late"}, {"c", "soon", "soon"}, {"c", "ok", "else"}})
 
 	for _, id := range []string{overdue, onTime, soon} {
-		p.setStatus(t, id, "In Progress")
+		p.setStatus(t, id, "进行中")
 	}
 	p.wait(t, overdue, func(d map[string]any) bool { return nnSameSet(nnTags(d), []string{"overdue"}) })
 	p.wait(t, soon, func(d map[string]any) bool { return nnSameSet(nnTags(d), []string{"due-soon"}) })

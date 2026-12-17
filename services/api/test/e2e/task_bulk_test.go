@@ -53,7 +53,7 @@ func TestE2ETaskBulk_UpdateAssigneesAndDelete(t *testing.T) {
 	}
 	ownerMember := memberIDForUser(listProjectMembersViaAPI(t, env, client, token, projID), owner.ID.String())
 	otherMember := addProjectMemberWithAutomationPerms(t, env, client, token, projID, "task-bulk-other", "taskbulkpass2")
-	doneID := statusIDByName(listTaskStatusesViaAPI(t, env, client, token, projID), "Done")
+	doneID := statusIDByName(listTaskStatusesViaAPI(t, env, client, token, projID), "已完成")
 	if ownerMember == "" || doneID == "" {
 		t.Fatalf("setup: owner member %q, done status %q", ownerMember, doneID)
 	}
@@ -183,7 +183,7 @@ func TestE2ETaskBulk_ReaderIsRefused(t *testing.T) {
 	seedTaskMemberUser(t, env, "task-bulk-owner2", "taskbulkpass3")
 	client, token := taskMemberLogin(t, env, "task-bulk-owner2", "taskbulkpass3")
 	projID := createProjectForTasksViaAPI(t, env, client, token)
-	doneID := statusIDByName(listTaskStatusesViaAPI(t, env, client, token, projID), "Done")
+	doneID := statusIDByName(listTaskStatusesViaAPI(t, env, client, token, projID), "已完成")
 	a := createTaskViaAPI(t, env, client, token, projID, "bulk reader a")
 
 	seedUser(t, env, "task-bulk-reader", "taskbulkpass4", "Reader")

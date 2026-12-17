@@ -43,7 +43,7 @@ func TestE2ETaskStatus_CachedUpdatePreservesPositionAndCategory(t *testing.T) {
 
 	created, err := svc.CreateTaskStatus(env.ctx, taskdom.CreateTaskStatusInput{
 		ProjectID: pid,
-		Name:      "In Progress",
+		Name:      "进行中",
 		Position:  7,
 		Category:  taskdom.StatusCategoryInProgress,
 	})

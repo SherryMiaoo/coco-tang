@@ -454,7 +454,7 @@ func TestE2EAutomation_CreateNodesEdgesAndFetchGraph(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	todoID := statusIDByName(statuses, "Todo")
+	todoID := statusIDByName(statuses, "等待开发")
 
 	automationID := createAutomationViaAPI(t, env, ownerClient, ownerToken, projID, "CRUD Test Automation")
 
@@ -596,7 +596,7 @@ func TestE2EAutomationEngine_StatusChangedReassignsTask(t *testing.T) {
 		"automation-engine-member-"+uuid.NewString(), "automationenginemember1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Engine Test Task")
 
@@ -682,7 +682,7 @@ func TestE2EAutomationEngine_ConditionBranchesToCorrectAction(t *testing.T) {
 		"automation-condition-else-"+uuid.NewString(), "automationconditionelse1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{
 		"title": "Condition Test Task", "importance": 9,
@@ -741,7 +741,7 @@ func TestE2EAutomationEngine_PredecessorDoneWaitsForAllWatchedTasks(t *testing.T
 		"automation-predecessor-member-"+uuid.NewString(), "automationpredecessormember1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	doneID := statusIDByName(statuses, "Done")
+	doneID := statusIDByName(statuses, "已完成")
 
 	taskA := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Predecessor A")
 	taskB := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Predecessor B")
@@ -908,7 +908,7 @@ func TestE2EAutomationEngine_CallAPIActionMakesOutboundRequest(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{"title": "Call API Task"})
 	taskID, _ := task["id"].(string)
@@ -1198,8 +1198,8 @@ func TestE2EAutomationEngine_ActionRetargetedToChildren_FansOutToEveryChild(t *t
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
-	doneID := statusIDByName(statuses, "Done")
+	inProgressID := statusIDByName(statuses, "进行中")
+	doneID := statusIDByName(statuses, "已完成")
 
 	parent := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{"title": "Parent Task"})
 	parentID := idOf(parent)
@@ -1247,8 +1247,8 @@ func TestE2EAutomationEngine_ConditionRetargetedToBlockingTask(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
-	doneID := statusIDByName(statuses, "Done")
+	inProgressID := statusIDByName(statuses, "进行中")
+	doneID := statusIDByName(statuses, "已完成")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Blocked Task")
 	blocker := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Blocking Task")
@@ -1454,7 +1454,7 @@ func TestE2EAutomationEngine_SetPriorityActionApplies(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{"title": "Set Priority Task", "importance": 1})
 	taskID := idOf(task)
@@ -1492,7 +1492,7 @@ func TestE2EAutomationEngine_SetCustomFieldActionApplies(t *testing.T) {
 	})
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Set Custom Field Task")
 
@@ -1547,7 +1547,7 @@ func TestE2EAutomationEngine_TriggerAIAgentStartsConversationWithoutReassigning(
 	}
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "AI Agent Trigger Task")
 	// Pre-assign the task to a human before the automation fires, so a
 	// regression back to the old reassign-on-trigger behavior would be
@@ -1679,7 +1679,7 @@ func setupTriggerAIAgentPauseFixture(t *testing.T, env *e2eEnv, namePrefix strin
 	}
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 	task = createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "AI Agent Pause/Resume Task")
 
 	automationID = createAutomationViaAPI(t, env, ownerClient, ownerToken, projID, "Trigger AI Agent Pause/Resume Automation")
@@ -1844,7 +1844,7 @@ func TestE2EAutomationEngine_WaitNodePausesNextNodeUntilDelayElapses(t *testing.
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Wait Node Task")
 
 	automationID := createAutomationViaAPI(t, env, ownerClient, ownerToken, projID, "Wait Node Automation")
@@ -1925,7 +1925,7 @@ func TestE2EAutomationEngine_ConditionOnTaskType(t *testing.T) {
 	}
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{
 		"title": "Bug Task", "task_type_id": bugTypeID,
@@ -1972,7 +1972,7 @@ func TestE2EAutomationEngine_ConditionOnAssigneeContains(t *testing.T) {
 		"automation-assigneecond-watched-"+uuid.NewString(), "automationassigneecondw1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{
 		"title": "Assignee Condition Task", "assignee_ids": []string{watchedMemberID},
@@ -2016,7 +2016,7 @@ func TestE2EAutomationEngine_ConditionOnTagsContains(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{
 		"title": "Tags Condition Task", "tags": []string{"security"},
@@ -2065,7 +2065,7 @@ func TestE2EAutomationEngine_ConditionOnCustomFieldEquals(t *testing.T) {
 	})
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{
 		"title": "Custom Field Condition Task", "custom_fields": map[string]any{"severity": "critical"},
@@ -2109,7 +2109,7 @@ func TestE2EAutomationEngine_ConditionIsEmptyOperator(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Is Empty Condition Task") // no assignees
 
@@ -2155,7 +2155,7 @@ func TestE2EAutomationEngine_ConditionElseBranchFiresWhenNoBranchMatches(t *test
 		"automation-elsebranch-else-"+uuid.NewString(), "automationelsebranchelse1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	// importance=1, NOT > 5, so this time the ELSE branch must fire.
 	task := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{
@@ -2209,7 +2209,7 @@ func TestE2EAutomationEngine_ActionChainContinuesPastFirstAction(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Action Chain Task")
 
@@ -2249,7 +2249,7 @@ func TestE2EAutomationEngine_IdempotentAssignSkipsRunStepOnSecondFire(t *testing
 		"automation-idempotent-member-"+uuid.NewString(), "automationidempotentm1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Idempotent Task")
 
@@ -2316,7 +2316,7 @@ func TestE2EAutomation_InactiveAutomationDoesNotFire(t *testing.T) {
 		"automation-inactive-member-"+uuid.NewString(), "automationinactivem1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Inactive Automation Task")
 
 	automationID := createAutomationViaAPI(t, env, ownerClient, ownerToken, projID, "Inactive Automation")
@@ -2354,8 +2354,8 @@ func TestE2EAutomation_DeactivateStopsFiringThenReactivateResumes(t *testing.T) 
 		"automation-deactivate-member-"+uuid.NewString(), "automationdeactivatem1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
-	doneID := statusIDByName(statuses, "Done")
+	inProgressID := statusIDByName(statuses, "进行中")
+	doneID := statusIDByName(statuses, "已完成")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Deactivate Task")
 
@@ -2396,7 +2396,7 @@ func TestE2EAutomation_DeletingEdgeStopsDownstreamFiring(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Delete Edge Task")
 
@@ -2439,8 +2439,8 @@ func TestE2EAutomation_UpdatingActiveActionConfigAffectsNextFire(t *testing.T) {
 		"automation-updateconfig-second-"+uuid.NewString(), "automationupdateconfigs1")
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
-	doneID := statusIDByName(statuses, "Done")
+	inProgressID := statusIDByName(statuses, "进行中")
+	doneID := statusIDByName(statuses, "已完成")
 
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Update Config Task")
 
@@ -2484,7 +2484,7 @@ func TestE2EAutomationEngine_ActionRetargetedToParent(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	parent := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Parent Task For Retarget")
 	child := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{
@@ -2529,7 +2529,7 @@ func TestE2EAutomationEngine_ActionRetargetedToOtherExplicitTask(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 
 	triggerTask := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Trigger Task For Other Retarget")
 	otherTask := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Other Explicit Target Task")
@@ -2570,8 +2570,8 @@ func TestE2EAutomationEngine_ConditionMatchModeAllRequiresEveryChildToMatch(t *t
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
-	doneID := statusIDByName(statuses, "Done")
+	inProgressID := statusIDByName(statuses, "进行中")
+	doneID := statusIDByName(statuses, "已完成")
 
 	parentID := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Match All Parent")
 	child1 := createTaskViaAPIWithBody(t, env, ownerClient, ownerToken, projID, map[string]any{"title": "Match All Child 1", "parent_task_id": parentID})
@@ -2751,7 +2751,7 @@ func TestE2EAutomationEngine_TaskTriggeredCompleteSprintViaTaskSprintID(t *testi
 
 	sprintID := createSprintViaAPI(t, env, ownerClient, ownerToken, projID, "Sprint To Complete")
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Task In Sprint")
 	patchTaskFieldsViaAPI(t, env, ownerClient, ownerToken, projID, task, map[string]any{"sprint_id": sprintID})
 
@@ -2796,7 +2796,7 @@ func TestE2EAutomationEngine_UpdateTaskTitleSupportsVariableInterpolation(t *tes
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	statuses := listTaskStatusesViaAPI(t, env, ownerClient, ownerToken, projID)
-	inProgressID := statusIDByName(statuses, "In Progress")
+	inProgressID := statusIDByName(statuses, "进行中")
 	task := createTaskViaAPI(t, env, ownerClient, ownerToken, projID, "Original Title")
 
 	automationID := createAutomationViaAPI(t, env, ownerClient, ownerToken, projID, "Variable Interpolation Automation")

@@ -770,8 +770,8 @@ func TestE2ETaskFilters_CombinedAcrossDimensions(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, client, token)
 
 	statuses := listTaskStatusesViaAPI(t, env, client, token, projID)
-	todoID := statusIDByName(statuses, "Todo")
-	doneID := statusIDByName(statuses, "Done")
+	todoID := statusIDByName(statuses, "等待开发")
+	doneID := statusIDByName(statuses, "已完成")
 	if todoID == "" || doneID == "" {
 		t.Fatalf("expected default Todo/Done statuses, got %+v", statuses)
 	}

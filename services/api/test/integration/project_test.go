@@ -683,7 +683,7 @@ func TestIntegrationProjectCreation_DefaultTaskRecords(t *testing.T) {
 		name, _ := item["name"].(string)
 		gotStatusNames[name] = true
 	}
-	for _, name := range []string{"Refinement", "Backlog", "Todo", "In Progress", "Done"} {
+	for _, name := range []string{"需求草稿", "待办列表", "等待开发", "进行中", "已完成"} {
 		if !gotStatusNames[name] {
 			t.Errorf("missing default task status %q", name)
 		}
