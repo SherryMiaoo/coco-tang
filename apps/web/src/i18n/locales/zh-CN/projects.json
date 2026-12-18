@@ -2765,7 +2765,7 @@
 			"deleteNode": "删除节点"
 		},
 		"triggerTypes": {
-			"status_changed": "状态变更时",
+			"status_changed": "任务进入状态",
 			"task_created": "任务创建时",
 			"assignee_changed": "负责人变更时",
 			"priority_changed": "优先级变更时",
@@ -2786,7 +2786,7 @@
 		},
 		"actionTypes": {
 			"update_task": "更新任务",
-			"trigger_ai_agent": "触发 AI 代理",
+			"trigger_ai_agent": "调用智能体",
 			"call_api": "调用 API",
 			"wait": "等待",
 			"update_sprint": "更新冲刺",
@@ -3044,7 +3044,7 @@
 				"pluginField": "{{field}}:{{value}}",
 				"waitMinutes": "等待 {{minutes}} 分钟",
 				"createTaskSummary": "创建：{{title}}",
-				"commentSummary": "评论：{{text}}",
+				"commentSummary": "{{text}}",
 				"notifySummary": "通知：{{message}}"
 			},
 			"jev": {
@@ -3079,13 +3079,13 @@
 			"empty": "暂无运行记录",
 			"status": {
 				"running": "运行中",
-				"completed": "已完成",
-				"failed": "失败"
+				"completed": "运行完成",
+				"failed": "运行失败"
 			},
 			"stepStatus": {
 				"completed": "已完成",
 				"failed": "失败",
-				"skipped": "已跳过（已应用）"
+				"skipped": "已跳过"
 			},
 			"startedAt": "开始于 {{time}}",
 			"viewSteps": "查看步骤",

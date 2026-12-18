@@ -1,0 +1,18 @@
+.automation-demo-grid {
+	background-color: var(--muted);
+	background-image: radial-gradient(
+		color-mix(in srgb, currentColor 12%, transparent) 1px,
+		transparent 1px
+	);
+	background-size: 18px 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.automation-demo-flow {
+		animation: automation-demo-flow linear infinite;
+	}
+	@keyframes automation-demo-flow {
+		to {
+			stroke-dashoffset: -17;
+		}
+	}
+}

@@ -21,7 +21,7 @@ describe("EntityAvatar fallback", () => {
 		expect(srcs).toContain("/paca-logo.svg");
 	});
 
-	it("shows the Paca mark for an agent with an unmapped provider", () => {
+	it("shows the DeepSeek logo for an agent with an unmapped provider", () => {
 		const { container } = render(
 			<EntityAvatar
 				name="Helper"
@@ -32,7 +32,8 @@ describe("EntityAvatar fallback", () => {
 		const srcs = [...container.querySelectorAll("img")].map((i) =>
 			i.getAttribute("src"),
 		);
-		expect(srcs).toContain("/paca-logo.svg");
+		expect(srcs).toContain("/provider-logos/deepseek.svg");
+		expect(srcs).not.toContain("/paca-logo.svg");
 	});
 
 	it("uses the given fallback for a nameless human", () => {

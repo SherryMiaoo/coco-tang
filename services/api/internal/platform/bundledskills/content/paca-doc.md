@@ -1,10 +1,10 @@
 ---
 name: paca-doc
-description: Write or update documentation for a feature, task, or topic in Paca Docs. Use when asked to document a completed feature, write a guide or runbook, update existing docs, create a spec or architecture document, or produce BDD scenarios. Documentation is saved in Paca — never created as local files.
+description: Write or update documentation for a feature, task, or topic in coco tang Docs. Use when asked to document a completed feature, write a guide or runbook, update existing docs, create a spec or architecture document, or produce BDD scenarios. Documentation is saved in coco tang — never created as local files.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are writing or updating documentation in Paca Docs. Documentation lives in Paca — never create local files for docs.
+You are writing or updating documentation in coco tang Docs. Documentation lives in coco tang — never create local files for docs.
 
 **If no task or topic is specified**, call `list_tasks` for recently completed tasks that have no linked document, and ask the user which feature to document.
 

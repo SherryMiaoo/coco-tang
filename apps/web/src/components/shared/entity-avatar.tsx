@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getInitials } from "@/lib/initials";
 import {
+	AGENT_FALLBACK_AVATAR,
 	type AgentProviderInfo,
 	type AvatarSubject,
 	PACA_AVATAR_DARK,
@@ -66,7 +67,7 @@ export interface EntityAvatarProps {
  * The one avatar component used everywhere in Paca. What it shows:
  *
  *   human            uploaded avatar -> initials
- *   agent            uploaded avatar -> provider logo -> Paca avatar
+ *   agent            uploaded avatar -> provider logo -> DeepSeek logo
  *   service account  uploaded avatar -> Paca avatar
  *
  * The chain itself lives in lib/provider-logos.ts (resolveAvatarSrc); pass a
@@ -123,6 +124,12 @@ export function EntityAvatar({
 			>
 				{type === "human" ? (
 					getInitials(name) || fallback || <User className="size-1/2" />
+				) : type === "agent" ? (
+					<img
+						src={AGENT_FALLBACK_AVATAR}
+						alt=""
+						className="size-full object-contain"
+					/>
 				) : (
 					<PacaMark />
 				)}

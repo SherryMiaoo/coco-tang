@@ -41,6 +41,7 @@ import {
 } from "@/lib/project-api";
 import { memberAvatar } from "@/lib/provider-logos";
 import { useHoveredTaskStore } from "@/lib/shortcuts/hovered-task-store";
+import { displayStatusName } from "@/lib/status-display";
 import { timeAgo } from "@/lib/time-ago";
 import { cn } from "@/lib/utils";
 import { AssigneePicker } from "./assignee-picker";
@@ -414,7 +415,7 @@ export function TaskRow({
 													status.color ?? "oklch(var(--muted-foreground))",
 											}}
 										/>
-										{status.name}
+										{displayStatusName(status.name)}
 									</>
 								) : (
 									<span className="text-xs text-muted-foreground/90">—</span>
@@ -432,7 +433,7 @@ export function TaskRow({
 											className="size-2 rounded-full shrink-0 mr-2"
 											style={{ background: s.color ?? undefined }}
 										/>
-										{s.name}
+										{displayStatusName(s.name)}
 										{s.id === task.status_id && (
 											<Check className="size-3.5 text-primary ml-auto" />
 										)}
@@ -458,7 +459,9 @@ export function TaskRow({
 											: undefined,
 									}}
 								/>
-								<span className="truncate">{status.name}</span>
+								<span className="truncate">
+									{displayStatusName(status.name)}
+								</span>
 							</span>
 						) : (
 							<span className="text-xs text-muted-foreground/90">—</span>

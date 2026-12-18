@@ -1,6 +1,7 @@
 package dto_test
 
 import (
+	"encoding/json"
 	"testing"
 	"time"
 
@@ -13,6 +14,17 @@ import (
 // ---------------------------------------------------------------------------
 // ViewFromEntity roundtrip
 // ---------------------------------------------------------------------------
+
+func TestSavedViewTagFilters(t *testing.T) {
+	var cfg sprintdom.ViewConfig
+	if err := json.Unmarshal([]byte(`{"filters":{"tags":["research","review"]}}`), &cfg); err != nil {
+		t.Fatal(err)
+	}
+	resp := dto.ViewFromEntity(&sprintdom.SprintView{Config: cfg})
+	if f := resp.Config.Filters; f == nil || len(f.Tags) != 2 || f.Tags[0] != "research" || f.Tags[1] != "review" {
+		t.Fatalf("saved tags missing from response: %+v", f)
+	}
+}
 
 // TestViewFromEntity_FiltersRoundtrip verifies that all ViewFilters fields
 // using FilterConfig are correctly mapped to ViewResponse.

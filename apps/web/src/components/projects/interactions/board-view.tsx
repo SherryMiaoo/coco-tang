@@ -1083,7 +1083,6 @@ export function BoardView({
 												className="text-xs font-bold text-foreground/60 tracking-[0.08em] uppercase whitespace-nowrap"
 												style={{
 													writingMode: "vertical-rl",
-													transform: "rotate(180deg)",
 												}}
 											>
 												{colDef.label}
@@ -1180,7 +1179,6 @@ export function BoardView({
 									className="text-xs font-bold text-foreground/60 tracking-[0.08em] uppercase whitespace-nowrap"
 									style={{
 										writingMode: "vertical-rl",
-										transform: "rotate(180deg)",
 									}}
 								>
 									{colDef.label}

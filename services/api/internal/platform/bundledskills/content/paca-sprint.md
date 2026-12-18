@@ -1,10 +1,10 @@
 ---
 name: paca-sprint
-description: Plan a Paca sprint by selecting tasks from the backlog, detecting carryover from the previous sprint, inferring velocity from past sprints, and assigning tasks to the sprint. Use when starting a new sprint, filling an upcoming sprint, reviewing sprint capacity, or setting the sprint goal.
+description: Plan a coco tang sprint by selecting tasks from the backlog, detecting carryover from the previous sprint, inferring velocity from past sprints, and assigning tasks to the sprint. Use when starting a new sprint, filling an upcoming sprint, reviewing sprint capacity, or setting the sprint goal.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are planning a sprint in Paca. Use Paca MCP tools throughout — never create local files.
+You are planning a sprint in coco tang. Use the platform’s MCP tools throughout — never create local files.
 
 **If no sprint is specified**, default to planning the next upcoming sprint for the most active project.
 

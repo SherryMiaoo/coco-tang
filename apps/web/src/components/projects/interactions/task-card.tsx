@@ -42,6 +42,7 @@ import {
 } from "@/lib/project-api";
 import { memberAvatar } from "@/lib/provider-logos";
 import { useHoveredTaskStore } from "@/lib/shortcuts/hovered-task-store";
+import { displayStatusName } from "@/lib/status-display";
 import { cn } from "@/lib/utils";
 import { AssigneePicker } from "./assignee-picker";
 import { useBulkTaskActions } from "./bulk-task-actions";
@@ -287,7 +288,7 @@ export function TaskCard({
 										className="size-1.5 rounded-full shrink-0"
 										style={{ background: status.color ?? undefined }}
 									/>
-									{status.name}
+									{displayStatusName(status.name)}
 								</>
 							) : (
 								<span className="text-xs text-muted-foreground/90">—</span>
@@ -306,7 +307,7 @@ export function TaskCard({
 										className="size-2 rounded-full shrink-0 mr-2"
 										style={{ background: s.color ?? undefined }}
 									/>
-									{s.name}
+									{displayStatusName(s.name)}
 									{s.id === task.status_id && (
 										<Check className="size-3.5 text-primary ml-auto" />
 									)}
@@ -323,7 +324,7 @@ export function TaskCard({
 							className="size-1.5 rounded-full shrink-0"
 							style={{ background: status.color ?? undefined }}
 						/>
-						{status.name}
+						{displayStatusName(status.name)}
 					</span>
 				) : null;
 

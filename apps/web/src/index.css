@@ -23,9 +23,10 @@
 	--bn-ui-base-z-index: 50;
 }
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *):not(:where(.login-light *)));
 
-:root {
+:root,
+.login-light {
 	/* ── Feishu / Lark palette: light ─────────────────────────────── */
 	--sea-ink: #1f2329;
 	--sea-ink-soft: #646a73;

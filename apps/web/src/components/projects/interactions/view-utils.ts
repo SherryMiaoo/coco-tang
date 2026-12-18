@@ -20,6 +20,7 @@ import {
 	createLoadMoreScrollHandler,
 	type LoadMorePagination,
 } from "@/lib/scroll-pagination";
+import { displayStatusName } from "@/lib/status-display";
 
 import {
 	getImportanceBucket,
@@ -121,7 +122,7 @@ export function getColumnGroupDefs(
 			.sort((a, b) => a.position - b.position)
 			.map((s) => ({
 				key: s.id,
-				label: s.name,
+				label: displayStatusName(s.name),
 				color: s.color ?? undefined,
 				fieldValue: s.id,
 			}));

@@ -9,9 +9,14 @@ import { ArrowLeft, History, Pencil, Save, Workflow, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AutomationCanvas } from "@/components/projects/automation/automation-canvas";
+import { AutomationDemo } from "@/components/projects/automation/automation-demo";
 import { AutomationNodeConfigPanel } from "@/components/projects/automation/automation-node-config-panel";
 import { AutomationNodePalette } from "@/components/projects/automation/automation-node-palette";
 import { AutomationRunHistoryPanel } from "@/components/projects/automation/automation-run-history-panel";
+import {
+	MainFlow,
+	readMainFlow,
+} from "@/components/projects/automation/main-flow";
 import { getPriority } from "@/components/projects/interactions/priority";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -95,10 +100,25 @@ function AutomationBuilderPage() {
 	const { hasProjectPermission } = useProjectPermissions(projectId);
 	const canManage = hasProjectPermission("workflows:write");
 
+	const [view, setView] = useState<{
+		id: string;
+		tab: string;
+		phase: string;
+	}>();
+	const current = view?.id === automationId ? view : undefined;
+	const phase = current?.phase ?? "";
+	function changeView(tab: string, phase = "") {
+		setView({ id: automationId, tab, phase });
+		setSelectedNodeId(null);
+	}
 	const { data: graph } = useQuery(
 		automationQueryOptions(projectId, automationId),
 	);
 
+	const flow = readMainFlow(
+		graph?.nodes.find((n) => n.config.main_flow)?.config.main_flow,
+	);
+	const tab = current?.tab ?? (flow ? "overview" : "graph");
 	// Register this automation as "currently on screen" for the chat
 	// composer's quick-add affordance — see
 	// lib/shortcuts/current-context-store.ts.
@@ -128,7 +148,10 @@ function AutomationBuilderPage() {
 		hasNextPage: hasMoreRuns,
 		isFetchingNextPage: isFetchingMoreRuns,
 		isFetchNextPageError: isMoreRunsError,
-	} = useInfiniteQuery(automationRunsQueryOptions(projectId, automationId));
+	} = useInfiniteQuery({
+		...automationRunsQueryOptions(projectId, automationId),
+		refetchInterval: tab === "runs" ? 4000 : false,
+	});
 	const runs = useMemo(
 		() => runPages?.pages.flatMap((p) => p.items) ?? [],
 		[runPages],
@@ -137,7 +160,6 @@ function AutomationBuilderPage() {
 		pluginNodeTypesQueryOptions(projectId),
 	);
 
-	const [tab, setTab] = useState<"graph" | "runs">("graph");
 	const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 	const [renaming, setRenaming] = useState(false);
 	const [nameDraft, setNameDraft] = useState("");
@@ -184,10 +206,23 @@ function AutomationBuilderPage() {
 		return pluginList?.find((p) => p.type === type)?.label ?? type;
 	}
 
-	function nodeLabel(nodeId: string): string {
+	function nodeLabel(nodeId: string, matchedHandle?: unknown): string {
 		const node = graph?.nodes.find((n) => n.id === nodeId);
 		if (!node) return nodeId;
-		return labelForType(node.kind, node.type);
+		const label = labelForType(node.kind, node.type);
+		if (node.type === "condition" && typeof matchedHandle === "string") {
+			const cfg = node.config as unknown as ConditionConfig;
+			const branch =
+				matchedHandle === "else"
+					? t("automation.nodeConfig.description.elseShort")
+					: cfg.branches?.find((b) => b.handle === matchedHandle)?.label;
+			if (branch) return [label, branch].join(" · ");
+		}
+		if (node.type === "add_comment" || node.type === "trigger_ai_agent") {
+			const summary = describeNode(node);
+			if (summary) return [label, summary].join(" · ");
+		}
+		return label;
 	}
 
 	// Looks up the plugin-declared configSchema for a plugin-contributed
@@ -303,6 +338,8 @@ function AutomationBuilderPage() {
 	}
 
 	function describeNode(node: AutomationNode): string | undefined {
+		const caption = node.config.stage_label;
+		if (typeof caption === "string" && caption.trim()) return caption;
 		const pluginSummary = describePluginNode(node);
 		if (pluginSummary !== undefined) return pluginSummary;
 		if (node.kind === "trigger") {
@@ -618,6 +655,25 @@ function AutomationBuilderPage() {
 		);
 	}
 
+	const phases = [
+		...new Set(
+			graph.nodes
+				.map((n) => n.config.phase)
+				.filter((s): s is string => typeof s === "string"),
+		),
+	];
+	const visibleNodes = phase
+		? graph.nodes.filter((n) => n.config.phase === phase)
+		: graph.nodes;
+	const visibleIds = new Set(visibleNodes.map((n) => n.id));
+	const visibleEdges = phase
+		? graph.edges.filter(
+				(e) =>
+					visibleIds.has(e.source_node_id) && visibleIds.has(e.target_node_id),
+			)
+		: graph.edges;
+	const stages = graph.nodes.find((n) => n.kind === "trigger")?.config
+		.stage_links;
 	const selectedNode = graph.nodes.find((n) => n.id === selectedNodeId) ?? null;
 
 	return (
@@ -680,6 +736,9 @@ function AutomationBuilderPage() {
 					</div>
 
 					<div className="flex items-center gap-2 shrink-0">
+						{!flow && projectId === "27bf9f49-2b57-4e82-b44b-5e5d7d70fb6a" && (
+							<AutomationDemo />
+						)}
 						<span className="text-xs text-muted-foreground">
 							{t(`automation.status.${graph.automation.status}`)}
 						</span>
@@ -702,15 +761,46 @@ function AutomationBuilderPage() {
 				</div>
 			</div>
 
+			{Array.isArray(stages) && (
+				<nav className="flex shrink-0 items-center gap-2 overflow-x-auto border-b bg-muted/30 px-4 py-3">
+					{stages.map((stage) => {
+						if (
+							typeof stage?.label !== "string" ||
+							typeof stage.id !== "string" ||
+							!/^[a-f0-9-]{36}$/i.test(stage.id)
+						)
+							return null;
+						return (
+							<Link
+								key={stage.id}
+								to="/projects/$projectId/automation/$automationId"
+								params={{ projectId, automationId: stage.id }}
+								className={
+									stage.id === automationId
+										? "shrink-0 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground"
+										: "shrink-0 rounded-md px-3 py-2 text-sm font-medium hover:bg-muted"
+								}
+							>
+								{stage.label}
+							</Link>
+						);
+					})}
+				</nav>
+			)}
 			<Tabs
 				value={tab}
-				onValueChange={(v) => setTab(v as "graph" | "runs")}
+				onValueChange={(v) => changeView(v)}
 				className="min-h-0 flex-1 gap-0"
 			>
 				{/* View tabs (Graph / Run History) + view-specific actions */}
 				<div className="border-b border-border/50 px-4 shrink-0">
 					<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
 						<TabsList variant="line" className="h-10">
+							{flow && (
+								<TabsTrigger value="overview" className="flex-none px-3">
+									主线总览
+								</TabsTrigger>
+							)}
 							<TabsTrigger value="graph" className="flex-none px-3">
 								<Workflow />
 								{t("automation.builder.tabGraph")}
@@ -721,7 +811,20 @@ function AutomationBuilderPage() {
 							</TabsTrigger>
 						</TabsList>
 
-						{tab === "graph" && (
+						{flow && tab === "graph" && (
+							<select
+								className="rounded border bg-background px-2 py-1 text-sm"
+								aria-label="选择阶段"
+								value={phase}
+								onChange={(e) => changeView("graph", e.target.value)}
+							>
+								<option value="">全部节点</option>
+								{phases.map((s) => (
+									<option key={s}>{s}</option>
+								))}
+							</select>
+						)}
+						{tab === "graph" && !phase && (
 							<AutomationNodePalette
 								projectId={projectId}
 								canEdit={canManage}
@@ -742,10 +845,20 @@ function AutomationBuilderPage() {
 					</div>
 				</div>
 
+				{flow && (
+					<TabsContent value="overview" className="flex min-h-0 flex-1">
+						<MainFlow
+							projectId={projectId}
+							flow={flow}
+							openPhase={(s) => changeView("graph", s)}
+						/>
+					</TabsContent>
+				)}
 				<TabsContent value="graph" className="relative flex min-h-0 flex-1">
 					<AutomationCanvas
-						nodes={graph.nodes}
-						edges={graph.edges}
+						key={phase}
+						nodes={visibleNodes}
+						edges={visibleEdges}
 						nodeLabel={(n) => labelForType(n.kind, n.type)}
 						nodeDescription={describeNode}
 						conditionMatchLabel={conditionMatchLabel}
@@ -792,9 +905,24 @@ function AutomationBuilderPage() {
 								selectedNode.kind,
 								selectedNode.type,
 							)}
-							onSave={(config) =>
-								updateNodeMutation.mutate({ nodeId: selectedNode.id, config })
-							}
+							onSave={(config) => {
+								// The form serializes execution fields only. Keep canvas metadata.
+								const next = { ...config };
+								for (const key of [
+									"phase",
+									"main_flow",
+									"stage_label",
+									"stage_links",
+									"human_handoff",
+								]) {
+									if (key in selectedNode.config)
+										next[key] = selectedNode.config[key];
+								}
+								updateNodeMutation.mutate({
+									nodeId: selectedNode.id,
+									config: next,
+								});
+							}}
 							onClose={() => setSelectedNodeId(null)}
 							onRemove={() => removeNodeMutation.mutate(selectedNode.id)}
 						/>

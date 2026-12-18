@@ -82,6 +82,7 @@ import {
 	taskStatusesQueryOptions,
 } from "@/lib/project-api";
 import { agentAvatar } from "@/lib/provider-logos";
+import { displayStatusName } from "@/lib/status-display";
 import { cn } from "@/lib/utils";
 import { ConversationFilters } from "./conversation-filters";
 import { InterruptReasonLabel } from "./interrupt-reason-label";
@@ -216,7 +217,9 @@ function ConversationTaskTriggerLink({
 													backgroundColor: status.color ?? "currentColor",
 												}}
 											/>
-											<span className="shrink-0">{status.name}</span>
+											<span className="shrink-0">
+												{displayStatusName(status.name)}
+											</span>
 										</>
 									)}
 									{status && assigneeText && <span aria-hidden>·</span>}

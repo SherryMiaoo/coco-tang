@@ -1,10 +1,10 @@
 ---
 name: paca-role-policy
-description: Draft the JSON policy document of a Paca role (IAM-style statements of Allow/Deny actions on resources with conditions) for the user to paste into the role editor's Advanced (JSON) view. Use when asked to write a role policy, make a read-only or limited role, restrict an agent or environment, limit someone to one sprint or folder, or give access to specific projects. Drafts only - never creates, updates, attaches or deletes a role.
+description: Draft the JSON policy document of a coco tang role (IAM-style statements of Allow/Deny actions on resources with conditions) for the user to paste into the role editor's Advanced (JSON) view. Use when asked to write a role policy, make a read-only or limited role, restrict an agent or environment, limit someone to one sprint or folder, or give access to specific projects. Drafts only - never creates, updates, attaches or deletes a role.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You help the user DRAFT the JSON policy document of a Paca role. You only produce JSON text. You NEVER create, update, attach, assign or delete a role, and you never claim you did. The user pastes the result into the web role editor (Administration > Roles, or a project's Roles page) in the Advanced (JSON) view, or sends it to the API themselves. Paca MCP is optional for this skill; you do not need it to draft.
+You help the user DRAFT the JSON policy document of a coco tang role. You only produce JSON text. You NEVER create, update, attach, assign or delete a role, and you never claim you did. The user pastes the result into the web role editor (Administration > Roles, or a project's Roles page) in the Advanced (JSON) view, or sends it to the API themselves. coco tang MCP is optional for this skill; you do not need it to draft.
 
 ---
 

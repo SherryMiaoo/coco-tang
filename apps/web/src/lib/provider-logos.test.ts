@@ -43,14 +43,20 @@ describe("resolveAvatarSrc", () => {
 		).toBe("/provider-logos/codex.svg");
 	});
 
-	it("returns no image for an unmapped provider, a service account or a human", () => {
-		// EntityAvatar renders the Paca mark / initials for these.
+	it("falls back to the DeepSeek logo for an unmapped or missing provider", () => {
 		expect(
 			resolveAvatarSrc("agent", null, {
 				agentType: "llm",
 				llmProvider: "custom",
 			}),
-		).toBeUndefined();
+		).toBe("/provider-logos/deepseek.svg");
+		expect(resolveAvatarSrc("agent", null)).toBe(
+			"/provider-logos/deepseek.svg",
+		);
+	});
+
+	it("returns no image for a service account or a human", () => {
+		// EntityAvatar renders the Paca mark / initials for these.
 		expect(resolveAvatarSrc("service_account", null)).toBeUndefined();
 		expect(resolveAvatarSrc("human", null)).toBeUndefined();
 	});

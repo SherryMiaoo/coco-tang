@@ -245,9 +245,10 @@ type CustomFieldFilter struct {
 }
 
 // ViewFilters holds the saved per-view filter configuration.
-// Each dimension is an optional FilterConfig selector.  A nil dimension means
+// Tags match any selected value. A nil dimension means
 // no filter is applied for that dimension (i.e. include everything).
 type ViewFilters struct {
+	Tags         []string                      `json:"tags,omitempty"`
 	TaskTypes    *FilterConfig                 `json:"task_types,omitempty"`
 	Statuses     *FilterConfig                 `json:"statuses,omitempty"`
 	Assignees    *FilterConfig                 `json:"assignees,omitempty"`

@@ -1,10 +1,10 @@
 ---
 name: paca-test
-description: Verify a completed Paca task against its acceptance criteria — deriving test cases, running or describing tests, and recording pass/fail results with a status update. Use when asked to test, verify, QA, or review a task that has been implemented. Defaults to tasks in "review" status when none is specified.
+description: Verify a completed coco tang task against its acceptance criteria — deriving test cases, running or describing tests, and recording pass/fail results with a status update. Use when asked to test, verify, QA, or review a task that has been implemented. Defaults to tasks in "review" status when none is specified.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are testing or verifying a task — checking acceptance criteria, deriving test cases, running or describing tests, and recording results. Use Paca MCP tools throughout — never create local files for test records.
+You are testing or verifying a task — checking acceptance criteria, deriving test cases, running or describing tests, and recording results. Use the platform’s MCP tools throughout — never create local files for test records.
 
 **If no task is specified**, call `list_tasks` filtered to tasks in a "review" or "in review" status — those are the most likely candidates awaiting testing.
 

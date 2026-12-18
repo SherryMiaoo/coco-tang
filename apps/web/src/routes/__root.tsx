@@ -1,5 +1,10 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import {
+	createRootRouteWithContext,
+	Outlet,
+	useRouterState,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { BrandingEffects } from "@/components/app-shell/branding-effects";
 import { RouteErrorComponent } from "@/components/route-error-boundary";
@@ -12,7 +17,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 				<BrandingEffects />
 				<Outlet />
 				<Toaster />
-				{import.meta.env.DEV && <TanStackRouterDevtools />}
+				{import.meta.env.DEV && <Devtools />}
 			</>
 		),
 		// Global safety net: without this, any uncaught loader or render error
@@ -21,3 +26,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 		errorComponent: ({ error }) => <RouteErrorComponent error={error} />,
 	},
 );
+
+function Devtools() {
+	const path = useRouterState({ select: (state) => state.location.pathname });
+	if (path === "/" || path === "/login/mfa") return null;
+	return (
+		<>
+			<TanStackRouterDevtools />
+			<ReactQueryDevtools initialIsOpen={false} />
+		</>
+	);
+}

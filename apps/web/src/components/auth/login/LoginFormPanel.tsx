@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { useBranding } from "@/hooks/use-branding";
+
 import { useLoginForm } from "@/hooks/use-login-form";
 import { validatePassword, validateUsername } from "@/lib/auth-validation";
 import { loginOptionsQueryOptions } from "@/lib/mfa-api";
@@ -53,11 +53,6 @@ export function LoginFormPanel({
 		...publicSsoProvidersQueryOptions,
 		enabled: ssoOnly,
 	});
-	const branding = useBranding();
-	const logoUrl = branding?.logo_thumb_url ?? branding?.logo_url;
-	const logoSrc = logoUrl ?? "/tang-logo.png";
-	const brandName = branding?.brand_name;
-
 	const rememberMeField = (
 		<form.Field name="rememberMe">
 			{(field) => (
@@ -80,7 +75,7 @@ export function LoginFormPanel({
 
 	if (mfaSetup) {
 		return (
-			<div className="relative flex flex-col justify-center px-8 py-10 sm:px-10">
+			<div className="relative flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12">
 				<MfaLoginSetup
 					username={mfaSetup.username}
 					password={mfaSetup.password}
@@ -92,30 +87,12 @@ export function LoginFormPanel({
 	}
 
 	return (
-		<div className="relative flex flex-col justify-center px-8 py-10 sm:px-10">
+		<div className="relative flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12">
 			<div className="relative">
-				{/* Mobile logo */}
-				<div className="mb-7 flex items-center gap-2.5 lg:hidden">
-					<img
-						src={logoSrc}
-						alt={t("brand.logoAlt")}
-						width={256}
-						height={256}
-						className="size-8 rounded object-contain"
-					/>
-					<span className="text-base font-bold tracking-tight text-(--sea-ink)">
-						{brandName ?? "Tang"}
-					</span>
-				</div>
-
 				{/* Heading */}
-				<h1 className="display-title mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+				<h1 className="mb-8 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
 					{t("login.title")}
 				</h1>
-				<p className="mb-8 text-sm text-(--sea-ink-soft)">
-					{t("login.subtitle")}
-				</p>
-
 				<SsoErrorNotice code={ssoError} />
 
 				{ssoOnly && adminSignIn ? (
@@ -155,7 +132,7 @@ export function LoginFormPanel({
 								<div className="space-y-1.5">
 									<Label
 										htmlFor={field.name}
-										className="text-xs font-semibold tracking-wide text-(--sea-ink) uppercase"
+										className="text-sm font-medium text-(--sea-ink)"
 									>
 										{t("login.usernameLabel")}
 									</Label>
@@ -170,7 +147,7 @@ export function LoginFormPanel({
 										onChange={(event) => {
 											field.handleChange(event.target.value);
 										}}
-										className="h-10"
+										className="h-12 px-3.5"
 									/>
 									<FieldError
 										isTouched={field.state.meta.isTouched}
@@ -191,7 +168,7 @@ export function LoginFormPanel({
 								<div className="space-y-1.5">
 									<Label
 										htmlFor={field.name}
-										className="text-xs font-semibold tracking-wide text-(--sea-ink) uppercase"
+										className="text-sm font-medium text-(--sea-ink)"
 									>
 										{t("login.passwordLabel")}
 									</Label>
@@ -201,13 +178,13 @@ export function LoginFormPanel({
 											name={field.name}
 											type={showPassword ? "text" : "password"}
 											autoComplete="current-password"
-											placeholder="••••••••"
+											placeholder={t("login.passwordPlaceholder")}
 											value={field.state.value}
 											onBlur={field.handleBlur}
 											onChange={(event) =>
 												field.handleChange(event.target.value)
 											}
-											className="h-10 pr-10"
+											className="h-12 px-3.5 pr-10"
 										/>
 										<button
 											type="button"
@@ -258,7 +235,7 @@ export function LoginFormPanel({
 									type="submit"
 									className={cn(
 										buttonVariants({ size: "lg" }),
-										"mt-1 h-11 w-full font-semibold tracking-wide bg-primary text-primary-foreground hover:bg-primary/90",
+										"mt-2 h-12 rounded-lg text-base disabled:opacity-65 w-full font-semibold tracking-wide bg-primary text-primary-foreground hover:bg-primary/90",
 									)}
 									disabled={isSubmitting || !username.trim() || !password}
 								>
@@ -293,13 +270,6 @@ export function LoginFormPanel({
 						</a>
 					</p>
 				) : null}
-
-				{/* Divider + admin note */}
-				<div className="mt-6 border-t border-(--line) pt-5">
-					<p className="text-xs leading-relaxed text-(--sea-ink-soft)/70">
-						{t("login.adminManagedNote")}
-					</p>
-				</div>
 			</div>
 		</div>
 	);

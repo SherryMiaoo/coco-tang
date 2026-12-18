@@ -55,7 +55,7 @@ const automationInvocationNote = "There is no human watching this conversation l
 // instead of a project-scoped context block for a global-chat conversation
 // (trigger.ProjectID == uuid.Nil).
 const globalProjectContext = "\n\n## Current Context\n" +
-	"You are a global Paca agent, not scoped to any single project. You may have been invited into one " +
+	"You are a global agent, not scoped to any single project. You may have been invited into one " +
 	"or more projects and can act in any of them, plus admin-level tools (managing users, global roles, " +
 	"projects) if your own role grants them.\n" +
 	"**Always pass an explicit `projectId` in any MCP tool call that requires it** — call `list_projects` " +
@@ -66,7 +66,7 @@ const globalProjectContext = "\n\n## Current Context\n" +
 // task-assignment trigger arrives with an empty message (the note is only
 // populated by the automation-workflow engine), and Goose (like the
 // OpenHands SDK before it) errors on an empty first prompt.
-const taskAssignedDefault = "You have been assigned a task. Load it via the Paca MCP tool and " +
+const taskAssignedDefault = "You have been assigned a task. Load it via the MCP tool and " +
 	"follow the default `paca` skill's routing to pick the right specialized skill for its status."
 
 // buildInitialMessage mirrors prompt.py's build_trigger_suffix +
@@ -101,6 +101,8 @@ func buildInitialMessage(trigger agent.Trigger) string {
 			"that requires it — never ask the user for the project ID and never call " +
 			"`list_projects` to find it.\n")
 	}
+
+	b.WriteString(agent.IntroductionGuidance)
 
 	b.WriteString("\n\n## Trigger Context\n")
 	fmt.Fprintf(&b, "Action type: %s\n", actionTypeLabel(trigger))

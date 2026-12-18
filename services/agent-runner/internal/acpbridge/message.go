@@ -36,7 +36,7 @@ func actionTypeLabel(t agent.Trigger) string {
 // internal/executor/prompt.go's identical constant for why this exists;
 // duplicated rather than imported since executor is llm-sandbox-specific
 // and acpbridge has no other reason to depend on it.
-const taskAssignedDefault = "You have been assigned a task. Load it via the Paca MCP tool and " +
+const taskAssignedDefault = "You have been assigned a task. Load it via the MCP tool and " +
 	"follow the default `paca` skill's routing to pick the right specialized skill for its status."
 
 // acpSkillTrigger mirrors prompt.py's _acp_skill_trigger: the only way to
@@ -83,7 +83,7 @@ func BuildACPMessage(trigger agent.Trigger, acpProvider string) string {
 	} else {
 		// Mirrors prompt.py's _GLOBAL_CONTEXT_SUFFIX verbatim.
 		b.WriteString("\n\n## Current Context\n" +
-			"You are a global Paca agent, not scoped to any single project. You may " +
+			"You are a global agent, not scoped to any single project. You may " +
 			"have been invited into one or more projects and can act in any of " +
 			"them, plus admin-level tools (managing users, global roles, projects) " +
 			"if your own role grants them.\n" +
@@ -91,6 +91,8 @@ func BuildACPMessage(trigger agent.Trigger, acpProvider string) string {
 			"requires it** — call `list_projects` first if you don't already know " +
 			"which project the user means; never assume a single current project.\n")
 	}
+
+	b.WriteString(agent.IntroductionGuidance)
 
 	b.WriteString("\n\n## Trigger Context\n")
 	fmt.Fprintf(&b, "Action type: %s\n", actionTypeLabel(trigger))

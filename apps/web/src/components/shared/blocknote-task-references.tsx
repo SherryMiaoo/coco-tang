@@ -15,6 +15,7 @@ import { HoverCard, HoverCardContent } from "@/components/ui/hover-card";
 import { useTaskReferenceMode } from "@/hooks/use-task-reference-mode";
 import { type Task, taskByKeyQueryOptions } from "@/lib/interaction-api";
 import { type TaskStatus, taskStatusesQueryOptions } from "@/lib/project-api";
+import { displayStatusName } from "@/lib/status-display";
 import type { customSchema } from "./blocknote-schema";
 import { taskReferencePluginKey } from "./blocknote-task-reference-decorations";
 
@@ -133,7 +134,12 @@ export function TaskReferenceView({
 				[...verifiedTasks].map(([key, task]) => {
 					if (mode !== "chip") return [key, ""];
 					const status = findStatus(task);
-					return [key, status ? `${task.title} · ${status.name}` : task.title];
+					return [
+						key,
+						status
+							? `${task.title} · ${displayStatusName(status.name)}`
+							: task.title,
+					];
 				}),
 			),
 		[mode, verifiedTasks, findStatus],
@@ -285,7 +291,7 @@ export function TaskReferenceView({
 											backgroundColor: previewStatus.color ?? undefined,
 										}}
 									/>
-									{previewStatus.name}
+									{displayStatusName(previewStatus.name)}
 								</div>
 							)}
 						</div>

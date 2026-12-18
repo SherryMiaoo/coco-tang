@@ -38,6 +38,7 @@ import {
 } from "@/lib/project-api";
 import { createLoadMoreScrollHandler } from "@/lib/scroll-pagination";
 import { isMacPlatform, SHORTCUT_DISPLAY } from "@/lib/shortcuts/keymap";
+import { displayStatusName } from "@/lib/status-display";
 import { toBulkChanges, useBulkTaskActions } from "./bulk-task-actions";
 import {
 	getPriority,
@@ -212,7 +213,9 @@ export function TaskContextMenu({
 										className="size-2 rounded-full shrink-0"
 										style={{ background: s.color ?? undefined }}
 									/>
-									<span className="flex-1 truncate">{s.name}</span>
+									<span className="flex-1 truncate">
+										{displayStatusName(s.name)}
+									</span>
 									{all((tk) => tk.status_id === s.id) && (
 										<Check className="size-3.5 text-primary shrink-0" />
 									)}

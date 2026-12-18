@@ -73,6 +73,7 @@ import {
 } from "@/lib/project-api";
 import { memberAvatar } from "@/lib/provider-logos";
 import { useSprintDirectory } from "@/lib/sprint-directory";
+import { displayStatusName } from "@/lib/status-display";
 import { cn } from "@/lib/utils";
 import { resolveCalendarDateField } from "./calendar-scale";
 import {
@@ -521,7 +522,7 @@ function StatusFilterSection({
 							<CheckRow
 								key={status.id}
 								id={`status-${status.id}`}
-								label={status.name}
+								label={displayStatusName(status.name)}
 								checked={isAll || selectedIds.includes(status.id)}
 								onChange={() => toggle(status.id)}
 								dot={

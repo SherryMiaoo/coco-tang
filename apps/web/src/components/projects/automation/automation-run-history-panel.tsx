@@ -13,6 +13,7 @@ import {
 	type AutomationRun,
 	automationRunStepsQueryOptions,
 } from "@/lib/automation-api";
+import { taskQueryOptions } from "@/lib/interaction-api";
 import { timeAgo } from "@/lib/time-ago";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,7 @@ interface AutomationRunHistoryPanelProps {
 		isError?: boolean;
 		onLoadMore: () => void;
 	};
-	nodeLabel: (nodeId: string) => string;
+	nodeLabel: (nodeId: string, matchedHandle?: unknown) => string;
 }
 
 const RUN_STATUS_ICON = {
@@ -62,38 +63,52 @@ export function AutomationRunHistoryPanel({
 	}
 
 	return (
-		<div className="flex-1 overflow-y-auto p-4 space-y-2">
+		<div className="flex-1 overflow-y-auto p-5 space-y-3 bg-muted/25">
 			{runs.map((run) => {
 				const Icon = RUN_STATUS_ICON[run.status];
 				const expanded = expandedRunId === run.id;
 				return (
 					<div
 						key={run.id}
-						className="rounded-lg border border-border/60 bg-card overflow-hidden"
+						className="rounded-xl border border-border bg-card shadow-sm overflow-hidden"
 					>
 						<button
 							type="button"
 							onClick={() => setExpandedRunId(expanded ? null : run.id)}
-							className="flex w-full items-center gap-2 px-3 py-2.5 text-left hover:bg-muted/40"
+							className="flex w-full items-center gap-3 px-4 py-4 text-left hover:bg-muted/40"
 						>
 							{expanded ? (
-								<ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+								<ChevronDown className="size-4 shrink-0 text-muted-foreground" />
 							) : (
-								<ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+								<ChevronRight className="size-4 shrink-0 text-muted-foreground" />
 							)}
 							<Icon
 								className={cn(
-									"size-3.5 shrink-0",
+									"size-4 shrink-0",
 									run.status === "completed" && "text-success",
 									run.status === "failed" && "text-destructive",
-									run.status === "running" &&
-										"text-muted-foreground animate-pulse",
+									run.status === "running" && "text-blue-500 animate-pulse",
 								)}
 							/>
-							<span className="text-xs font-medium flex-1">
+							<span
+								className={cn(
+									"rounded-full px-3 py-1 text-sm font-semibold",
+									run.status === "completed" && "bg-success/10 text-success",
+									run.status === "failed" &&
+										"bg-destructive/10 text-destructive",
+									run.status === "running" &&
+										"bg-blue-500/10 text-blue-600 dark:text-blue-400",
+								)}
+							>
 								{t(`automation.runHistory.status.${run.status}`)}
 							</span>
-							<span className="text-xs text-muted-foreground">
+							{run.task_id && (
+								<RunTask projectId={projectId} taskId={run.task_id} />
+							)}
+							<span
+								className="ml-auto text-sm text-muted-foreground"
+								title={new Date(run.started_at).toLocaleString()}
+							>
 								{t("automation.runHistory.startedAt", {
 									time: timeAgo(run.started_at, tCommon),
 								})}
@@ -103,6 +118,8 @@ export function AutomationRunHistoryPanel({
 							<RunSteps
 								projectId={projectId}
 								automationId={automationId}
+								key={run.status}
+								running={run.status === "running"}
 								runId={run.id}
 								nodeLabel={nodeLabel}
 							/>
@@ -120,22 +137,38 @@ export function AutomationRunHistoryPanel({
 	);
 }
 
+function RunTask({ projectId, taskId }: { projectId: string; taskId: string }) {
+	const { data: task } = useQuery({
+		...taskQueryOptions(projectId, taskId),
+		retry: false,
+	});
+	return task ? (
+		<span className="min-w-0 flex-1 truncate text-sm font-medium">
+			{task.title}
+		</span>
+	) : null;
+}
+
 function RunSteps({
 	projectId,
 	automationId,
 	runId,
+	running,
 	nodeLabel,
 }: {
 	projectId: string;
 	automationId: string;
 	runId: string;
-	nodeLabel: (nodeId: string) => string;
+	running: boolean;
+	nodeLabel: (nodeId: string, matchedHandle?: unknown) => string;
 }) {
 	const { t } = useTranslation("projects");
 	const { t: tCommon } = useTranslation("common");
-	const { data: steps = [], isLoading } = useQuery(
-		automationRunStepsQueryOptions(projectId, automationId, runId),
-	);
+	const { data: steps = [], isLoading } = useQuery({
+		...automationRunStepsQueryOptions(projectId, automationId, runId),
+		refetchInterval: running ? 3000 : false,
+		refetchOnMount: "always",
+	});
 
 	if (isLoading) {
 		return <div className="px-3 py-2 text-xs text-muted-foreground">…</div>;
@@ -146,7 +179,7 @@ function RunSteps({
 			{steps.map((step) => {
 				const Icon = STEP_STATUS_ICON[step.status];
 				return (
-					<div key={step.id} className="space-y-1.5 px-3 py-2">
+					<div key={step.id} className="space-y-2 px-5 py-3">
 						<div className="flex items-center gap-2">
 							<Icon
 								className={cn(
@@ -156,24 +189,24 @@ function RunSteps({
 									step.status === "skipped" && "text-muted-foreground",
 								)}
 							/>
-							<span className="text-xs flex-1 truncate">
-								{nodeLabel(step.node_id)}
+							<span className="text-sm font-medium flex-1 break-words">
+								{nodeLabel(step.node_id, step.output_snapshot?.matched_handle)}
 							</span>
 							<time
 								dateTime={step.executed_at}
 								title={new Date(step.executed_at).toLocaleString()}
-								className="text-[10px] text-muted-foreground"
+								className="text-xs text-muted-foreground"
 							>
 								{t("automation.runHistory.step.executedAt", {
 									time: timeAgo(step.executed_at, tCommon),
 								})}
 							</time>
-							<span className="text-[10px] font-mono text-muted-foreground">
+							<span className="text-xs font-medium text-muted-foreground">
 								{t(`automation.runHistory.stepStatus.${step.status}`)}
 							</span>
 						</div>
 						{step.error && (
-							<p className="whitespace-pre-wrap break-words text-xs text-destructive">
+							<p className="whitespace-pre-wrap break-words rounded-md bg-destructive/10 p-3 text-sm text-destructive">
 								{step.error}
 							</p>
 						)}
@@ -213,7 +246,7 @@ function StepSnapshot({
 				{text}
 			</pre>
 			{truncated && (
-				<p className="mt-1 text-[10px] text-muted-foreground">
+				<p className="mt-1 text-xs text-muted-foreground">
 					{t("automation.runHistory.step.truncated", {
 						limit: STEP_SNAPSHOT_CHARACTER_LIMIT,
 					})}

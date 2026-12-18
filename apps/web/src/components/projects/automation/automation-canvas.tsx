@@ -4,6 +4,7 @@ import {
 	Controls,
 	type Edge,
 	Handle,
+	MarkerType,
 	type Node,
 	type NodeProps,
 	Position,
@@ -13,7 +14,7 @@ import {
 	useUpdateNodeInternals,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { GitBranch, Play, Trash2, Zap } from "lucide-react";
+import { GitBranch, Play, Trash2, UserRoundCheck, Zap } from "lucide-react";
 import {
 	type CSSProperties,
 	useCallback,
@@ -52,6 +53,12 @@ const KIND_STYLES: Record<
 	string,
 	{ border: string; bg: string; text: string; icon: typeof Zap }
 > = {
+	handoff: {
+		border: "border-amber-500/60",
+		bg: "bg-amber-500/10",
+		text: "text-amber-700 dark:text-amber-400",
+		icon: UserRoundCheck,
+	},
 	trigger: {
 		border: "border-blue-500/50",
 		bg: "bg-blue-500/10",
@@ -65,9 +72,9 @@ const KIND_STYLES: Record<
 		icon: GitBranch,
 	},
 	action: {
-		border: "border-warning/50",
-		bg: "bg-warning/10",
-		text: "text-warning",
+		border: "border-emerald-500/50",
+		bg: "bg-emerald-500/10",
+		text: "text-emerald-700 dark:text-emerald-400",
 		icon: Play,
 	},
 };
@@ -83,7 +90,10 @@ function NodeShell({ data }: NodeProps<Node<BaseNodeData>>) {
 		onSelect,
 		onDelete,
 	} = data;
-	const style = KIND_STYLES[node.kind];
+	const style =
+		node.type === "add_comment" && node.config.human_handoff === true
+			? KIND_STYLES.handoff
+			: KIND_STYLES[node.kind];
 	const Icon = style.icon;
 
 	return (
@@ -92,7 +102,7 @@ function NodeShell({ data }: NodeProps<Node<BaseNodeData>>) {
 		<div
 			onClick={onSelect}
 			className={cn(
-				"group relative w-64 rounded-xl border-2 bg-card shadow-sm hover:shadow-md cursor-pointer transition-shadow",
+				"group relative w-64 rounded-xl border border-t-[3px] bg-card shadow-md shadow-black/5 hover:shadow-md cursor-pointer transition-shadow",
 				style.border,
 				selected && "shadow-md ring-2 ring-offset-2 ring-offset-background",
 				selected && style.border.replace("border-", "ring-"),
@@ -106,33 +116,33 @@ function NodeShell({ data }: NodeProps<Node<BaseNodeData>>) {
 					className="size-2.5! bg-muted-foreground/50! border-2! border-background!"
 				/>
 			)}
-			<div className="px-3 py-2.5">
+			<div className="px-3 py-4">
 				<div className="flex items-center gap-2">
 					<div
 						className={cn(
-							"flex size-6 shrink-0 items-center justify-center rounded-md",
+							"flex size-9 shrink-0 items-center justify-center rounded-md",
 							style.bg,
 						)}
 					>
-						<Icon className={cn("size-3.5", style.text)} />
+						<Icon className={cn("size-4", style.text)} />
 					</div>
 					<div className="min-w-0 flex-1">
 						<div
-							className={cn("text-xs font-medium truncate", style.text)}
+							className={cn("text-sm font-semibold truncate", style.text)}
 							title={label}
 						>
 							{label}
 						</div>
 						{description && (
 							<div
-								className="space-y-0.5 text-sm font-semibold text-foreground"
+								className="mt-1 space-y-0.5 text-base font-semibold text-foreground"
 								title={description}
 							>
 								{description.split("\n").map((line, i) => (
 									<div
 										// biome-ignore lint/suspicious/noArrayIndexKey: lines are a stable ordered render of a description string, no natural key
 										key={i}
-										className="truncate"
+										className="line-clamp-2 text-balance break-words"
 									>
 										{line}
 									</div>
@@ -258,10 +268,10 @@ function ConditionBranchRows({
 			{branches.map((b, i) => (
 				<div
 					key={b.handle}
-					className="relative flex items-center gap-2 border-b border-border/50 px-3 py-1.5"
+					className="relative flex items-center gap-2 border-b border-border/50 px-4 py-2"
 				>
 					<span
-						className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground"
+						className="min-w-0 flex-1 truncate text-sm font-medium"
 						title={b.label || undefined}
 					>
 						{b.label ||
@@ -277,8 +287,8 @@ function ConditionBranchRows({
 					/>
 				</div>
 			))}
-			<div className="relative flex items-center gap-2 px-3 py-1.5">
-				<span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground italic">
+			<div className="relative flex items-center gap-2 px-4 py-2">
+				<span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
 					{t("automation.nodeConfig.description.elseShort")}
 				</span>
 				<Handle
@@ -396,12 +406,15 @@ export function AutomationCanvas({
 				sourceHandle: e.source_handle ?? "default",
 				target: e.target_node_id,
 				targetHandle: "default",
-				animated: true,
+				markerEnd: {
+					type: MarkerType.ArrowClosed,
+					color: "var(--muted-foreground)",
+				},
 				selected: e.id === selectedEdgeId,
 				style:
 					e.id === selectedEdgeId
 						? { stroke: "var(--color-primary)", strokeWidth: 2.5 }
-						: undefined,
+						: { stroke: "var(--muted-foreground)", strokeWidth: 2 },
 			})),
 		[edges, selectedEdgeId],
 	);
@@ -430,7 +443,7 @@ export function AutomationCanvas({
 						}}
 						className="flex items-center gap-1.5 rounded-lg border border-destructive/30 bg-card px-3 py-1.5 text-xs font-medium text-destructive shadow-lg hover:bg-destructive hover:text-destructive-foreground transition-colors"
 					>
-						<Trash2 className="size-3.5" />
+						<Trash2 className="size-4" />
 						{t("automation.canvas.deleteEdge")}
 					</button>
 				</div>
@@ -457,9 +470,11 @@ export function AutomationCanvas({
 					elementsSelectable
 					fitView
 					proOptions={{ hideAttribution: true }}
-					className={cn(!canEdit && "opacity-90")}
+					minZoom={0.2}
+					fitViewOptions={{ padding: 0.06, maxZoom: 1.2 }}
+					className="bg-muted/30"
 				>
-					<Background gap={20} />
+					<Background gap={24} size={1.2} color="var(--border)" />
 					<Controls
 						showInteractive={false}
 						style={

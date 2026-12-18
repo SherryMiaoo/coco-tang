@@ -14,6 +14,7 @@ import {
 	taskStatusesQueryOptions,
 	taskTypesQueryOptions,
 } from "@/lib/project-api";
+import { displayStatusName } from "@/lib/status-display";
 import { cn } from "@/lib/utils";
 
 import { ListGroup } from "../projects/interactions/list-group";
@@ -52,7 +53,7 @@ function combineStatuses(results: { data?: TaskStatus[] }[]) {
 // another are different rows. The filter tabs merge them by name, so one tab
 // covers every project that uses that status name.
 function statusKey(status: TaskStatus): string {
-	return status.name.trim().toLowerCase();
+	return displayStatusName(status.name).trim().toLowerCase();
 }
 
 function buildStatusTabs(
@@ -71,7 +72,7 @@ function buildStatusTabs(
 		} else {
 			tabs.set(key, {
 				key,
-				label: status.name,
+				label: displayStatusName(status.name),
 				color: status.color,
 				count: 1,
 				order: [STATUS_CATEGORIES.indexOf(status.category), status.position],
@@ -105,7 +106,7 @@ function AssignedTasksListSkeleton() {
 }
 
 export function AssignedTasksList() {
-	const { t } = useTranslation("shared");
+	const { t, i18n } = useTranslation("shared");
 	const navigate = useNavigate();
 	const [statusFilter, setStatusFilter] = useState(ALL_FILTER);
 
@@ -171,9 +172,10 @@ export function AssignedTasksList() {
 		combine: combineStatuses,
 	});
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: tab labels and keys go through displayStatusName, which depends on the active language
 	const statusTabs = useMemo(
 		() => buildStatusTabs(tasks, statusById),
-		[tasks, statusById],
+		[tasks, statusById, i18n.language],
 	);
 	// Fall back to "All" when the selected status no longer has any tasks,
 	// e.g. after the last blocked task was unblocked.

@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { Task } from "@/lib/interaction-api";
 import type { TaskStatus, TaskType } from "@/lib/project-api";
+import { displayStatusName } from "@/lib/status-display";
 import { cn } from "@/lib/utils";
 import { AssigneePicker } from "../assignee-picker";
 import {
@@ -216,7 +217,9 @@ export function SubtaskRow({
 											background: status.color ?? "var(--muted-foreground)",
 										}}
 									/>
-									<span className="truncate">{status.name}</span>
+									<span className="truncate">
+										{displayStatusName(status.name)}
+									</span>
 								</>
 							) : (
 								<span className="text-muted-foreground/90">—</span>
@@ -232,7 +235,7 @@ export function SubtaskRow({
 										className="size-2 rounded-full shrink-0 mr-2"
 										style={{ background: s.color ?? undefined }}
 									/>
-									{s.name}
+									{displayStatusName(s.name)}
 									{s.id === task.status_id && (
 										<Check className="size-3.5 text-primary ml-auto" />
 									)}
@@ -246,7 +249,7 @@ export function SubtaskRow({
 							className="size-1.5 rounded-full shrink-0"
 							style={{ background: status.color ?? "var(--muted-foreground)" }}
 						/>
-						<span className="truncate">{status.name}</span>
+						<span className="truncate">{displayStatusName(status.name)}</span>
 					</span>
 				) : (
 					<span className="text-xs text-muted-foreground/90">—</span>

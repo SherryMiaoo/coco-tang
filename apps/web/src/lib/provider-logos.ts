@@ -12,7 +12,7 @@ import type { ProjectMember } from "./project-api";
 // Deliberately covers only the mainstream providers users are realistically
 // likely to pick — not the full ~115-entry raw LLM catalog (most of which
 // are non-chat or extremely niche). Anything unmapped here falls back to the
-// Paca avatar (see resolveAvatarSrc below).
+// DeepSeek logo (see resolveAvatarSrc below).
 const LLM_PROVIDER_LOGOS: Record<string, string> = {
 	anthropic: "/provider-logos/anthropic.svg",
 	openai: "/provider-logos/openai.svg",
@@ -33,7 +33,7 @@ const LLM_PROVIDER_LOGOS: Record<string, string> = {
 };
 
 // "custom" has no fixed provider identity, so it's intentionally unmapped —
-// falls back to the Paca avatar like any other unmapped provider. "goose" is
+// falls back to the DeepSeek logo like any other unmapped provider. "goose" is
 // likewise unmapped for now, not because it lacks an identity but because no
 // Goose asset has been sourced from @lobehub/icons-static-svg yet (see the
 // module doc comment) — add an entry once one has, rather than guessing at
@@ -59,7 +59,7 @@ function lookupProviderLogo(
 		// acp_provider name the same underlying CLI, just via two different
 		// execution paths (see agentdom.Agent.CLIProvider's doc comment).
 		// cursor-agent has no entry (no asset sourced yet — same reasoning
-		// as "goose" above) and falls back to the Paca avatar.
+		// as "goose" above) and falls back to the DeepSeek logo.
 		return cliProvider ? ACP_PROVIDER_LOGOS[cliProvider] : undefined;
 	}
 	return llmProvider
@@ -73,7 +73,7 @@ function lookupProviderLogo(
 // what to show. The chain lives only here:
 //
 //   human            uploaded avatar  -> initials
-//   agent            uploaded avatar  -> provider logo -> Paca avatar
+//   agent            uploaded avatar  -> provider logo -> DeepSeek logo
 //   service account  uploaded avatar  -> Paca avatar
 //
 // The adapters below (agentAvatar / memberAvatar / notificationActorAvatar /
@@ -91,14 +91,18 @@ export interface AgentProviderInfo {
 	cliProvider?: string | null;
 }
 
-/** The Paca mark, the last-resort avatar for agents and service accounts. */
+/** The Paca mark, the last-resort avatar for service accounts. */
 export const PACA_AVATAR_LIGHT = "/paca-logo.svg";
 export const PACA_AVATAR_DARK = "/paca-logo-dark.svg";
 
+/** The last-resort avatar for agents whose provider has no logo. */
+export const AGENT_FALLBACK_AVATAR = "/provider-logos/deepseek.svg";
+
 /**
  * Resolves the image to show for an avatar, or undefined when the chain ends
- * in initials (humans only) or in the Paca mark (see EntityAvatar, which
- * draws the mark itself so it can follow the light/dark theme).
+ * in initials (humans only) or in the Paca mark (service accounts; see
+ * EntityAvatar, which draws the mark itself so it can follow the light/dark
+ * theme).
  */
 export function resolveAvatarSrc(
 	type: AvatarSubject,
@@ -106,12 +110,16 @@ export function resolveAvatarSrc(
 	agent?: AgentProviderInfo,
 ): string | undefined {
 	if (avatarUrl) return stableSignedUrl(avatarUrl);
-	if (type !== "agent" || !agent) return undefined;
-	return lookupProviderLogo(
-		agent.agentType ?? undefined,
-		agent.llmProvider ?? undefined,
-		agent.acpProvider,
-		agent.cliProvider,
+	if (type !== "agent") return undefined;
+	return (
+		(agent &&
+			lookupProviderLogo(
+				agent.agentType ?? undefined,
+				agent.llmProvider ?? undefined,
+				agent.acpProvider,
+				agent.cliProvider,
+			)) ||
+		AGENT_FALLBACK_AVATAR
 	);
 }
 

@@ -17,6 +17,7 @@ import {
 	type TaskStatus,
 	type TaskType,
 } from "@/lib/project-api";
+import { displayStatusName } from "@/lib/status-display";
 import { getTaskTypeIconComponent } from "../../task-types/task-type-icons";
 import { AssigneePicker } from "../assignee-picker";
 import { EpicIcon, EpicPickerList } from "../epic-picker-list";
@@ -120,7 +121,7 @@ export function PropertiesPanel({
 
 	const statusOptions: SelectOption[] = statuses.map((s) => ({
 		value: s.id,
-		label: s.name,
+		label: displayStatusName(s.name),
 		colorDot: s.color ?? undefined,
 	}));
 

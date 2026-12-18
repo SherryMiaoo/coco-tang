@@ -12,6 +12,7 @@ import {
 	type TaskStatus,
 	taskStatusesQueryOptions,
 } from "@/lib/project-api";
+import { displayStatusName } from "@/lib/status-display";
 import { cn } from "@/lib/utils";
 import {
 	type BucketedTask,
@@ -305,7 +306,7 @@ function DueSection({
 													: undefined
 											}
 										/>
-										{status.name}
+										{displayStatusName(status.name)}
 									</span>
 								) : null}
 								{days !== null && task.due_date ? (

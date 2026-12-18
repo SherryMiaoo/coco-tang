@@ -9,6 +9,21 @@ import (
 	"github.com/Paca-AI/agent-runner/internal/agent"
 )
 
+func TestIntroductionGuidance(t *testing.T) {
+	for _, projectID := range []uuid.UUID{uuid.Nil, uuid.New()} {
+		trigger := agent.Trigger{ProjectID: projectID, TriggerType: agent.TriggerChatMessage, Message: "用三句话介绍你自己"}
+		msg := buildInitialMessage(trigger)
+		for _, want := range []string{trigger.Message, "role, expertise, and responsibilities", "coco tang"} {
+			if !strings.Contains(msg, want) {
+				t.Errorf("missing %q in %s", want, msg)
+			}
+		}
+		if strings.Contains(msg, "Paca") {
+			t.Errorf("unexpected upstream branding in %s", msg)
+		}
+	}
+}
+
 func TestBuildInitialMessage_IncludesOnlyPerTurnContentNoSystemPromptNoSkills(t *testing.T) {
 	// buildInitialMessage takes no agent.Config at all any more: neither the
 	// system prompt (delivered via .goosehints — see hints.go) nor any
@@ -68,7 +83,7 @@ func TestBuildInitialMessage_GlobalChatGetsGlobalContextNotAProjectUUID(t *testi
 	if strings.Contains(msg, uuid.Nil.String()) {
 		t.Errorf("global-chat message should never mention the nil project UUID, got:\n%s", msg)
 	}
-	if !strings.Contains(msg, "global Paca agent") {
+	if !strings.Contains(msg, "global agent") {
 		t.Errorf("expected global-agent framing, got:\n%s", msg)
 	}
 	if !strings.Contains(msg, "call `list_projects`") {
@@ -89,7 +104,7 @@ func TestBuildInitialMessage_ProjectScopedChatStillGetsProjectUUID(t *testing.T)
 	if !strings.Contains(msg, projectID.String()) {
 		t.Errorf("project-scoped message should mention the project UUID, got:\n%s", msg)
 	}
-	if strings.Contains(msg, "global Paca agent") {
+	if strings.Contains(msg, "global agent") {
 		t.Errorf("project-scoped message should not use global-agent framing, got:\n%s", msg)
 	}
 }

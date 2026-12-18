@@ -25,6 +25,7 @@ import {
 	projectQueryOptions,
 } from "@/lib/project-api";
 import { useCurrentContextStore } from "@/lib/shortcuts/current-context-store";
+import { displayStatusName } from "@/lib/status-display";
 import { cleanBlocks, cn } from "@/lib/utils";
 import { getTaskTypeIconComponent } from "../../task-types/task-type-icons";
 import { getPriority } from "../priority";
@@ -365,7 +366,7 @@ export function TaskDetailModal({
 												boxShadow: `0 0 6px ${status.color ?? "var(--muted-foreground)"}40`,
 											}}
 										/>
-										{status.name}
+										{displayStatusName(status.name)}
 									</span>
 								)}
 								<TaskAgentChip projectId={task.project_id} taskId={task.id} />

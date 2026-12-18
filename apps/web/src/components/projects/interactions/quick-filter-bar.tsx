@@ -25,6 +25,7 @@ import type {
 	TaskStatus,
 	TaskType,
 } from "@/lib/project-api";
+import { displayStatusName } from "@/lib/status-display";
 import { cn } from "@/lib/utils";
 import { AssigneeQuickFilter } from "./assignee-quick-filter";
 import { EpicIcon, EpicPickerList } from "./epic-picker-list";
@@ -139,7 +140,7 @@ export function QuickFilterBar({
 							}
 							options={statuses.map((s) => ({
 								value: s.id,
-								label: s.name,
+								label: displayStatusName(s.name),
 								colorDot: s.color ?? undefined,
 							}))}
 						/>

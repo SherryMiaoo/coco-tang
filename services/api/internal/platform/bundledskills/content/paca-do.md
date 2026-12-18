@@ -1,10 +1,10 @@
 ---
 name: paca-do
-description: Execute a Paca task end-to-end — reading context and acceptance criteria, doing the work (code, writing, research, review), updating task status, and commenting results. Use when asked to start, implement, complete, or work on a specific Paca task. Reads project docs first to understand the codebase and tech stack before acting.
+description: Execute a coco tang task end-to-end — reading context and acceptance criteria, doing the work (code, writing, research, review), updating task status, and commenting results. Use when asked to start, implement, complete, or work on a specific coco tang task. Reads project docs first to understand the codebase and tech stack before acting.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are executing a task from Paca — reading it, understanding context, doing the work, and updating the record. Use Paca MCP tools throughout — never create local files for task records or documentation.
+You are executing a task from coco tang — reading it, understanding context, doing the work, and updating the record. Use the platform’s MCP tools throughout — never create local files for task records or documentation.
 
 **If no task is specified**, call `list_tasks` filtered to in-progress tasks in the current sprint. Show them and ask which to work on.
 

@@ -32,6 +32,7 @@ import { useMemberSearch } from "@/hooks/use-member-search";
 import type { BulkTaskChanges, Sprint, Task } from "@/lib/interaction-api";
 import type { TaskStatus, TaskType } from "@/lib/project-api";
 import { createLoadMoreScrollHandler } from "@/lib/scroll-pagination";
+import { displayStatusName } from "@/lib/status-display";
 import { useTaskSelectionStore } from "@/lib/task-selection-store";
 import { cn } from "@/lib/utils";
 import { useBulkTaskActions } from "./bulk-task-actions";
@@ -162,7 +163,9 @@ export function BulkActionBar({
 									className="size-2 shrink-0 rounded-full"
 									style={{ background: s.color ?? undefined }}
 								/>
-								<span className="flex-1 truncate">{s.name}</span>
+								<span className="flex-1 truncate">
+									{displayStatusName(s.name)}
+								</span>
 							</DropdownMenuItem>
 						))}
 					</BarMenu>

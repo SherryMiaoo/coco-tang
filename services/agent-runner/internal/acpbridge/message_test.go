@@ -9,6 +9,21 @@ import (
 	"github.com/Paca-AI/agent-runner/internal/agent"
 )
 
+func TestIntroductionGuidance(t *testing.T) {
+	for _, projectID := range []uuid.UUID{uuid.Nil, uuid.New()} {
+		trigger := agent.Trigger{ProjectID: projectID, TriggerType: agent.TriggerChatMessage, Message: "用三句话介绍你自己"}
+		msg := BuildACPMessage(trigger, "codex")
+		for _, want := range []string{trigger.Message, "role, expertise, and responsibilities", "coco tang"} {
+			if !strings.Contains(msg, want) {
+				t.Errorf("missing %q in %s", want, msg)
+			}
+		}
+		if strings.Contains(msg, "Paca") {
+			t.Errorf("unexpected upstream branding in %s", msg)
+		}
+	}
+}
+
 func TestBuildACPMessagePrefixesPacaSkill(t *testing.T) {
 	trigger := agent.Trigger{Message: "Do something", TriggerType: agent.TriggerChatMessage}
 	result := BuildACPMessage(trigger, "claude-code")

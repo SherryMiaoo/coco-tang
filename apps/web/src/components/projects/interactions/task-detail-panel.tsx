@@ -10,6 +10,7 @@ import {
 import { formatDate } from "@/lib/format-date";
 import type { Task } from "@/lib/interaction-api";
 import type { TaskStatus, TaskType } from "@/lib/project-api";
+import { displayStatusName } from "@/lib/status-display";
 
 import { getPriority } from "./priority";
 
@@ -71,7 +72,7 @@ export function TaskDetailPanel({
 													: undefined,
 											}}
 										/>
-										{status.name}
+										{displayStatusName(status.name)}
 									</span>
 								)}
 							</div>

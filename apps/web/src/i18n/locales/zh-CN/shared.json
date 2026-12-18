@@ -125,15 +125,15 @@
 			"inDays_other": "{{count}} 天后到期"
 		},
 		"waitingTasks": {
-			"title": "Waiting tasks",
-			"description": "Open tasks with the least recent activity, across all your projects",
-			"subtitle": "Sorted by last activity",
-			"columns": "Columns",
-			"showCount": "Show {{count}}",
-			"emptyTitle": "Nothing is stuck",
-			"emptyDescription": "No open tasks are waiting on anyone right now.",
-			"loadError": "Couldn't load waiting tasks. Please try again.",
-			"moreHidden": "More waiting tasks are not shown"
+			"title": "等待中的任务",
+			"description": "所有项目中最久没有动静的未完成任务",
+			"subtitle": "按最近活动排序",
+			"columns": "列",
+			"showCount": "显示 {{count}} 条",
+			"emptyTitle": "没有停滞的任务",
+			"emptyDescription": "现在没有搁置等待处理的未完成任务。",
+			"loadError": "等待中的任务加载失败，请重试。",
+			"moreHidden": "还有更多等待中的任务未显示"
 		},
 		"projectsSection": {
 			"title": "项目",
