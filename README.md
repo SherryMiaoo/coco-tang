@@ -1,22 +1,22 @@
-<h1 align="center">coco-tang</h1>
+<h1 align="center">Cowoker</h1>
 
 <p align="center"><strong>AI 原生的项目与工作流工作台 · 飞书（Lark）风格</strong></p>
 
 <p align="center">
-  <img src="docs/assets/tang-home.png" alt="coco-tang 首页：飞书配色 + Tang 品牌" width="900" />
+  <img src="docs/assets/tang-home.png" alt="Cowoker 首页：飞书配色 + Cowoker 品牌" width="900" />
 </p>
 
 ---
 
 ## 这是什么
 
-coco-tang 是一个 AI 原生的项目与工作流工作台：人和 AI Agent 在同一个 Scrum 看板上协作，任务从计划、执行、检查到复盘全程可见。界面按飞书（Lark）的配色和观感设计，品牌统一为 Tang。
+Cowoker 是一个 AI 原生的项目与工作流工作台：人和 AI Agent 在同一个 Scrum 看板上协作，任务从计划、执行、检查到复盘全程可见。界面按飞书（Lark）的配色和观感设计，品牌统一为 Cowoker。
 
 ## 主要特性
 
 - **人机同板**：AI Agent 作为团队成员参与冲刺，和人在同一张 Scrumban 看板上分派、执行、更新任务
 - **飞书风格主题**：浅色 / 深色两套，主色、背景、边框、阴影按飞书取色
-- **Tang 品牌**：侧边栏 logo、favicon、页面标题、登录页与各处文案
+- **Cowoker 品牌**：侧边栏 logo、favicon、页面标题、登录页与各处文案
 - **多语言**：zh / en / es / fr / ja / ko / vi / pt-BR
 - **模型接入**：agent-runner 支持 OpenAI 兼容中转（api.tokenplus.cn），模型清单见 `services/agent-runner/data/llm_models.json`
 - **插件扩展**：前后端插件以 WASM 运行，自带权限沙箱

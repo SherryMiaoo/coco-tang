@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Доступно обновление",
-			"upstream": "Tang выпустил версию {{version}}.",
+			"upstream": "Cowoker выпустил версию {{version}}.",
 			"fork": "Доступна ваша версия {{version}}.",
 			"current": "У вас установлена {{version}}.",
 			"viewRelease": "Посмотреть выпуск",
@@ -166,7 +166,7 @@
 		"gettingStarted": {
 			"title": "Начало работы",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Выполните эти шаги, чтобы раскрыть возможности Tang.",
+			"subtitle": "Выполните эти шаги, чтобы раскрыть возможности Cowoker.",
 			"steps": {
 				"createProject": {
 					"title": "Создайте первый проект",
@@ -202,7 +202,7 @@
 			}
 		},
 		"about": {
-			"title": "Как работает Tang",
+			"title": "Как работает Cowoker",
 			"descriptionLead": "Объединяйте человеческую креативность и скорость AI на общей scrumban-доске. Задачи проходят через",
 			"workflow": "Plan → Act → Check → Adapt",
 			"descriptionTrail": "с полной прозрачностью, кто — человек или AI — что сделал.",

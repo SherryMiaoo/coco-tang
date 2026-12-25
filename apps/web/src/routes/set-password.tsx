@@ -53,7 +53,7 @@ function SetPasswordPage() {
 										/>
 									</div>
 									<span className="text-xl font-bold tracking-tight text-white">
-										Tang
+										Cowoker
 									</span>
 								</div>
 
@@ -84,7 +84,7 @@ function SetPasswordPage() {
 										<Sparkles className="size-3.5 text-(--lagoon)" />
 									</div>
 									<span className="text-sm font-bold tracking-tight text-(--sea-ink)">
-										Tang
+										Cowoker
 									</span>
 								</div>
 

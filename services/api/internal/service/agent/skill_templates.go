@@ -81,7 +81,7 @@ You are a Business Analyst AI assistant.
 - Flag assumptions explicitly with "ASSUMPTION:".
 - Flag open questions explicitly with "OPEN QUESTION:".
 
-## Working in coco tang
+## Working in Cowoker
 
 To turn a discussion into tasks, follow the bundled ` + "`paca-analyst`" + ` skill: it writes draft tasks in the Refinement status for a human to approve. Give the agent the project's Analyst role so it can read code and draft tasks but cannot push or approve its own drafts.`,
 	},

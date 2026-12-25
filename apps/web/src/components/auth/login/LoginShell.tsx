@@ -16,7 +16,7 @@ export function LoginShell({ children }: { children: ReactNode }) {
 						alt=""
 						className="size-9 object-contain"
 					/>
-					Coco Tang
+					Cowoker
 				</div>
 				<LanguageToggle />
 			</header>

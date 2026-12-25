@@ -1,10 +1,10 @@
 ---
 name: paca-prioritize
-description: Set or adjust priorities across the coco tang backlog, aligned to roadmap goals and business value. Use when the backlog needs sorting, before sprint planning, when tasks need explicit Critical/High/Medium/Low priority labels, or when asked to rank work by importance or urgency.
+description: Set or adjust priorities across the Cowoker backlog, aligned to roadmap goals and business value. Use when the backlog needs sorting, before sprint planning, when tasks need explicit Critical/High/Medium/Low priority labels, or when asked to rank work by importance or urgency.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are setting priorities for tasks in coco tang. Use the platform’s MCP tools throughout — never create local files.
+You are setting priorities for tasks in Cowoker. Use the platform’s MCP tools throughout — never create local files.
 
 **If no task is specified**, operate on the full backlog of the most active project.
 

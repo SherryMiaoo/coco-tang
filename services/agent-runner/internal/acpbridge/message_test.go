@@ -13,7 +13,7 @@ func TestIntroductionGuidance(t *testing.T) {
 	for _, projectID := range []uuid.UUID{uuid.Nil, uuid.New()} {
 		trigger := agent.Trigger{ProjectID: projectID, TriggerType: agent.TriggerChatMessage, Message: "用三句话介绍你自己"}
 		msg := BuildACPMessage(trigger, "codex")
-		for _, want := range []string{trigger.Message, "role, expertise, and responsibilities", "coco tang"} {
+		for _, want := range []string{trigger.Message, "role, expertise, and responsibilities", "Cowoker"} {
 			if !strings.Contains(msg, want) {
 				t.Errorf("missing %q in %s", want, msg)
 			}

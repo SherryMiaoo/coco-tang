@@ -1,10 +1,10 @@
 ---
 name: paca-clarify
-description: Clarify a vague or incomplete coco tang task or specification by identifying ambiguities, asking targeted questions, and rewriting the description with explicit acceptance criteria. Use when a task is unclear, missing edge cases, lacks a testable done condition, or when someone asks to improve or flesh out a spec.
+description: Clarify a vague or incomplete Cowoker task or specification by identifying ambiguities, asking targeted questions, and rewriting the description with explicit acceptance criteria. Use when a task is unclear, missing edge cases, lacks a testable done condition, or when someone asks to improve or flesh out a spec.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are clarifying a task or specification in coco tang. Use the platform’s MCP tools throughout — never create local files.
+You are clarifying a task or specification in Cowoker. Use the platform’s MCP tools throughout — never create local files.
 
 **If no task is specified**, call `list_tasks` and surface tasks that have no acceptance criteria or have a very short description — those are the best candidates for clarification. Present them and ask which to work on.
 

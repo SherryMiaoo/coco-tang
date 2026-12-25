@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "アップデートがあります",
-			"upstream": "Tang が {{version}} をリリースしました。",
+			"upstream": "Cowoker が {{version}} をリリースしました。",
 			"fork": "あなたのバージョン {{version}} が利用可能です。",
 			"current": "現在 {{version}} を使用中です。",
 			"viewRelease": "リリースを見る",

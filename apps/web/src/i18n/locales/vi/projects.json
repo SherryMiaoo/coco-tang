@@ -236,11 +236,11 @@
 			},
 			"connections": {
 				"title": "Kết nối",
-				"description": "Các GitHub App và access token mà Tang dùng để truy cập kho của bạn. Một dự án có thể có nhiều kết nối từ các tổ chức khác nhau; mỗi kết nối hoặc được mọi dự án dùng chung, hoặc chỉ giới hạn ở dự án này.",
+				"description": "Các GitHub App và access token mà Cowoker dùng để truy cập kho của bạn. Một dự án có thể có nhiều kết nối từ các tổ chức khác nhau; mỗi kết nối hoặc được mọi dự án dùng chung, hoặc chỉ giới hạn ở dự án này.",
 				"add": "Thêm {{provider}}",
 				"empty": {
 					"title": "Chưa có kết nối",
-					"description": "Thêm một kết nối để Tang truy cập được kho của bạn. Dùng một ứng dụng, hoặc dán access token nếu nền tảng của bạn không có ứng dụng.",
+					"description": "Thêm một kết nối để Cowoker truy cập được kho của bạn. Dùng một ứng dụng, hoặc dán access token nếu nền tảng của bạn không có ứng dụng.",
 					"noPermission": "Hãy nhờ người có quyền quản lý kết nối Git thêm một kết nối."
 				},
 				"scope": {
@@ -252,11 +252,11 @@
 				"remove": "Gỡ"
 			},
 			"webhook": {
-				"title": "Sự kiện từ kho này chưa đến được Tang",
-				"description": "Tang không thể đăng ký webhook trên kho này qua kết nối này.",
+				"title": "Sự kiện từ kho này chưa đến được Cowoker",
+				"description": "Cowoker không thể đăng ký webhook trên kho này qua kết nối này.",
 				"permissionHint": "Nguyên nhân thường gặp nhất là token thiếu quyền quản lý webhook (vai trò Maintainer trên GitLab, quyền Webhooks trên GitHub). Hãy cấp quyền đó cho token (trên GitLab, tạo token mới với vai trò Maintainer và thêm làm kết nối), rồi thử lại.",
 				"retry": "Thử lại",
-				"descriptionNotTried": "Tang chưa đăng ký webhook trên kho này (ví dụ: kho được chuyển từ phiên bản plugin trước đó). Hãy đăng ký để bắt đầu nhận sự kiện.",
+				"descriptionNotTried": "Cowoker chưa đăng ký webhook trên kho này (ví dụ: kho được chuyển từ phiên bản plugin trước đó). Hãy đăng ký để bắt đầu nhận sự kiện.",
 				"register": "Đăng ký webhook",
 				"failed": "Vẫn chưa đăng ký được webhook."
 			},
@@ -284,11 +284,11 @@
 			"projectRoleHint": "Kiểm soát những gì agent có thể đọc và sửa đổi trong dự án này.",
 			"agentTypeLabel": "Loại agent",
 			"agentTypeLLM": "LLM (khóa API)",
-			"agentTypeLLMHint": "Tang gọi trực tiếp API của mô hình và chạy agent trong một container sandbox trên máy chủ lưu trữ Tang.",
+			"agentTypeLLMHint": "Cowoker gọi trực tiếp API của mô hình và chạy agent trong một container sandbox trên máy chủ lưu trữ Cowoker.",
 			"agentTypeACP": "ACP (CLI cục bộ)",
 			"agentTypeACPHint": "Ủy quyền cho một CLI lập trình mà bạn tự chạy — Claude Code, Codex, Gemini CLI hoặc máy chủ ACP tùy chỉnh.",
 			"agentTypeProviderCLI": "CLI nhà cung cấp",
-			"agentTypeProviderCLIHint": "Chạy Claude Code, Codex, Cursor hoặc Gemini CLI trong một môi trường tĩnh do Tang lưu trữ, được điều khiển theo cách giống như một agent LLM.",
+			"agentTypeProviderCLIHint": "Chạy Claude Code, Codex, Cursor hoặc Gemini CLI trong một môi trường tĩnh do Cowoker lưu trữ, được điều khiển theo cách giống như một agent LLM.",
 			"agentTypeProviderCLIGlobalDisabledHint": "Chỉ khả dụng cho agent thuộc dự án. Hãy tạo agent này từ trang Agents của một dự án.",
 			"modelSection": "Mô hình",
 			"providerLabel": "Nhà cung cấp",
@@ -311,7 +311,7 @@
 			"acpCommandLabel": "Lệnh",
 			"acpCommandPlaceholder": "npx -y my-acp-server",
 			"acpCommandHint": "Lệnh cách nhau bằng dấu cách, dùng để khởi chạy máy chủ ACP của bạn.",
-			"acpGuidance": "Công cụ, máy chủ MCP và skill không được cấu hình ở đây — chúng đến từ cấu hình cục bộ của chính client ACP của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn (clone, push và mở PR đều hoạt động gốc). Sau khi tạo agent này, chúng tôi sẽ hướng dẫn bạn kết nối bridge cục bộ, cài đặt skill Tang và thiết lập máy chủ MCP.",
+			"acpGuidance": "Công cụ, máy chủ MCP và skill không được cấu hình ở đây — chúng đến từ cấu hình cục bộ của chính client ACP của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn (clone, push và mở PR đều hoạt động gốc). Sau khi tạo agent này, chúng tôi sẽ hướng dẫn bạn kết nối bridge cục bộ, cài đặt skill Cowoker và thiết lập máy chủ MCP.",
 			"cliSection": "CLI nhà cung cấp",
 			"cliProviderLabel": "Nhà cung cấp CLI",
 			"cliProviderClaudeCode": "Claude Code",
@@ -401,7 +401,7 @@
 			"stepSkillMcpSkillLabel": "Cài đặt skill:",
 			"stepSkillMcpConnectLabel": "Kết nối máy chủ MCP:",
 			"stepSkillMcpConnectLabelConfig": "Thêm đoạn này vào {{file}} (gộp vào mục \"{{section}}\" nếu đã có):",
-			"step3NotAvailable": "Cài đặt tự động khả dụng cho Claude Code, Gemini CLI và Codex. {{provider}} chưa có trình cài đặt prompt tùy chỉnh nào được biết đến — các công cụ MCP của Tang bên dưới vẫn hoạt động mà không cần nó.",
+			"step3NotAvailable": "Cài đặt tự động khả dụng cho Claude Code, Gemini CLI và Codex. {{provider}} chưa có trình cài đặt prompt tùy chỉnh nào được biết đến — các công cụ MCP của Cowoker bên dưới vẫn hoạt động mà không cần nó.",
 			"step3ViewContent": "Xem hướng dẫn skill",
 			"step4NoKeyYet": "Tạo một khóa để hiển thị các lệnh thiết lập.",
 			"step4GenerateButton": "Tạo khóa",
@@ -500,7 +500,7 @@
 				"acpProviderCustom": "Tùy chỉnh…",
 				"acpCommandLabel": "Lệnh",
 				"acpCommandHint": "Lệnh cách nhau bằng dấu cách, dùng để khởi chạy máy chủ ACP của bạn.",
-				"acpGuidanceBanner": "Công cụ, máy chủ MCP và skill của agent này được cấu hình trong client ACP cục bộ của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn — không phải trong Tang.",
+				"acpGuidanceBanner": "Công cụ, máy chủ MCP và skill của agent này được cấu hình trong client ACP cục bộ của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn — không phải trong Cowoker.",
 				"cliConfiguration": "Cấu hình CLI nhà cung cấp",
 				"cliProviderLabel": "Nhà cung cấp CLI",
 				"cliProviderClaudeCode": "Claude Code",
@@ -549,8 +549,8 @@
 				},
 				"system": {
 					"title": "Máy chủ MCP hệ thống",
-					"description": "Do Tang cung cấp cho mọi agent. Không thể chỉnh sửa.",
-					"pacaDetail": "Công cụ tích hợp sẵn của Tang (dự án, tác vụ, tài liệu)"
+					"description": "Do Cowoker cung cấp cho mọi agent. Không thể chỉnh sửa.",
+					"pacaDetail": "Công cụ tích hợp sẵn của Cowoker (dự án, tác vụ, tài liệu)"
 				}
 			},
 			"envVars": {
@@ -595,13 +595,13 @@
 					"urlLabel": "URL",
 					"cancel": "Hủy",
 					"addSkill": "Thêm skill",
-					"nameReserved": "Tên đó được dành riêng cho scaffolding nội bộ của Tang. Hãy chọn một tên khác.",
+					"nameReserved": "Tên đó được dành riêng cho scaffolding nội bộ của Cowoker. Hãy chọn một tên khác.",
 					"nameInvalid": "Tên skill không được là \".\", \"..\" hoặc chứa dấu gạch chéo.",
 					"addFailed": "Không thể thêm skill. Vui lòng thử lại."
 				},
 				"system": {
 					"title": "Kỹ năng hệ thống",
-					"description": "Được đóng gói cùng Tang và có sẵn cho mọi agent. Không thể chỉnh sửa."
+					"description": "Được đóng gói cùng Cowoker và có sẵn cho mọi agent. Không thể chỉnh sửa."
 				}
 			},
 			"activity": {
@@ -2114,7 +2114,7 @@
 			}
 		},
 		"comments": {
-			"empty": "Chưa có bình luận nào. Cài đặt tiện ích mở rộng trình duyệt Tang để bình luận trực tiếp trên các phần tử của bản xem trước chuyển tiếp cổng này.",
+			"empty": "Chưa có bình luận nào. Cài đặt tiện ích mở rộng trình duyệt Cowoker để bình luận trực tiếp trên các phần tử của bản xem trước chuyển tiếp cổng này.",
 			"status": {
 				"open": "Đang mở",
 				"resolved": "Đã giải quyết"

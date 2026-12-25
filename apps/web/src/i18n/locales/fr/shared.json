@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Mise à jour disponible",
-			"upstream": "Tang a publié la version {{version}}.",
+			"upstream": "Cowoker a publié la version {{version}}.",
 			"fork": "Votre version {{version}} est disponible.",
 			"current": "Vous utilisez la {{version}}.",
 			"viewRelease": "Voir la version",
@@ -150,7 +150,7 @@
 		"gettingStarted": {
 			"title": "Premiers pas",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Effectuez ces étapes pour exploiter pleinement la puissance de Tang.",
+			"subtitle": "Effectuez ces étapes pour exploiter pleinement la puissance de Cowoker.",
 			"steps": {
 				"createProject": {
 					"title": "Créez votre premier projet",
@@ -186,7 +186,7 @@
 			}
 		},
 		"about": {
-			"title": "Comment fonctionne Tang",
+			"title": "Comment fonctionne Cowoker",
 			"descriptionLead": "Combinez la créativité humaine et la rapidité de l'IA sur un tableau scrumban partagé. Les tâches suivent le cycle",
 			"workflow": "Planifier → Agir → Vérifier → Adapter",
 			"descriptionTrail": "avec une transparence totale sur qui — humain ou IA — a fait quoi.",

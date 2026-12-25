@@ -236,11 +236,11 @@
 			},
 			"connections": {
 				"title": "Connexions",
-				"description": "Les applications GitHub et jetons d'accès que Tang utilise pour atteindre vos dépôts. Un projet peut en avoir plusieurs, issus d'organisations différentes ; chacun est soit partagé par tous les projets, soit limité à celui-ci.",
+				"description": "Les applications GitHub et jetons d'accès que Cowoker utilise pour atteindre vos dépôts. Un projet peut en avoir plusieurs, issus d'organisations différentes ; chacun est soit partagé par tous les projets, soit limité à celui-ci.",
 				"add": "Ajouter {{provider}}",
 				"empty": {
 					"title": "Aucune connexion pour l'instant",
-					"description": "Ajoutez une connexion pour que Tang puisse atteindre vos dépôts. Utilisez une application, ou collez un jeton d'accès si votre plateforme n'en propose pas.",
+					"description": "Ajoutez une connexion pour que Cowoker puisse atteindre vos dépôts. Utilisez une application, ou collez un jeton d'accès si votre plateforme n'en propose pas.",
 					"noPermission": "Demandez à une personne pouvant gérer les connexions Git d'en ajouter une."
 				},
 				"scope": {
@@ -252,11 +252,11 @@
 				"remove": "Supprimer"
 			},
 			"webhook": {
-				"title": "Les événements de ce dépôt n'arrivent pas jusqu'à Tang",
-				"description": "Tang n'a pas pu enregistrer de webhook sur ce dépôt via cette connexion.",
+				"title": "Les événements de ce dépôt n'arrivent pas jusqu'à Cowoker",
+				"description": "Cowoker n'a pas pu enregistrer de webhook sur ce dépôt via cette connexion.",
 				"permissionHint": "La cause la plus fréquente est un jeton sans l'autorisation de gérer les webhooks (le rôle Maintainer sur GitLab, l'autorisation Webhooks sur GitHub). Donnez cette autorisation au jeton (sur GitLab, créez un nouveau jeton avec le rôle Maintainer et ajoutez-le comme connexion), puis réessayez.",
 				"retry": "Réessayer",
-				"descriptionNotTried": "Tang n'a pas encore enregistré de webhook sur ce dépôt (par exemple, il provient d'une version antérieure du plugin). Enregistrez-le pour commencer à recevoir des événements.",
+				"descriptionNotTried": "Cowoker n'a pas encore enregistré de webhook sur ce dépôt (par exemple, il provient d'une version antérieure du plugin). Enregistrez-le pour commencer à recevoir des événements.",
 				"register": "Enregistrer le webhook",
 				"failed": "Impossible d'enregistrer le webhook pour le moment."
 			},
@@ -284,11 +284,11 @@
 			"projectRoleHint": "Contrôle ce que l'agent peut lire et modifier dans ce projet.",
 			"agentTypeLabel": "Type d'agent",
 			"agentTypeLLM": "LLM (clé API)",
-			"agentTypeLLMHint": "Tang appelle directement l'API d'un modèle et exécute l'agent dans un conteneur isolé sur le serveur hébergeant Tang.",
+			"agentTypeLLMHint": "Cowoker appelle directement l'API d'un modèle et exécute l'agent dans un conteneur isolé sur le serveur hébergeant Cowoker.",
 			"agentTypeACP": "ACP (CLI locale)",
 			"agentTypeACPHint": "Délègue à une CLI de code que vous exécutez vous-même — Claude Code, Codex, Gemini CLI ou un serveur ACP personnalisé.",
 			"agentTypeProviderCLI": "CLI fournisseur",
-			"agentTypeProviderCLIHint": "Exécute Claude Code, Codex, Cursor ou Gemini CLI dans un environnement statique hébergé par Tang, contrôlé de la même façon qu'un agent LLM.",
+			"agentTypeProviderCLIHint": "Exécute Claude Code, Codex, Cursor ou Gemini CLI dans un environnement statique hébergé par Cowoker, contrôlé de la même façon qu'un agent LLM.",
 			"agentTypeProviderCLIGlobalDisabledHint": "Disponible uniquement pour les agents de projet. Créez cet agent depuis la page Agents d'un projet.",
 			"modelSection": "Modèle",
 			"providerLabel": "Fournisseur",
@@ -311,7 +311,7 @@
 			"acpCommandLabel": "Commande",
 			"acpCommandPlaceholder": "npx -y my-acp-server",
 			"acpCommandHint": "Commande séparée par des espaces utilisée pour lancer votre serveur ACP.",
-			"acpGuidance": "Les outils, serveurs MCP et compétences ne sont pas configurés ici — ils proviennent des paramètres locaux propres à votre client ACP, exécuté avec vos propres identifiants git/gh (cloner, pousser et ouvrir des PR fonctionnent nativement). Une fois cet agent créé, nous vous guiderons pour connecter le bridge local, installer la compétence Tang et configurer le serveur MCP.",
+			"acpGuidance": "Les outils, serveurs MCP et compétences ne sont pas configurés ici — ils proviennent des paramètres locaux propres à votre client ACP, exécuté avec vos propres identifiants git/gh (cloner, pousser et ouvrir des PR fonctionnent nativement). Une fois cet agent créé, nous vous guiderons pour connecter le bridge local, installer la compétence Cowoker et configurer le serveur MCP.",
 			"cliSection": "CLI fournisseur",
 			"cliProviderLabel": "Fournisseur de CLI",
 			"cliProviderClaudeCode": "Claude Code",
@@ -401,7 +401,7 @@
 			"stepSkillMcpSkillLabel": "Installer la compétence :",
 			"stepSkillMcpConnectLabel": "Connecter le serveur MCP :",
 			"stepSkillMcpConnectLabelConfig": "Ajoutez ceci à {{file}} (fusionnez-le avec toute section \"{{section}}\" existante) :",
-			"step3NotAvailable": "L'installation automatique est disponible pour Claude Code, Gemini CLI et Codex. {{provider}} n'a pas encore d'installateur de prompts personnalisés connu — les outils MCP de Tang ci-dessous fonctionnent quand même sans elle.",
+			"step3NotAvailable": "L'installation automatique est disponible pour Claude Code, Gemini CLI et Codex. {{provider}} n'a pas encore d'installateur de prompts personnalisés connu — les outils MCP de Cowoker ci-dessous fonctionnent quand même sans elle.",
 			"step3ViewContent": "Voir les instructions de la compétence",
 			"step4NoKeyYet": "Générez une clé pour afficher les commandes de configuration.",
 			"step4GenerateButton": "Générer une clé",
@@ -500,7 +500,7 @@
 				"acpProviderCustom": "Personnalisé…",
 				"acpCommandLabel": "Commande",
 				"acpCommandHint": "Commande séparée par des espaces utilisée pour lancer votre serveur ACP.",
-				"acpGuidanceBanner": "Les outils, serveurs MCP et compétences de cet agent sont configurés dans votre client ACP local, exécuté avec vos propres identifiants git/gh — pas dans Tang.",
+				"acpGuidanceBanner": "Les outils, serveurs MCP et compétences de cet agent sont configurés dans votre client ACP local, exécuté avec vos propres identifiants git/gh — pas dans Cowoker.",
 				"cliConfiguration": "Configuration de la CLI fournisseur",
 				"cliProviderLabel": "Fournisseur de CLI",
 				"cliProviderClaudeCode": "Claude Code",
@@ -551,8 +551,8 @@
 				},
 				"system": {
 					"title": "Serveurs MCP système",
-					"description": "Fournis par Tang à tous les agents. Ils ne peuvent pas être modifiés.",
-					"pacaDetail": "Outils Tang intégrés (projets, tâches, documents)"
+					"description": "Fournis par Cowoker à tous les agents. Ils ne peuvent pas être modifiés.",
+					"pacaDetail": "Outils Cowoker intégrés (projets, tâches, documents)"
 				}
 			},
 			"envVars": {
@@ -597,13 +597,13 @@
 					"urlLabel": "URL",
 					"cancel": "Annuler",
 					"addSkill": "Ajouter la compétence",
-					"nameReserved": "Ce nom est réservé à l'échafaudage interne de Tang. Choisissez-en un autre.",
+					"nameReserved": "Ce nom est réservé à l'échafaudage interne de Cowoker. Choisissez-en un autre.",
 					"nameInvalid": "Le nom de la compétence ne peut pas être « . », « .. » ni contenir de barre oblique.",
 					"addFailed": "Échec de l'ajout de la compétence. Veuillez réessayer."
 				},
 				"system": {
 					"title": "Compétences système",
-					"description": "Fournies avec Tang et disponibles pour tous les agents. Elles ne peuvent pas être modifiées."
+					"description": "Fournies avec Cowoker et disponibles pour tous les agents. Elles ne peuvent pas être modifiées."
 				}
 			},
 			"activity": {
@@ -2116,7 +2116,7 @@
 			}
 		},
 		"comments": {
-			"empty": "Pas encore de commentaires. Installez l'extension de navigateur Tang pour commenter directement les éléments de l'aperçu de cette redirection de port.",
+			"empty": "Pas encore de commentaires. Installez l'extension de navigateur Cowoker pour commenter directement les éléments de l'aperçu de cette redirection de port.",
 			"status": {
 				"open": "Ouvert",
 				"resolved": "Résolu"

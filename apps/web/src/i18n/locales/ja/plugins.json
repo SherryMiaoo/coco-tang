@@ -7,7 +7,7 @@
 			"installed": "インストール済み",
 			"updateAvailable": "更新があります",
 			"source": "ソース",
-			"official": "Tang 公式プラグイン",
+			"official": "Cowoker 公式プラグイン",
 			"upgrading": "アップグレード中...",
 			"upgradeTo": "{{version}}にアップグレード",
 			"uninstalling": "アンインストール中...",
@@ -22,7 +22,7 @@
 				"skills": "スキル"
 			},
 			"errors": {
-				"incompatibleHostVersion": "このプラグインには Tang {{required}} 以降が必要です（現在のバージョン: {{current}}）。",
+				"incompatibleHostVersion": "このプラグインには Cowoker {{required}} 以降が必要です（現在のバージョン: {{current}}）。",
 				"incompatibleHostVersionGeneric": "このプラグインには、現在お使いのバージョンより新しいPacaが必要です。",
 				"alreadyUpToDate": "このプラグインはすでに最新です。",
 				"downgradeNotAllowed": "インストール済みのバージョンより古いバージョンはインストールできません。",

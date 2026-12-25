@@ -4,7 +4,7 @@
 		"toggleTooltip": "Ngôn ngữ: {{language}} — nhấp để thay đổi"
 	},
 	"brand": {
-		"logoAlt": "Logo Tang"
+		"logoAlt": "Logo Cowoker"
 	},
 	"theme": {
 		"label": "Giao diện",
@@ -103,7 +103,7 @@
 			"earlier": "Trước đó"
 		},
 		"push": {
-			"prompt": "Nhận thông báo ngay cả khi đã đóng Tang.",
+			"prompt": "Nhận thông báo ngay cả khi đã đóng Cowoker.",
 			"enable": "Bật",
 			"dismiss": "Để sau"
 		}

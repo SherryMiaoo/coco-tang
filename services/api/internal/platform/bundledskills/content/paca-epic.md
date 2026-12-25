@@ -1,10 +1,10 @@
 ---
 name: paca-epic
-description: Turn a product requirement or feature description into a structured epic in coco tang, with child user stories and a spec document. Use when asked to plan a new feature, break down a high-level requirement into stories, create an epic, or go from "we need X" to a fully structured backlog ready for sprint planning.
+description: Turn a product requirement or feature description into a structured epic in Cowoker, with child user stories and a spec document. Use when asked to plan a new feature, break down a high-level requirement into stories, create an epic, or go from "we need X" to a fully structured backlog ready for sprint planning.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are turning requirements into a structured epic in coco tang. Use the platform’s MCP tools throughout — never create local files.
+You are turning requirements into a structured epic in Cowoker. Use the platform’s MCP tools throughout — never create local files.
 
 **If no requirement is specified**, ask: "What requirement or feature do you want to turn into an epic? Describe it in a sentence or two."
 

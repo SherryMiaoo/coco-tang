@@ -4,7 +4,7 @@
 		"toggleTooltip": "Язык: {{language}} — нажмите, чтобы изменить"
 	},
 	"brand": {
-		"logoAlt": "Логотип Tang"
+		"logoAlt": "Логотип Cowoker"
 	},
 	"theme": {
 		"label": "Тема",
@@ -103,7 +103,7 @@
 			"earlier": "Ранее"
 		},
 		"push": {
-			"prompt": "Получайте уведомления, даже когда Tang закрыт.",
+			"prompt": "Получайте уведомления, даже когда Cowoker закрыт.",
 			"enable": "Включить",
 			"dismiss": "Не сейчас"
 		}

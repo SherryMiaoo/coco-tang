@@ -7,7 +7,7 @@
 			"installed": "Installé",
 			"updateAvailable": "Mise à jour disponible",
 			"source": "Source",
-			"official": "Plugin officiel Tang",
+			"official": "Plugin officiel Cowoker",
 			"upgrading": "Mise à niveau...",
 			"upgradeTo": "Mettre à niveau vers {{version}}",
 			"uninstalling": "Désinstallation...",
@@ -22,8 +22,8 @@
 				"skills": "Compétences"
 			},
 			"errors": {
-				"incompatibleHostVersion": "Ce plugin nécessite Tang {{required}} ou une version ultérieure. Vous utilisez actuellement {{current}}.",
-				"incompatibleHostVersionGeneric": "Ce plugin nécessite une version de Tang plus récente que celle que vous utilisez.",
+				"incompatibleHostVersion": "Ce plugin nécessite Cowoker {{required}} ou une version ultérieure. Vous utilisez actuellement {{current}}.",
+				"incompatibleHostVersionGeneric": "Ce plugin nécessite une version de Cowoker plus récente que celle que vous utilisez.",
 				"alreadyUpToDate": "Ce plugin est déjà à jour.",
 				"downgradeNotAllowed": "Impossible d'installer une version antérieure à celle déjà installée.",
 				"notFound": "Ce plugin n'est plus disponible dans la marketplace.",

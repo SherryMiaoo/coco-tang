@@ -1,6 +1,6 @@
 ---
 name: paca-test
-description: Verify a completed coco tang task against its acceptance criteria — deriving test cases, running or describing tests, and recording pass/fail results with a status update. Use when asked to test, verify, QA, or review a task that has been implemented. Defaults to tasks in "review" status when none is specified.
+description: Verify a completed Cowoker task against its acceptance criteria — deriving test cases, running or describing tests, and recording pass/fail results with a status update. Use when asked to test, verify, QA, or review a task that has been implemented. Defaults to tasks in "review" status when none is specified.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 

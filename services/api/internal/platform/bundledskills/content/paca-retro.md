@@ -1,10 +1,10 @@
 ---
 name: paca-retro
-description: Run a sprint retrospective in coco tang — gather what was planned vs. delivered, what slipped and why, how estimates held up, and how agents and humans worked together, then record the retro as a doc, turn improvements into tasks, and optionally complete the sprint. Use at the end of a sprint, when asked for a retro, a sprint review, or "what went well / what to change".
+description: Run a sprint retrospective in Cowoker — gather what was planned vs. delivered, what slipped and why, how estimates held up, and how agents and humans worked together, then record the retro as a doc, turn improvements into tasks, and optionally complete the sprint. Use at the end of a sprint, when asked for a retro, a sprint review, or "what went well / what to change".
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 
-You are running the Check and Adapt steps of coco tang's Plan-Act-Check-Adapt cycle for a sprint. Evidence first, opinions second. Use the platform’s MCP tools throughout — never create local files.
+You are running the Check and Adapt steps of Cowoker's Plan-Act-Check-Adapt cycle for a sprint. Evidence first, opinions second. Use the platform’s MCP tools throughout — never create local files.
 
 **If no sprint is specified**, `list_sprints` and take the active one (or the most recently ended); confirm with the user if it is ambiguous.
 

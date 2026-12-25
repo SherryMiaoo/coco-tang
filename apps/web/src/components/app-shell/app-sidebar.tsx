@@ -1248,7 +1248,7 @@ function ProjectSwitcher({
 	// Outside a project the switcher stands for the workspace, under its brand.
 	const label = currentProjectId
 		? (currentProject?.name ?? t("projectSwitcher.projects"))
-		: (branding?.brand_name ?? "Tang");
+		: (branding?.brand_name ?? "Cowoker");
 
 	const { data: user } = useQuery(currentUserQueryOptions);
 

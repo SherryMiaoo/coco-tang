@@ -1,6 +1,6 @@
 ---
 name: paca-feedback
-description: Turn page comments (annotations pinned to elements of a running app via the coco tang browser extension, with captured console errors and failed requests) into well-formed coco tang tasks or into resolved items. Use when asked to review page comments or annotations, process UI feedback from an environment, or convert reviewer comments on a preview into tasks.
+description: Turn page comments (annotations pinned to elements of a running app via the Cowoker browser extension, with captured console errors and failed requests) into well-formed Cowoker tasks or into resolved items. Use when asked to review page comments or annotations, process UI feedback from an environment, or convert reviewer comments on a preview into tasks.
 compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
 ---
 

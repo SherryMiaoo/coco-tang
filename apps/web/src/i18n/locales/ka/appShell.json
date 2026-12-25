@@ -4,7 +4,7 @@
 		"toggleTooltip": "ენა: {{language}} — დააწკაპეთ შესაცვლელად"
 	},
 	"brand": {
-		"logoAlt": "Tang-ს ლოგო"
+		"logoAlt": "Cowoker-ს ლოგო"
 	},
 	"theme": {
 		"label": "თემა",
@@ -103,7 +103,7 @@
 			"earlier": "ადრე"
 		},
 		"push": {
-			"prompt": "მიიღეთ შეტყობინებები მაშინაც, როცა Tang დახურულია.",
+			"prompt": "მიიღეთ შეტყობინებები მაშინაც, როცა Cowoker დახურულია.",
 			"enable": "ჩართვა",
 			"dismiss": "ახლა არა"
 		}
