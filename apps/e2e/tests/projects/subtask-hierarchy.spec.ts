@@ -63,7 +63,7 @@ async function setupProject(
 	const todo = statuses.find((s) => s.category === "todo") ?? statuses[0];
 	const done = statuses.find((s) => s.category === "done");
 	const normal = types.find((t) => !t.is_system);
-	const epic = types.find((t) => t.is_system && t.name === "Epic");
+	const epic = types.find((t) => t.is_system);
 	if (!done || !normal || !epic) {
 		throw new Error("project is missing a done status or a task type");
 	}

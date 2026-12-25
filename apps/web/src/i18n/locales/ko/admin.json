@@ -449,7 +449,9 @@
 				"updateFailed": "저장에 실패했습니다. 다시 시도해 주세요."
 			},
 			"feedbackLabel": "피드백",
-			"feedbackDescription": "사용자 메뉴에 '피드백 보내기'를, 오류 화면에 '이 문제 신고'를 표시하며, 미리 채워진 GitHub 이슈가 열립니다. 비공개 또는 자체 호스팅 인스턴스에서는 끄세요."
+			"feedbackDescription": "사용자 메뉴에 '피드백 보내기'를, 오류 화면에 '이 문제 신고'를 표시하며, 미리 채워진 GitHub 이슈가 열립니다. 비공개 또는 자체 호스팅 인스턴스에서는 끄세요.",
+			"showDevtoolsLabel": "개발 도구 표시",
+			"showDevtoolsDescription": "개발 빌드에서 페이지 하단에 TanStack Router 및 React Query 디버그 바를 표시합니다. 기본값은 꺼짐(숨김)입니다."
 		},
 		"sso": {
 			"title": "싱글 사인온 (SSO)",

@@ -83,3 +83,26 @@ const MultipartThreshold = 5 * 1024 * 1024 // 5 MiB
 
 // DefaultPartSize is the chunk size used for each part of a multipart upload.
 const DefaultPartSize = 5 * 1024 * 1024 // 5 MiB
+
+// requestOriginKey carries the public origin (scheme://host) of the HTTP
+// request currently being served, for presigned URLs built without an
+// explicit STORAGE_PUBLIC_URL.
+type requestOriginKey struct{}
+
+// WithRequestOrigin records the public origin (scheme://host) the current
+// request was addressed to. Self-hosted object stores reachable only through
+// the app's own gateway use it to build presigned URLs the calling browser
+// can actually reach — whether the app is opened via localhost, a LAN IP, or
+// a tunnel — instead of a hardcoded host.
+func WithRequestOrigin(ctx context.Context, origin string) context.Context {
+	if origin == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, requestOriginKey{}, origin)
+}
+
+// requestOrigin returns the origin stored by WithRequestOrigin, or "".
+func requestOrigin(ctx context.Context) string {
+	origin, _ := ctx.Value(requestOriginKey{}).(string)
+	return origin
+}

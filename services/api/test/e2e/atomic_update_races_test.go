@@ -86,7 +86,7 @@ func TestE2ETaskUpdate_ConcurrentParentAndEpicTypeNeverCombine(t *testing.T) {
 	seedTaskMemberUser(t, env, "task-epic-race-user", "taskepicracepass1")
 	client, token := taskMemberLogin(t, env, "task-epic-race-user", "taskepicracepass1")
 	projID := createProjectForTasksViaAPI(t, env, client, token)
-	epicTypeID := taskTypeIDByName(listTaskTypesViaAPI(t, env, client, token, projID), "Epic")
+	epicTypeID := taskTypeIDByName(listTaskTypesViaAPI(t, env, client, token, projID), "史诗")
 	if epicTypeID == "" {
 		t.Fatal("project has no Epic task type")
 	}
@@ -123,7 +123,7 @@ func TestE2ETaskUpdate_EpicCannotHaveParentAndNoSelfParent(t *testing.T) {
 	seedTaskMemberUser(t, env, "task-epic-rule-user", "taskepicrulepass1")
 	client, token := taskMemberLogin(t, env, "task-epic-rule-user", "taskepicrulepass1")
 	projID := createProjectForTasksViaAPI(t, env, client, token)
-	epicTypeID := taskTypeIDByName(listTaskTypesViaAPI(t, env, client, token, projID), "Epic")
+	epicTypeID := taskTypeIDByName(listTaskTypesViaAPI(t, env, client, token, projID), "史诗")
 	base := fmt.Sprintf("%s/api/v1/projects/%s/tasks", env.base, projID)
 
 	parentID := createTaskViaAPI(t, env, client, token, projID, "parent")

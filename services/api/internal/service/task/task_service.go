@@ -18,6 +18,7 @@ import (
 
 var reservedSystemTypeNames = map[string]bool{
 	"Epic": true,
+	"史诗":   true,
 }
 
 // automationStatusChecker is the minimal automation-domain surface the task
@@ -342,7 +343,9 @@ func (s *Service) isEpicTaskType(ctx context.Context, typeID *uuid.UUID) (bool, 
 	if err != nil {
 		return false, err
 	}
-	return t.IsSystem && t.Name == "Epic", nil
+	// The system-managed type is the Epic type; its display name is
+	// localized, so identify it by the system flag alone.
+	return t.IsSystem, nil
 }
 
 // wouldCreateCycle reports whether making proposedParentID the parent of taskID

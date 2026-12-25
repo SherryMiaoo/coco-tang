@@ -174,7 +174,7 @@ func seedAgentBotUser(ctx context.Context, repo userdom.Repository, seeder platf
 		ID:           agentBotUserID,
 		Username:     agentBotUsername,
 		PasswordHash: "!", // intentionally invalid — bot cannot log in with a password
-		FullName:     "Paca Agent Bot",
+		FullName:     "Cowoker 智能体",
 		Roles:        []roledom.Summary{{ID: superAdmin, Name: defaultroles.SuperAdmin}},
 		CreatedAt:    now,
 		UpdatedAt:    now,

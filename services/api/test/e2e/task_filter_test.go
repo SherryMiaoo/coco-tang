@@ -947,7 +947,7 @@ func TestE2ETaskFilters_Epic(t *testing.T) {
 
 	epicTypeID := ""
 	for _, tt := range listTaskTypesViaAPI(t, env, client, token, projID) {
-		if tt["name"] == "Epic" && tt["is_system"] == true {
+		if tt["is_system"] == true {
 			epicTypeID = idOf(tt)
 		}
 	}

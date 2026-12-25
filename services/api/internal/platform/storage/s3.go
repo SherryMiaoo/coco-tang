@@ -28,10 +28,13 @@ type S3Config struct {
 	ForcePathStyle  bool // set true for self-hosted stores
 	// PublicURL is the public-facing base URL that clients (browsers) use to
 	// reach the object store through the gateway proxy, e.g.
-	// "http://localhost/storage".  When set, all presigned URLs are rewritten
-	// to replace the internal endpoint prefix with this value so that clients
-	// never receive internal Docker hostnames.
-	// Leave empty to return presigned URLs as-is (e.g. direct AWS S3).
+	// "http://localhost:3000/storage".  When set, all presigned URLs are
+	// rewritten to replace the internal endpoint prefix with this value so
+	// that clients never receive internal Docker hostnames.
+	//
+	// Leave empty for direct AWS S3 (presigned URLs are already public), or
+	// for a self-hosted store reached through the app gateway when the base
+	// should follow the request being served (see WithRequestOrigin).
 	PublicURL string
 }
 
@@ -116,18 +119,31 @@ func (c *S3Client) internalEndpoint() string {
 	return scheme + "://" + ep
 }
 
+// gatewayStoragePath is where the app gateway proxies to a self-hosted object
+// store (see deploy/caddy/Caddyfile). Used as the fallback suffix when
+// PublicURL is unset and the base is derived from the request origin.
+const gatewayStoragePath = "/storage"
+
 // rewriteURL replaces the internal endpoint prefix in a presigned URL with
-// the configured PublicURL so browsers can reach the object store through the
-// gateway proxy.  Returns the URL unchanged when PublicURL is empty.
-func (c *S3Client) rewriteURL(u string) string {
-	if c.cfg.PublicURL == "" {
-		return u
-	}
+// the public base so browsers can reach the object store through the gateway
+// proxy. The base is PublicURL when configured; otherwise, for a self-hosted
+// store, it is the origin of the request being served plus gatewayStoragePath
+// (so localhost, LAN IPs and tunnels all get a reachable URL without extra
+// configuration). AWS S3 (no internal endpoint) and contexts without a
+// request origin return the URL unchanged.
+func (c *S3Client) rewriteURL(ctx context.Context, u string) string {
 	internal := c.internalEndpoint()
 	if internal == "" {
 		return u
 	}
 	public := strings.TrimRight(c.cfg.PublicURL, "/")
+	if public == "" {
+		origin := strings.TrimRight(requestOrigin(ctx), "/")
+		if origin == "" {
+			return u
+		}
+		public = origin + gatewayStoragePath
+	}
 	return strings.Replace(u, internal, public, 1)
 }
 
@@ -141,7 +157,7 @@ func (c *S3Client) PresignPutObject(ctx context.Context, bucket, key, contentTyp
 	if err != nil {
 		return "", fmt.Errorf("storage: presign put %q: %w", key, err)
 	}
-	return c.rewriteURL(req.URL), nil
+	return c.rewriteURL(ctx, req.URL), nil
 }
 
 // PresignGetObject generates a pre-signed GET URL for downloading an object.
@@ -159,7 +175,7 @@ func (c *S3Client) PresignGetObject(ctx context.Context, bucket, key string, ttl
 	if err != nil {
 		return "", fmt.Errorf("storage: presign get %q: %w", key, err)
 	}
-	return c.rewriteURL(req.URL), nil
+	return c.rewriteURL(ctx, req.URL), nil
 }
 
 // InitiateMultipartUpload begins an S3 multipart upload and returns the
@@ -191,7 +207,7 @@ func (c *S3Client) InitiateMultipartUpload(ctx context.Context, bucket, key, con
 			_ = c.AbortMultipartUpload(ctx, bucket, key, uploadID)
 			return nil, fmt.Errorf("storage: presign part %d: %w", i, err)
 		}
-		parts = append(parts, PresignedPart{PartNumber: i, UploadURL: c.rewriteURL(req.URL)})
+		parts = append(parts, PresignedPart{PartNumber: i, UploadURL: c.rewriteURL(ctx, req.URL)})
 	}
 
 	return &MultipartUpload{UploadID: uploadID, Parts: parts}, nil

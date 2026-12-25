@@ -65,10 +65,10 @@ window.addEventListener("message", (event) => {
 // overlay.showToast instead so a real failure isn't silently swallowed.
 function describeActionError(err: unknown): string {
 	if (err instanceof api.ApiError) {
-		if (err.status === 401) return "Your session has expired — sign in again.";
-		if (err.status === 403) return "You don't have permission to do that.";
+		if (err.status === 401) return "会话已过期——请重新登录。";
+		if (err.status === 403) return "你没有执行此操作的权限。";
 	}
-	return "That didn't go through — see the console for details.";
+	return "操作未成功——请查看控制台了解详情。";
 }
 
 function currentHostPort(): number {

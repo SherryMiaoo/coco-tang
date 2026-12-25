@@ -153,9 +153,10 @@ func (s *Service) RemoveImage(ctx context.Context, slot settingsdom.ImageSlot, u
 const maxBrandNameLength = 100
 
 // UpdateSettings sets the brand name and the light/dark primary accent
-// colors together, clearing an override when passed nil or an empty string.
+// colors together, clearing an override when passed nil or an empty string,
+// and applies the optional feedback / show-devtools flags when non-nil.
 // See CompleteImageUpload's comment on why the mutation runs under WithLock.
-func (s *Service) UpdateSettings(ctx context.Context, brandName, light, dark *string, feedbackEnabled *bool, updatedBy uuid.UUID) (*settingsdom.WorkspaceSettings, error) {
+func (s *Service) UpdateSettings(ctx context.Context, brandName, light, dark *string, feedbackEnabled, showDevtools *bool, updatedBy uuid.UUID) (*settingsdom.WorkspaceSettings, error) {
 	brandName, err := normalizeBrandName(brandName)
 	if err != nil {
 		return nil, err
@@ -175,6 +176,9 @@ func (s *Service) UpdateSettings(ctx context.Context, brandName, light, dark *st
 		ws.PrimaryColorDark = dark
 		if feedbackEnabled != nil {
 			ws.FeedbackEnabled = *feedbackEnabled
+		}
+		if showDevtools != nil {
+			ws.ShowDevtools = *showDevtools
 		}
 		ws.UpdatedAt = time.Now().UTC()
 		ws.UpdatedBy = &updatedBy

@@ -27,8 +27,12 @@ type WorkspaceSettings struct {
 	// FeedbackEnabled shows the in-app "Send feedback" / "Report this issue"
 	// entry points. Defaults to true.
 	FeedbackEnabled bool
-	UpdatedAt       time.Time
-	UpdatedBy       *uuid.UUID
+	// ShowDevtools lets the floating developer overlays (TanStack Router /
+	// React Query devtools) render in development builds. Defaults to false
+	// (suppressed); release builds never render them regardless.
+	ShowDevtools bool
+	UpdatedAt    time.Time
+	UpdatedBy    *uuid.UUID
 }
 
 // ImageSlot discriminates the two image slots a WorkspaceSettings row holds.

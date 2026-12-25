@@ -246,7 +246,7 @@ func TestUpdateSettings_ValidHex_Persists(t *testing.T) {
 	light, dark := "#5a9e1c", "#9ed957"
 	updatedBy := uuid.New()
 
-	ws, err := svc.UpdateSettings(ctx, nil, &light, &dark, nil, updatedBy)
+	ws, err := svc.UpdateSettings(ctx, nil, &light, &dark, nil, nil, updatedBy)
 	if err != nil {
 		t.Fatalf("UpdateSettings: %v", err)
 	}
@@ -277,7 +277,7 @@ func TestUpdateSettings_InvalidHex_ReturnsErrInvalidColor(t *testing.T) {
 	svc := settingssvc.New(repo)
 	bad := "not-a-color"
 
-	_, err := svc.UpdateSettings(context.Background(), nil, &bad, nil, nil, uuid.New())
+	_, err := svc.UpdateSettings(context.Background(), nil, &bad, nil, nil, nil, uuid.New())
 	if !errors.Is(err, settingsdom.ErrInvalidColor) {
 		t.Fatalf("expected ErrInvalidColor, got %v", err)
 	}
@@ -290,7 +290,7 @@ func TestUpdateSettings_EmptyString_ClearsOverride(t *testing.T) {
 	svc := settingssvc.New(repo)
 	empty := ""
 
-	ws, err := svc.UpdateSettings(ctx, nil, &empty, nil, nil, uuid.New())
+	ws, err := svc.UpdateSettings(ctx, nil, &empty, nil, nil, nil, uuid.New())
 	if err != nil {
 		t.Fatalf("UpdateSettings: %v", err)
 	}
@@ -305,7 +305,7 @@ func TestUpdateSettings_BrandName_TrimsAndPersists(t *testing.T) {
 	svc := settingssvc.New(repo)
 	title := "  My Workspace  "
 
-	ws, err := svc.UpdateSettings(ctx, &title, nil, nil, nil, uuid.New())
+	ws, err := svc.UpdateSettings(ctx, &title, nil, nil, nil, nil, uuid.New())
 	if err != nil {
 		t.Fatalf("UpdateSettings: %v", err)
 	}
@@ -329,7 +329,7 @@ func TestUpdateSettings_BrandName_EmptyClearsOverride(t *testing.T) {
 	svc := settingssvc.New(repo)
 	empty := ""
 
-	ws, err := svc.UpdateSettings(ctx, &empty, nil, nil, nil, uuid.New())
+	ws, err := svc.UpdateSettings(ctx, &empty, nil, nil, nil, nil, uuid.New())
 	if err != nil {
 		t.Fatalf("UpdateSettings: %v", err)
 	}
@@ -343,7 +343,7 @@ func TestUpdateSettings_BrandName_TooLong_ReturnsErrBrandNameTooLong(t *testing.
 	svc := settingssvc.New(repo)
 	tooLong := strings.Repeat("a", 101)
 
-	_, err := svc.UpdateSettings(context.Background(), &tooLong, nil, nil, nil, uuid.New())
+	_, err := svc.UpdateSettings(context.Background(), &tooLong, nil, nil, nil, nil, uuid.New())
 	if !errors.Is(err, settingsdom.ErrBrandNameTooLong) {
 		t.Fatalf("expected ErrBrandNameTooLong, got %v", err)
 	}
@@ -381,7 +381,7 @@ func TestWithLock_SerializesConcurrentCallers(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			brandName, light := "My Workspace", "#5a9e1c"
-			if _, err := svc.UpdateSettings(ctx, &brandName, &light, nil, nil, uuid.New()); err != nil {
+			if _, err := svc.UpdateSettings(ctx, &brandName, &light, nil, nil, nil, uuid.New()); err != nil {
 				t.Errorf("round %d: UpdateSettings: %v", i, err)
 			}
 		}()
@@ -405,7 +405,7 @@ func TestUpdateSettings_FeedbackEnabled(t *testing.T) {
 	ctx := context.Background()
 	off, on := false, true
 
-	ws, err := svc.UpdateSettings(ctx, nil, nil, nil, &off, uuid.New())
+	ws, err := svc.UpdateSettings(ctx, nil, nil, nil, &off, nil, uuid.New())
 	if err != nil {
 		t.Fatalf("UpdateSettings: %v", err)
 	}
@@ -414,7 +414,7 @@ func TestUpdateSettings_FeedbackEnabled(t *testing.T) {
 	}
 
 	// nil leaves the flag unchanged.
-	ws, err = svc.UpdateSettings(ctx, nil, nil, nil, nil, uuid.New())
+	ws, err = svc.UpdateSettings(ctx, nil, nil, nil, nil, nil, uuid.New())
 	if err != nil {
 		t.Fatalf("UpdateSettings: %v", err)
 	}
@@ -422,7 +422,7 @@ func TestUpdateSettings_FeedbackEnabled(t *testing.T) {
 		t.Fatal("nil feedbackEnabled re-enabled the flag")
 	}
 
-	ws, err = svc.UpdateSettings(ctx, nil, nil, nil, &on, uuid.New())
+	ws, err = svc.UpdateSettings(ctx, nil, nil, nil, &on, nil, uuid.New())
 	if err != nil {
 		t.Fatalf("UpdateSettings: %v", err)
 	}
@@ -431,12 +431,43 @@ func TestUpdateSettings_FeedbackEnabled(t *testing.T) {
 	}
 }
 
+func TestUpdateSettings_ShowDevtools(t *testing.T) {
+	svc := settingssvc.New(newFakeSettingsRepo(&settingsdom.WorkspaceSettings{ShowDevtools: false}))
+	ctx := context.Background()
+	on, off := true, false
+
+	ws, err := svc.UpdateSettings(ctx, nil, nil, nil, nil, &on, uuid.New())
+	if err != nil {
+		t.Fatalf("UpdateSettings: %v", err)
+	}
+	if !ws.ShowDevtools {
+		t.Fatal("ShowDevtools = false after enabling")
+	}
+
+	// nil leaves the flag unchanged.
+	ws, err = svc.UpdateSettings(ctx, nil, nil, nil, nil, nil, uuid.New())
+	if err != nil {
+		t.Fatalf("UpdateSettings: %v", err)
+	}
+	if !ws.ShowDevtools {
+		t.Fatal("nil showDevtools cleared the flag")
+	}
+
+	ws, err = svc.UpdateSettings(ctx, nil, nil, nil, nil, &off, uuid.New())
+	if err != nil {
+		t.Fatalf("UpdateSettings: %v", err)
+	}
+	if ws.ShowDevtools {
+		t.Fatal("ShowDevtools = true after disabling")
+	}
+}
+
 func TestUpdateSettings_BrandName_LimitCountsCharacters(t *testing.T) {
 	svc := settingssvc.New(newFakeSettingsRepo(&settingsdom.WorkspaceSettings{}))
 	// 100 characters but 300 bytes: within the 100-character limit.
 	atLimit := strings.Repeat("界", 100)
 
-	ws, err := svc.UpdateSettings(context.Background(), &atLimit, nil, nil, nil, uuid.New())
+	ws, err := svc.UpdateSettings(context.Background(), &atLimit, nil, nil, nil, nil, uuid.New())
 	if err != nil {
 		t.Fatalf("100-character name rejected: %v", err)
 	}
@@ -445,7 +476,7 @@ func TestUpdateSettings_BrandName_LimitCountsCharacters(t *testing.T) {
 	}
 
 	overLimit := strings.Repeat("界", 101)
-	if _, err := svc.UpdateSettings(context.Background(), &overLimit, nil, nil, nil, uuid.New()); !errors.Is(err, settingsdom.ErrBrandNameTooLong) {
+	if _, err := svc.UpdateSettings(context.Background(), &overLimit, nil, nil, nil, nil, uuid.New()); !errors.Is(err, settingsdom.ErrBrandNameTooLong) {
 		t.Fatalf("101-character name: expected ErrBrandNameTooLong, got %v", err)
 	}
 }

@@ -317,13 +317,13 @@ test.describe('Document lifecycle', () => {
 
     // Verify the doc appears in the sidebar (on mobile the sidebar sheet is still open
     // after client-side navigation, so check it first before closing the overlay).
-    await expect(page.getByRole('button', { name: 'Untitled', exact: true })).toBeVisible({
+    await expect(page.getByRole('button', { name: '未命名', exact: true })).toBeVisible({
       timeout: 8_000,
     });
     // Close the sidebar sheet on mobile so the main editor area becomes accessible.
     await closeSidebarIfOpen(page);
-    // Verify the editor opened with the default "Untitled" title.
-    await expect(docTitle(page, 'Untitled')).toBeVisible({ timeout: 8_000 });
+    // Verify the editor opened with the default "未命名" title.
+    await expect(docTitle(page, '未命名')).toBeVisible({ timeout: 8_000 });
   });
 
   test('Create a document inside a folder', async ({ page, request }) => {
@@ -337,7 +337,7 @@ test.describe('Document lifecycle', () => {
     await page.getByRole('menuitem', { name: 'New Document' }).click();
     // On mobile the sidebar sheet remains open after navigation; close it first.
     await closeSidebarIfOpen(page);
-    await expect(docTitle(page, 'Untitled')).toBeVisible({ timeout: 8_000 });
+    await expect(docTitle(page, '未命名')).toBeVisible({ timeout: 8_000 });
 
     // API verification: folder endpoint returns items properly structured
     const resp = await request.get(
@@ -728,14 +728,14 @@ test.describe('Document API access control', () => {
     expect(resp.status()).toBe(201);
   });
 
-  test('Creating a document with empty title defaults to Untitled', async ({ request }) => {
+  test('Creating a document with empty title defaults to 未命名', async ({ request }) => {
     await authRequest(request);
     const resp = await request.post(`${BASE_URL}/api/v1/projects/${projectId}/docs`, {
       data: { title: '' },
     });
     expect(resp.status()).toBe(201);
     const body = await resp.json();
-    expect(body.data.title).toBe('Untitled');
+    expect(body.data.title).toBe('未命名');
   });
 
   test('Patching a document with empty title returns 400', async ({ request }) => {

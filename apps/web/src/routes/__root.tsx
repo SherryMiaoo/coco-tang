@@ -9,6 +9,7 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { BrandingEffects } from "@/components/app-shell/branding-effects";
 import { RouteErrorComponent } from "@/components/route-error-boundary";
 import { Toaster } from "@/components/ui/toast";
+import { useBranding } from "@/hooks/use-branding";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 	{
@@ -29,6 +30,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function Devtools() {
 	const path = useRouterState({ select: (state) => state.location.pathname });
+	const branding = useBranding();
+	// Suppressed unless an admin explicitly turns them on (Show Devtools).
+	if (!branding?.show_devtools) return null;
 	if (path === "/" || path === "/login/mfa") return null;
 	return (
 		<>

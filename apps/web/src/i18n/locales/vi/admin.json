@@ -449,7 +449,9 @@
 				"updateFailed": "Lưu thất bại. Vui lòng thử lại."
 			},
 			"feedbackLabel": "Phản hồi",
-			"feedbackDescription": "Hiển thị “Gửi phản hồi” trong menu người dùng và “Báo cáo sự cố này” trên màn hình lỗi, mở một issue GitHub đã điền sẵn. Hãy tắt với các phiên bản riêng tư hoặc tự lưu trữ."
+			"feedbackDescription": "Hiển thị “Gửi phản hồi” trong menu người dùng và “Báo cáo sự cố này” trên màn hình lỗi, mở một issue GitHub đã điền sẵn. Hãy tắt với các phiên bản riêng tư hoặc tự lưu trữ.",
+			"showDevtoolsLabel": "Hiển thị công cụ phát triển",
+			"showDevtoolsDescription": "Hiển thị thanh gỡ lỗi TanStack Router và React Query ở cuối trang trong bản build phát triển. Mặc định tắt (ẩn)."
 		},
 		"sso": {
 			"title": "Đăng nhập một lần (SSO)",

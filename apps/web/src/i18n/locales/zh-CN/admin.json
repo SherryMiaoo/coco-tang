@@ -399,8 +399,8 @@
 			"createAgent": "创建智能体"
 		},
 		"noPermission": {
-			"title": "You don't have permission to view agents",
-			"description": "You can still create new agents using the button above."
+			"title": "你没有查看智能体的权限",
+			"description": "你仍可使用上方按钮创建新的智能体。"
 		}
 	},
 	"settings": {
@@ -415,7 +415,7 @@
 				"uploading": "上传中…"
 			},
 			"favicon": {
-				"label": "Favicon",
+				"label": "网站图标",
 				"change": "更换 Favicon",
 				"remove": "移除 Favicon",
 				"uploading": "上传中…"
@@ -449,7 +449,9 @@
 				"updateFailed": "保存失败，请重试。"
 			},
 			"feedbackLabel": "反馈",
-			"feedbackDescription": "在用户菜单中显示“发送反馈”，并在错误页面显示“报告此问题”，二者都会打开预填好的 GitHub issue。私有或自托管实例请关闭。"
+			"feedbackDescription": "在用户菜单中显示“发送反馈”，并在错误页面显示“报告此问题”，二者都会打开预填好的 GitHub issue。私有或自托管实例请关闭。",
+			"showDevtoolsLabel": "显示调试工具",
+			"showDevtoolsDescription": "在开发构建中显示页面底部的 TanStack Router 和 React Query 调试条。默认关闭（屏蔽）。"
 		},
 		"sso": {
 			"title": "单点登录 (SSO)",
@@ -475,7 +477,7 @@
 				"slugHint": "用于登录和回调 URL。修改后，在提供商处注册的回调 URL 将失效。",
 				"callbackUrl": "回调 URL",
 				"callbackUrlHint": "请在身份提供商处将其注册为重定向 URI。",
-				"issuerUrl": "Issuer URL",
+				"issuerUrl": "签发者 URL",
 				"issuerUrlHint": "OpenID Connect 签发者。Cowoker 服务器必须能访问其发现文档。",
 				"clientId": "客户端 ID",
 				"clientSecret": "客户端密钥",

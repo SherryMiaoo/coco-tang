@@ -627,29 +627,29 @@ func TestIntegrationProjectCreation_DefaultTaskRecords(t *testing.T) {
 		name, _ := item["name"].(string)
 		gotTypeNames[name] = true
 	}
-	for _, name := range []string{"Task", "Bug", "Story", "Epic"} {
+	for _, name := range []string{"任务", "缺陷", "用户故事", "史诗"} {
 		if !gotTypeNames[name] {
 			t.Errorf("missing default task type %q", name)
 		}
 	}
 
-	// "Task" should be the only type with is_default: true.
+	// "任务" should be the only type with is_default: true.
 	for _, item := range typesEnv.Data.Items {
 		name, _ := item["name"].(string)
 		isDefault, _ := item["is_default"].(bool)
-		if name == "Task" && !isDefault {
+		if name == "任务" && !isDefault {
 			t.Errorf("expected task type %q to have is_default=true", name)
 		}
-		if name != "Task" && isDefault {
+		if name != "任务" && isDefault {
 			t.Errorf("expected task type %q to have is_default=false", name)
 		}
 	}
 
-	// "Epic" should have is_system: true; others false.
+	// "史诗" should have is_system: true; others false.
 	for _, item := range typesEnv.Data.Items {
 		name, _ := item["name"].(string)
 		isSystem, _ := item["is_system"].(bool)
-		if name == "Epic" {
+		if name == "史诗" {
 			if !isSystem {
 				t.Errorf("expected task type %q to have is_system=true", name)
 			}

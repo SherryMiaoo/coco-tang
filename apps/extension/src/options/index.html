@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 	<head>
 		<meta charset="UTF-8" />
-		<title>Paca — Settings</title>
+		<title>Cowoker 设置</title>
 		<style>
 			/* Mirrors apps/web/src/index.css's own token names/values so this
 			   page reads as part of the same product rather than a generic
@@ -61,7 +61,7 @@
 			}
 
 			body {
-				font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+				font-family: "Microsoft YaHei", "微软雅黑", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 				background: var(--background);
 				color: var(--foreground);
 				font-size: 13px;
@@ -84,12 +84,7 @@
 				gap: 8px;
 				margin-bottom: 4px;
 			}
-			.logo { height: 22px; width: auto; flex-shrink: 0; }
-			.logo-dark { display: none; }
-			@media (prefers-color-scheme: dark) {
-				.logo-light { display: none; }
-				.logo-dark { display: block; }
-			}
+			.logo { width: 22px; height: 22px; flex-shrink: 0; }
 			.wordmark {
 				font-size: 15px;
 				font-weight: 700;
@@ -133,72 +128,20 @@
 	<body>
 		<div class="card">
 			<div class="header">
-				<!-- apps/web/public/paca-logo.svg / paca-logo-dark.svg, inlined
-				     and swapped by prefers-color-scheme above so no extra
-				     network request or web_accessible_resources entry is
+				<!-- Inlined from apps/web/public/default-logo.png (data URI) so no
+				     extra network request or web_accessible_resources entry is
 				     needed for something this small. -->
-				<svg class="logo logo-light" width="16" height="22" viewBox="0 0 127 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paca">
-					<g clip-path="url(#clip0_ext_light)">
-						<mask id="mask0_ext_light" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-36" y="-28" width="199" height="199">
-							<circle cx="63.5" cy="71.5" r="99.5" fill="#D9D9D9"/>
-						</mask>
-						<g mask="url(#mask0_ext_light)">
-							<path d="M29.5 6.58481L37 31.5848C39.4 29.5848 45.6667 30.7515 48.5 31.5848C61.3 16.3848 73.8333 25.2515 78.5 31.5848C80.9 28.7848 87.5 31.0848 90.5 32.5848C90.5 14.5848 96.8333 7.75147 100 6.58481C118 15.7848 114.167 40.4181 110 51.5848C116.4 57.9848 116 70.9181 115 76.5848L111.5 93.0848C116.7 107.485 108 126.085 103 133.585C103.879 137.182 105.224 151.196 106 162.5C68.6726 178.168 30.2272 169.028 16.5 162.5L21 130.085C9 118.485 13 101.585 16.5 94.5848C15 92.2515 11.8 85.3848 11 76.5848C10.2 67.7848 14.3333 56.2515 16.5 51.5848C6.1 19.5848 20.8333 8.25147 29.5 6.58481Z" fill="#9ED957"/>
-							<path d="M39 113.585C39 107.995 40.5 102.585 42.5 101.085C46.5 98.0848 53.5 100.585 57.5 90.0848C59.4901 84.8609 70 84.0848 74 90.0848C78 96.0848 82 96.5848 87.5 99.5848C93.8306 103.038 93 111.085 93 113.585C93 119.085 89.5 136.585 66 136.585C45.5 136.585 39 121.585 39 113.585Z" fill="#FDFCF7"/>
-							<path d="M58.5 104.085L66.5 110.085M66.5 110.085L74.5 104.085M66.5 110.085V117.585M66.5 117.585C66.5 121.585 57.5 126.085 52 118.585M66.5 117.585C66.5 121.585 74.1 126.585 80.5 118.585" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round"/>
-							<path d="M16.5 50.0848C12.6667 42.2514 8.59994 22.9847 23 8.58476C27 4.58482 31 5.08481 32 11.0848C33.3334 16.9181 36 27.3848 36 30.5848" stroke="#0A0A0A" stroke-width="9" stroke-linecap="round"/>
-							<path d="M14 83C14 71 24 64 30 64H96.5C102.9 64 113 69.5 113 83C113 93.8 104.5 101 100.5 101H85.5C83.5 101 79 99.5 76 93.5C73.6 88.7 68.6667 87.5 66.5 87.5C63.6667 87.3333 57.6 88.3 56 93.5C54.4 98.7 48.6667 100.5 46 101H30C24.5 101 14 95 14 83Z" fill="#9ED957" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/>
-							<path d="M41 72.0848L36 89.0848" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/>
-							<path d="M12 70.0848C9.49999 62.5848 13.4 49.8848 27 47.0848C26.5 40.5848 32.5 27.5848 48.5 31.5848C56.5 20.5848 72 21.0848 78 31.5848C87 27.5848 101 37.0848 100.5 47.0848C111 48.0848 118.5 62.5848 115 72.0848M15.5 160.5L23 132.585C17.5 126.751 6.5 109.4 16.5 95M110.5 95.5C114.833 101 118.6 114.585 103 132.585C104.833 146.251 106 148.5 107.5 160.5" stroke="#0A0A0A" stroke-width="9" stroke-linecap="round"/>
-							<rect x="1" y="67.0848" width="15" height="28" rx="6" fill="#0A0A0A"/>
-							<rect x="111" y="67.0848" width="15" height="28" rx="6" fill="#0A0A0A"/>
-							<path d="M110 51.0848C114.167 43.2515 118.7 23.7848 103.5 8.58483C100 5.08483 96.8333 6.41815 95 11.0848C93.1667 15.7515 91.4 27.5848 91 31.5848" stroke="#0A0A0A" stroke-width="9"/>
-							<circle cx="93.5" cy="81.5848" r="6.5" fill="#0A0A0A"/>
-							<path d="M30.5 76.0848L25 81.0848L30.5 86.0848" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/>
-							<path d="M45 76.0848L50 81.0848L45 86.0848" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/>
-						</g>
-					</g>
-					<defs>
-						<clipPath id="clip0_ext_light"><rect width="127" height="175" fill="white"/></clipPath>
-					</defs>
-				</svg>
-				<svg class="logo logo-dark" width="16" height="22" viewBox="0 0 127 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-					<g clip-path="url(#clip0_ext_dark)">
-						<mask id="mask0_ext_dark" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-36" y="-28" width="199" height="199">
-							<circle cx="63.5" cy="71.5" r="99.5" fill="#D9D9D9"/>
-						</mask>
-						<g mask="url(#mask0_ext_dark)">
-							<path d="M39 113.585C39 107.995 40.5 102.585 42.5 101.085C46.5 98.0848 53.5 100.585 57.5 90.0848C59.4901 84.8609 70 84.0848 74 90.0848C78 96.0848 82 96.5848 87.5 99.5848C93.8306 103.038 93 111.085 93 113.585C93 119.085 89.5 136.585 66 136.585C45.5 136.585 39 121.585 39 113.585Z" fill="white" fill-opacity="0.2"/>
-							<path d="M58.5 104.085L66.5 110.085M66.5 110.085L74.5 104.085M66.5 110.085V117.585M66.5 117.585C66.5 121.585 57.5 126.085 52 118.585M66.5 117.585C66.5 121.585 74.1 126.585 80.5 118.585" stroke="#FDFCF7" stroke-width="6" stroke-linecap="round"/>
-							<path d="M16.5 50.0848C12.6667 42.2514 8.59994 22.9847 23 8.58476C27 4.58482 31 5.08481 32 11.0848C33.3334 16.9181 36 27.3848 36 30.5848" stroke="#FDFCF7" stroke-width="9" stroke-linecap="round"/>
-							<path d="M14 83C14 71 24 64 30 64H96.5C102.9 64 113 69.5 113 83C113 93.8 104.5 101 100.5 101H85.5C83.5 101 79 99.5 76 93.5C73.6 88.7 68.6667 87.5 66.5 87.5C63.6667 87.3333 57.6 88.3 56 93.5C54.4 98.7 48.6667 100.5 46 101H30C24.5 101 14 95 14 83Z" fill="#9ED957" fill-opacity="0.4" stroke="#FDFCF7" stroke-width="7" stroke-linecap="round"/>
-							<path d="M41 72.0848L36 89.0848" stroke="#FDFCF7" stroke-width="3" stroke-linecap="round"/>
-							<path d="M12 70.0848C9.5 62.5848 13.4 49.8848 27 47.0848C26.5 40.5848 32.5 27.5848 48.5 31.5848C56.5 20.5848 72 21.0848 78 31.5848C87 27.5848 101 37.0848 100.5 47.0848C111 48.0848 118.5 62.5848 115 72.0848M15.5 160.5L23 132.585C17.5 126.751 6.50002 109.9 16.5 95.5M111 95.5C115.333 101 118.6 114.585 103 132.585C104.833 146.251 106 148.5 107.5 160.5" stroke="#FDFCF7" stroke-width="9" stroke-linecap="round"/>
-							<rect x="1" y="67.0848" width="15" height="28" rx="6" fill="#FDFCF7"/>
-							<rect x="111" y="67.0848" width="15" height="28" rx="6" fill="#FDFCF7"/>
-							<path d="M110 51.0848C114.167 43.2515 118.7 23.7848 103.5 8.58483C100 5.08483 96.8333 6.41815 95 11.0848C93.1667 15.7515 91.4 27.5848 91 31.5848" stroke="#FDFCF7" stroke-width="9"/>
-							<circle cx="93.5" cy="81.5848" r="6.5" fill="#FDFCF7"/>
-							<path d="M30.5 76.0848L25 81.0848L30.5 86.0848" stroke="#FDFCF7" stroke-width="3" stroke-linecap="round"/>
-							<path d="M45 76.0848L50 81.0848L45 86.0848" stroke="#FDFCF7" stroke-width="3" stroke-linecap="round"/>
-						</g>
-					</g>
-					<defs>
-						<clipPath id="clip0_ext_dark"><rect width="127" height="175" fill="white"/></clipPath>
-					</defs>
-				</svg>
-				<span class="wordmark">Paca</span>
-				<span class="tagline">On-page comments</span>
+				<img class="logo" src="data:image/png;base64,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" alt="" width="22" height="22" />
+				<span class="wordmark">Cowoker</span>
+				<span class="tagline">页面评论</span>
 			</div>
 			<p class="hint">
-				Log into your Paca instance once in this browser and Paca activates
-				automatically wherever it's relevant — including an environment's
-				forwarded preview — with nothing to enable here.
+				在本浏览器中登录一次 Cowoker 实例后，Cowoker 会在所有相关的页面上自动启用——包括环境的转发预览——无需在此做任何设置。
 			</p>
 			<p class="hint">
-				Look for a small toolbar at the bottom of the page on an active
-				preview to comment on an element.
+				在已激活的预览页面上，页面底部会出现一个小工具栏，点击元素即可添加评论。
 			</p>
-			<span class="pill inactive" id="status-pill">Checking this page…</span>
+			<span class="pill inactive" id="status-pill">正在检查此页面…</span>
 		</div>
 		<script type="module" src="./main.ts"></script>
 	</body>

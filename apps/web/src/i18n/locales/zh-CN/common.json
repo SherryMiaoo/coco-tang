@@ -1,9 +1,9 @@
 {
 	"common": {
-		"notFound": "Not found",
-		"somethingWentWrong": "Something went wrong",
-		"retry": "Retry",
-		"noPermissionToView": "You don't have permission to view this",
+		"notFound": "未找到",
+		"somethingWentWrong": "出错了",
+		"retry": "重试",
+		"noPermissionToView": "你没有查看此内容的权限",
 		"loadMore": "加载更多",
 		"loadingMore": "正在加载更多…",
 		"reportIssue": "报告此问题",

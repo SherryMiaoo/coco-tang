@@ -811,16 +811,16 @@ describe("CreateAgentDialog — description", () => {
 		const user = userEvent.setup();
 		renderDialog({ projectId: "proj-1" });
 
-		await user.click(preset("QA Engineer"));
+		await user.click(preset("测试工程师"));
 		expect(descriptionField()).toHaveValue(
-			"An AI agent specialized in writing and running tests.",
+			"专注于编写和运行测试的 AI 智能体。",
 		);
-		// "Custom" describes the preset, not an agent, so it clears the pre-fill.
-		await user.click(preset("Custom"));
+		// "自定义" describes the preset, not an agent, so it clears the pre-fill.
+		await user.click(preset("自定义"));
 		expect(descriptionField()).toHaveValue("");
 
 		await user.type(descriptionField(), "My own words");
-		await user.click(preset("QA Engineer"));
+		await user.click(preset("测试工程师"));
 		expect(descriptionField()).toHaveValue("My own words");
 	});
 });

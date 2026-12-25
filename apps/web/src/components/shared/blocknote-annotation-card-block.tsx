@@ -46,7 +46,7 @@ export const AnnotationCardBlock = createReactBlockSpec(
 			const { id, projectId, environmentId, portForwardId } =
 				block.props as AnnotationCardProps;
 			const url = `${window.location.origin}/projects/${projectId}/environments/${environmentId}/port-forwards/${portForwardId}/comments/${id}`;
-			return <a href={url}>Comment</a>;
+			return <a href={url}>评论</a>;
 		},
 	},
 );

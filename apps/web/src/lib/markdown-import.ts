@@ -48,7 +48,7 @@ export function markdownToDocument(
 		const heading = plainText(first.content);
 		if (heading) return { title: heading, blocks: blocks.slice(1) };
 	}
-	return { title: fallback || "Untitled", blocks };
+	return { title: fallback || "未命名", blocks };
 }
 
 /**

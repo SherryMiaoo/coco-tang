@@ -101,11 +101,11 @@ Feature: AI agent management
 
     Scenario: Selecting a preset pre-fills the provider, model, and system prompt
       When the user clicks the "New Agent" button
-      And the user selects the "Code Reviewer" preset
+      And the user selects the "代码评审员" preset
       And the user fills the agent name with "E2E_AGENTS_PRESET_BOT"
       And the user clicks "Continue"
       Then the provider select should default to "anthropic"
-      And the system prompt field should be pre-filled with the "Code Reviewer" preset prompt
+      And the system prompt field should be pre-filled with the "代码评审员" preset prompt
 
     Scenario: Step 2 requires a provider, model, base URL, and API key before continuing to the role
       When the user clicks the "New Agent" button

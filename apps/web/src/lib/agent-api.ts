@@ -43,9 +43,9 @@ export const DEFAULT_LLM_MODEL = "claude-sonnet-4-6";
 export const AGENT_PRESETS: AgentPreset[] = [
 	{
 		id: "software-engineer",
-		label: "Software Engineer",
+		label: "软件工程师",
 		description:
-			"An AI agent focused on implementing features and fixing bugs.",
+			"专注于实现功能和修复缺陷的 AI 智能体。",
 		defaultLLMProvider: "anthropic",
 		defaultLLMModel: DEFAULT_LLM_MODEL,
 		defaultSystemPrompt:
@@ -53,9 +53,9 @@ export const AGENT_PRESETS: AgentPreset[] = [
 	},
 	{
 		id: "code-reviewer",
-		label: "Code Reviewer",
+		label: "代码评审员",
 		description:
-			"An AI agent that reviews code for quality, bugs, and best practices.",
+			"评审代码质量、缺陷和最佳实践的 AI 智能体。",
 		defaultLLMProvider: "anthropic",
 		defaultLLMModel: DEFAULT_LLM_MODEL,
 		defaultSystemPrompt:
@@ -63,8 +63,8 @@ export const AGENT_PRESETS: AgentPreset[] = [
 	},
 	{
 		id: "qa-engineer",
-		label: "QA Engineer",
-		description: "An AI agent specialized in writing and running tests.",
+		label: "测试工程师",
+		description: "专注于编写和运行测试的 AI 智能体。",
 		defaultLLMProvider: "anthropic",
 		defaultLLMModel: DEFAULT_LLM_MODEL,
 		defaultSystemPrompt:
@@ -72,9 +72,9 @@ export const AGENT_PRESETS: AgentPreset[] = [
 	},
 	{
 		id: "planner",
-		label: "Planner",
+		label: "规划师",
 		description:
-			"An AI agent that breaks down goals into tasks and organises sprint work.",
+			"将目标拆解为任务并组织冲刺工作的 AI 智能体。",
 		defaultLLMProvider: "anthropic",
 		defaultLLMModel: DEFAULT_LLM_MODEL,
 		defaultSystemPrompt:
@@ -82,9 +82,9 @@ export const AGENT_PRESETS: AgentPreset[] = [
 	},
 	{
 		id: "business-analyst",
-		label: "Business Analyst",
+		label: "业务分析师",
 		description:
-			"An AI agent that drafts requirements, user stories and acceptance criteria in Refinement for a human to approve. Give it the project's Analyst role.",
+			"在需求草稿阶段起草需求、用户故事和验收标准，供人工审批的 AI 智能体。请为其分配项目的分析师角色。",
 		defaultLLMProvider: "anthropic",
 		defaultLLMModel: DEFAULT_LLM_MODEL,
 		defaultSystemPrompt:
@@ -92,8 +92,8 @@ export const AGENT_PRESETS: AgentPreset[] = [
 	},
 	{
 		id: "custom",
-		label: "Custom",
-		description: "Start from scratch with your own configuration.",
+		label: "自定义",
+		description: "从零开始自行配置。",
 		defaultLLMProvider: "",
 		defaultLLMModel: "",
 		defaultSystemPrompt: "",

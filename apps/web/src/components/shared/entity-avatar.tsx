@@ -6,8 +6,7 @@ import {
 	AGENT_FALLBACK_AVATAR,
 	type AgentProviderInfo,
 	type AvatarSubject,
-	PACA_AVATAR_DARK,
-	PACA_AVATAR_LIGHT,
+	DEFAULT_LOGO,
 	resolveAvatarSrc,
 } from "@/lib/provider-logos";
 import { cn } from "@/lib/utils";
@@ -68,7 +67,7 @@ export interface EntityAvatarProps {
  *
  *   human            uploaded avatar -> initials
  *   agent            uploaded avatar -> provider logo -> DeepSeek logo
- *   service account  uploaded avatar -> Paca avatar
+ *   service account  uploaded avatar -> built-in logo
  *
  * The chain itself lives in lib/provider-logos.ts (resolveAvatarSrc); pass a
  * record through one of its adapters (agentAvatar, memberAvatar, ...) rather
@@ -131,7 +130,7 @@ export function EntityAvatar({
 						className="size-full object-contain"
 					/>
 				) : (
-					<PacaMark />
+					<DefaultLogoMark />
 				)}
 			</AvatarFallback>
 			{badge}
@@ -139,20 +138,7 @@ export function EntityAvatar({
 	);
 }
 
-/** The Paca mark, swapped for the light/dark theme with CSS alone. */
-function PacaMark() {
-	return (
-		<>
-			<img
-				src={PACA_AVATAR_LIGHT}
-				alt=""
-				className="size-full object-contain dark:hidden"
-			/>
-			<img
-				src={PACA_AVATAR_DARK}
-				alt=""
-				className="hidden size-full object-contain dark:block"
-			/>
-		</>
-	);
+/** The built-in logo, shown when a service account has no uploaded avatar. */
+function DefaultLogoMark() {
+	return <img src={DEFAULT_LOGO} alt="" className="size-full object-contain" />;
 }

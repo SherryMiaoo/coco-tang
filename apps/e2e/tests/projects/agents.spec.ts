@@ -326,7 +326,7 @@ test.describe("Creating an LLM-type agent", () => {
 		).toHaveClass(/border-primary/);
 		await expect(dialog.getByText("Start from a preset")).toBeVisible();
 		await expect(
-			dialog.getByRole("button", { name: /Software Engineer/ }),
+			dialog.getByRole("button", { name: /软件工程师/ }),
 		).toBeVisible();
 	});
 
@@ -354,7 +354,7 @@ test.describe("Creating an LLM-type agent", () => {
 	}) => {
 		const dialog = await openCreateDialog(page);
 
-		await dialog.getByRole("button", { name: /Code Reviewer/ }).click();
+		await dialog.getByRole("button", { name: /代码评审员/ }).click();
 		await fillAgentName(dialog, `${PROJECT_PREFIX}PRESET_BOT`);
 		await continueToStep2(dialog);
 

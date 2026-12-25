@@ -51,7 +51,7 @@ Feature: Documentation
     Scenario: Create a document at the project root
       When the user opens the "Add" menu in the Documentation section
       And the user selects "New Document"
-      Then a new document editor should open with title "Untitled"
+      Then a new document editor should open with title "未命名"
       And the document should appear in the Documentation sidebar
 
     Scenario: Create a document inside a folder
@@ -59,9 +59,9 @@ Feature: Documentation
       When the user opens the "Add" menu and selects "New Document"
       Then the new document should be visible under the "Engineering" folder
 
-    Scenario: Empty title defaults to "Untitled"
+    Scenario: Empty title defaults to "未命名"
       When a document is created without a title
-      Then the document title should be "Untitled"
+      Then the document title should be "未命名"
 
     Scenario: Rename a document
       Given a document named "Draft" exists in the project

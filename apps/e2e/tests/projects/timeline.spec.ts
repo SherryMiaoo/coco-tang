@@ -259,7 +259,7 @@ test.describe('Timeline view settings defaults', () => {
     await cleanupTestProjects(request);
   });
 
-  test('View settings Task types: Epic is checked, Story/Bug/Task are unchecked', async ({
+  test('View settings Task types: 史诗 is checked, 用户故事/缺陷/任务 are unchecked', async ({
     page,
   }) => {
     await signIn(page);
@@ -269,13 +269,13 @@ test.describe('Timeline view settings defaults', () => {
     await page.getByRole('button', { name: 'View settings' }).click();
     await page.getByRole('tab', { name: /^Filters/ }).click();
 
-    // Epic checkbox should be checked by default
-    await expect(page.getByRole('checkbox', { name: 'Epic' })).toBeChecked();
+    // 史诗 checkbox should be checked by default
+    await expect(page.getByRole('checkbox', { name: '史诗' })).toBeChecked();
 
     // Normal task type checkboxes should be unchecked
-    await expect(page.getByRole('checkbox', { name: 'Bug' })).not.toBeChecked();
-    await expect(page.getByRole('checkbox', { name: 'Story' })).not.toBeChecked();
-    await expect(page.getByRole('checkbox', { name: 'Task', exact: true })).not.toBeChecked();
+    await expect(page.getByRole('checkbox', { name: '缺陷' })).not.toBeChecked();
+    await expect(page.getByRole('checkbox', { name: '用户故事' })).not.toBeChecked();
+    await expect(page.getByRole('checkbox', { name: '任务', exact: true })).not.toBeChecked();
 
     // Close settings panel
     await page.keyboard.press('Escape');

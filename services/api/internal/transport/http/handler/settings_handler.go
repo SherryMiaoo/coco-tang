@@ -37,6 +37,7 @@ func (h *SettingsHandler) toBrandingResponse(ctx context.Context, ws *settingsdo
 		PrimaryColorLight: ws.PrimaryColorLight,
 		PrimaryColorDark:  ws.PrimaryColorDark,
 		FeedbackEnabled:   ws.FeedbackEnabled,
+		ShowDevtools:      ws.ShowDevtools,
 	}
 	if h.avatarSvc != nil {
 		resp.LogoURL, _ = h.avatarSvc.ResolveAvatarURL(ctx, ws.LogoKey)
@@ -168,7 +169,7 @@ func (h *SettingsHandler) UpdateSettings(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	ws, err := h.svc.UpdateSettings(r.Context(), req.BrandName, req.PrimaryColorLight, req.PrimaryColorDark, req.FeedbackEnabled, id)
+	ws, err := h.svc.UpdateSettings(r.Context(), req.BrandName, req.PrimaryColorLight, req.PrimaryColorDark, req.FeedbackEnabled, req.ShowDevtools, id)
 	if err != nil {
 		presenter.Error(w, r, err)
 		return

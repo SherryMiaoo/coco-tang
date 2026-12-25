@@ -19,11 +19,11 @@ function setStatus(text: string, active: boolean): void {
 async function checkActive(): Promise<void> {
 	const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 	if (tab?.id === undefined) {
-		setStatus("Not active on this page", false);
+		setStatus("此页面未启用", false);
 		return;
 	}
 	const active = await getActiveState(tab.id);
-	setStatus(active ? "Active on this page" : "Not active on this page", active);
+	setStatus(active ? "此页面已启用" : "此页面未启用", active);
 }
 
 void checkActive();

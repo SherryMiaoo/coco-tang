@@ -1264,7 +1264,7 @@ function ProjectSwitcher({
 			) : (
 				<img
 					src={
-						branding?.logo_thumb_url ?? branding?.logo_url ?? "/tang-logo.png"
+						branding?.logo_thumb_url ?? branding?.logo_url ?? "/default-logo.png"
 					}
 					alt={t("brand.logoAlt")}
 					className="size-8 shrink-0"
@@ -1275,7 +1275,7 @@ function ProjectSwitcher({
 					"truncate text-base text-sidebar-foreground",
 					currentProjectId
 						? "font-medium"
-						: "font-[family-name:Syne] font-bold tracking-tight",
+						: "font-[Syne] font-bold tracking-tight",
 				)}
 			>
 				{label}

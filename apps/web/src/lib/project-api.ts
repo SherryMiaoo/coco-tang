@@ -298,9 +298,10 @@ export async function setDefaultTaskType(
 
 // ── Task type role helpers ─────────────────────────────────────────────────────
 
-/** Returns true if this task type is the system "Epic" type. */
+/** Returns true if this task type is the system-managed Epic type. Its
+ * display name is localized, so identify it by the system flag alone. */
 export function isEpicType(t: TaskType | undefined | null): boolean {
-	return !!t && !!t.is_system && t.name === "Epic";
+	return !!t && !!t.is_system;
 }
 
 /** Finds the Epic system type from a list of task types. */

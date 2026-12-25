@@ -30,6 +30,7 @@ interface TaskStatus {
 interface TaskType {
   id: string;
   name: string;
+  is_system?: boolean;
 }
 
 // ─── API Helpers ──────────────────────────────────────────────────────────────
@@ -246,7 +247,7 @@ test.describe('Dragging a task onto a sidebar interaction entry reassigns its sp
     }
 
     const todoStatus = statuses.find((s) => s.category === 'todo');
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     const task = await createTask(request, projectId, {
       title: `${TEST_PROJECT_PREFIX}MOVE_TASK_${RUN_ID}`,
       sprint_id: sourceSprintId,
@@ -286,7 +287,7 @@ test.describe('Dragging a task onto a sidebar interaction entry reassigns its sp
     }
 
     const todoStatus = statuses.find((s) => s.category === 'todo');
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     const task = await createTask(request, projectId, {
       title: `${TEST_PROJECT_PREFIX}TBL_TASK_${RUN_ID}`,
       sprint_id: sourceSprintId,
@@ -326,7 +327,7 @@ test.describe('Dragging a task onto a sidebar interaction entry reassigns its sp
     }
 
     const todoStatus = statuses.find((s) => s.category === 'todo');
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     const task = await createTask(request, projectId, {
       title: `${TEST_PROJECT_PREFIX}BL_TASK_${RUN_ID}`,
       sprint_id: sourceSprintId,
@@ -369,7 +370,7 @@ test.describe('Dragging a task onto a sidebar interaction entry reassigns its sp
     }
 
     const todoStatus = statuses.find((s) => s.category === 'todo');
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     const task = await createTask(request, projectId, {
       title: `${TEST_PROJECT_PREFIX}HOVER_TASK_${RUN_ID}`,
       sprint_id: sourceSprintId,
@@ -431,7 +432,7 @@ test.describe('Dragging a task onto a sidebar interaction entry reassigns its sp
     }
 
     const todoStatus = statuses.find((s) => s.category === 'todo');
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     const task = await createTask(request, projectId, {
       title: `${TEST_PROJECT_PREFIX}LEAVE_TASK_${RUN_ID}`,
       sprint_id: sourceSprintId,

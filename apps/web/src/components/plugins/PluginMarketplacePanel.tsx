@@ -34,7 +34,7 @@ import {
 	uninstallPlugin,
 	upgradePlugin,
 } from "@/lib/plugin-api";
-import { PACA_AVATAR_LIGHT } from "@/lib/provider-logos";
+import { DEFAULT_LOGO } from "@/lib/provider-logos";
 
 /** Plugins published under the com.paca namespace are first-party. */
 function isOfficialPlugin(name: string): boolean {
@@ -209,7 +209,7 @@ function PluginCard({
 					/>
 					{isOfficialPlugin(plugin.name) ? (
 						<img
-							src={PACA_AVATAR_LIGHT}
+							src={DEFAULT_LOGO}
 							alt={t("marketplace.card.official")}
 							title={t("marketplace.card.official")}
 							data-testid="paca-plugin-badge"

@@ -846,8 +846,8 @@ func TestCreateDocument_EmptyTitleDefaultsToUntitled(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if d.Title != "Untitled" {
-		t.Errorf("expected Title=Untitled, got %q", d.Title)
+	if d.Title != "未命名" {
+		t.Errorf("expected Title=未命名, got %q", d.Title)
 	}
 }
 

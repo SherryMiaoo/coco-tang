@@ -16,19 +16,19 @@ Feature: Git nodes in the automation graph
 
     Scenario: Every Git node type is listed under its kind
       When the project's automation node types are fetched
-      Then the triggers include "Git: Pull Request State Changed" and "Git: Issue Created"
-      And the conditions include "Git: Pull Request State"
-      And the actions include "Git: Merge Pull Request"
+      Then the triggers include "Git: 拉取请求状态变更" and "Git: 议题已创建"
+      And the conditions include "Git: 拉取请求状态"
+      And the actions include "Git: 合并拉取请求"
       And no node type is named "github.*"
 
     Scenario: The builder's Plugins section lists the Git triggers
       Given an empty automation
       When the user opens "Add Trigger"
-      Then "Git: Pull Request State Changed" and "Git: Issue Created" are offered
+      Then "Git: 拉取请求状态变更" and "Git: 议题已创建" are offered
 
     Scenario: Adding a Git trigger from the palette places it on the canvas
       Given an empty automation
-      When the user adds "Git: Issue Created"
+      When the user adds "Git: 议题已创建"
       Then it is on the canvas
 
   Rule: The graph is validated
@@ -38,13 +38,13 @@ Feature: Git nodes in the automation graph
       Then it is refused as an invalid node type
 
     Scenario: An issue belongs to no task
-      Given an automation with an "Git: Issue Created" trigger
+      Given an automation with an "Git: 议题已创建" trigger
       Then it may connect to a "wait" action
       But not to "update_task" or to a condition
 
     Scenario: A pull request trigger reaches task nodes
-      Given an automation with a "Git: Pull Request State Changed" trigger
-      Then it may connect to a "Git: Pull Request State" condition
+      Given an automation with a "Git: 拉取请求状态变更" trigger
+      Then it may connect to a "Git: 拉取请求状态" condition
       And that condition's "true" branch may connect to "update_task"
       And an edge from the condition without a branch is refused
 

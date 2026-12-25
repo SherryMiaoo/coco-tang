@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -13,6 +14,7 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/Paca-AI/api/internal/platform/authz/iam"
+	"github.com/Paca-AI/api/internal/platform/storage"
 	jwttoken "github.com/Paca-AI/api/internal/platform/token"
 	"github.com/Paca-AI/api/internal/transport/http/handler"
 	"github.com/Paca-AI/api/internal/transport/http/httpx"
@@ -112,6 +114,9 @@ func New(deps Deps) http.Handler {
 	r.Use(loggerMiddleware(deps.Log))
 	r.Use(chimw.Recoverer)
 	r.Use(corsMiddleware(deps.CORSAllowedOrigins))
+	// Records the origin the request was addressed to so presigned storage
+	// URLs can follow it when STORAGE_PUBLIC_URL is not configured.
+	r.Use(publicOriginMiddleware)
 	// Lets a sign-in or refresh record where it came from (see domainauth.ClientInfo).
 	r.Use(httpmw.WithClientInfo)
 
@@ -1373,6 +1378,25 @@ func loggerMiddleware(log *slog.Logger) func(http.Handler) http.Handler {
 			)
 		})
 	}
+}
+
+// publicOriginMiddleware stores the scheme://host of the current request in
+// the request context. Self-hosted object storage uses it as the base for
+// presigned URLs when STORAGE_PUBLIC_URL is unset, so the URL the browser
+// receives matches however it reached the app (localhost, a LAN IP, a tunnel).
+func publicOriginMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Host == "" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		scheme := "http"
+		if r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https") {
+			scheme = "https"
+		}
+		ctx := storage.WithRequestOrigin(r.Context(), scheme+"://"+r.Host)
+		next.ServeHTTP(w, r.WithContext(ctx))
+	})
 }
 
 // corsMiddleware sets CORS headers per the given allow-list. An empty list,

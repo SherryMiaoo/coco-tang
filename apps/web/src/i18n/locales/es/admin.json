@@ -449,7 +449,9 @@
 				"updateFailed": "No se pudo guardar. Inténtalo de nuevo."
 			},
 			"feedbackLabel": "Comentarios",
-			"feedbackDescription": "Muestra «Enviar comentarios» en el menú de usuario y «Informar de este problema» en las pantallas de error, que abren una incidencia de GitHub rellenada previamente. Desactívalo en instancias privadas o autoalojadas."
+			"feedbackDescription": "Muestra «Enviar comentarios» en el menú de usuario y «Informar de este problema» en las pantallas de error, que abren una incidencia de GitHub rellenada previamente. Desactívalo en instancias privadas o autoalojadas.",
+			"showDevtoolsLabel": "Mostrar herramientas de desarrollo",
+			"showDevtoolsDescription": "Muestra las barras de depuración de TanStack Router y React Query en la parte inferior de la página en compilaciones de desarrollo. Desactivado por defecto."
 		},
 		"sso": {
 			"title": "Inicio de sesión único (SSO)",

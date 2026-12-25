@@ -209,7 +209,7 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 		t.Fatal("Create returned nil project")
 	}
 
-	// Verify 4 default task types are created (Task, Bug, Story + Epic system type).
+	// Verify 4 default task types are created (任务, 缺陷, 用户故事 + 史诗 system type).
 	const wantTypes = 4
 	if got := len(tb.types); got != wantTypes {
 		t.Errorf("expected %d default task types, got %d", wantTypes, got)
@@ -224,15 +224,15 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 		}
 		typeNames[tt.Name] = true
 	}
-	for _, name := range []string{"Task", "Bug", "Story", "Epic"} {
+	for _, name := range []string{"任务", "缺陷", "用户故事", "史诗"} {
 		if !typeNames[name] {
 			t.Errorf("missing expected default task type %q", name)
 		}
 	}
 
-	// Verify Epic is the only system type.
+	// Verify 史诗 is the only system type.
 	for _, tt := range tb.types {
-		if tt.Name == "Epic" {
+		if tt.Name == "史诗" {
 			if !tt.IsSystem {
 				t.Errorf("expected task type %q to have IsSystem=true", tt.Name)
 			}
@@ -243,9 +243,9 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 		}
 	}
 
-	// Verify "Task" is the only default type.
+	// Verify "任务" is the only default type.
 	for _, tt := range tb.types {
-		if tt.Name == "Task" {
+		if tt.Name == "任务" {
 			if !tt.IsDefault {
 				t.Errorf("expected task type %q to have IsDefault=true", tt.Name)
 			}
@@ -258,11 +258,10 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 
 	// Verify descriptions are set for default task types
 	expectedDescriptions := map[string]string{
-		"Task":    "A general work item that needs to be completed",
-		"Bug":     "An issue or defect that needs to be fixed",
-		"Story":   "A user-facing feature or requirement",
-		"Epic":    "A large body of work that can be broken down into smaller tasks",
-		"Subtask": "A smaller piece of work within a parent task",
+		"任务":   "需要完成的通用工作项",
+		"缺陷":   "需要修复的问题或缺陷",
+		"用户故事": "面向用户的功能或需求",
+		"史诗":   "可拆分为更小任务的大型工作",
 	}
 	for _, tt := range tb.types {
 		if expectedDesc, ok := expectedDescriptions[tt.Name]; ok {

@@ -1043,31 +1043,31 @@ func TestE2EProjectCreation_DefaultTaskRecords(t *testing.T) {
 			name, _ := m["name"].(string)
 			gotNames[name] = true
 		}
-		for _, name := range []string{"Task", "Bug", "Story", "Epic"} {
+		for _, name := range []string{"任务", "缺陷", "用户故事", "史诗"} {
 			if !gotNames[name] {
 				t.Errorf("missing default task type %q", name)
 			}
 		}
 
-		// "Task" should be the only type with is_default: true.
+		// "任务" should be the only type with is_default: true.
 		for _, item := range items {
 			m, _ := item.(map[string]any)
 			name, _ := m["name"].(string)
 			isDefault, _ := m["is_default"].(bool)
-			if name == "Task" && !isDefault {
+			if name == "任务" && !isDefault {
 				t.Errorf("expected task type %q to have is_default=true", name)
 			}
-			if name != "Task" && isDefault {
+			if name != "任务" && isDefault {
 				t.Errorf("expected task type %q to have is_default=false", name)
 			}
 		}
 
-		// "Epic" should have is_system: true; others false.
+		// "史诗" should have is_system: true; others false.
 		for _, item := range items {
 			m, _ := item.(map[string]any)
 			name, _ := m["name"].(string)
 			isSystem, _ := m["is_system"].(bool)
-			if name == "Epic" {
+			if name == "史诗" {
 				if !isSystem {
 					t.Errorf("expected task type %q to have is_system=true", name)
 				}
@@ -1119,7 +1119,7 @@ func TestE2ETaskTypes_SetDefault(t *testing.T) {
 	client, token := projectAdminLogin(t, env, "setdefault-admin", "setdefaultpass1")
 	projID := createProjectViaAPI(t, env, client, token, "setdefault-project-"+uuid.NewString(), "")
 
-	// Fetch the default task types to find "Bug" and "Task" IDs.
+	// Fetch the default task types to find "缺陷" and "任务" IDs.
 	typesURL := fmt.Sprintf("%s/api/v1/projects/%s/task-types", env.base, projID)
 	req := mustRequest(env.ctx, t, http.MethodGet, typesURL, nil)
 	req.Header.Set("Authorization", "Bearer "+token)
@@ -1140,9 +1140,9 @@ func TestE2ETaskTypes_SetDefault(t *testing.T) {
 		typeIDs[name] = id
 	}
 
-	bugID, ok := typeIDs["Bug"]
+	bugID, ok := typeIDs["缺陷"]
 	if !ok {
-		t.Fatal("could not find Bug task type in default types")
+		t.Fatal("could not find 缺陷 task type in default types")
 	}
 
 	t.Run("set_bug_as_default", func(t *testing.T) {

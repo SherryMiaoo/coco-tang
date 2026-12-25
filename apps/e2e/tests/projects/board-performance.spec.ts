@@ -53,8 +53,9 @@ async function seedBoard(request: APIRequestContext): Promise<string> {
 	).data.items as {
 		id: string;
 		name: string;
+		is_system?: boolean;
 	}[];
-	const taskType = types.find((t) => t.name !== "Epic");
+	const taskType = types.find((t) => !t.is_system);
 	const members = (
 		await (
 			await request.get(`${API_URL}/projects/${projectId}/members?page_size=1`)

@@ -632,15 +632,15 @@ func TestIntegrationDocuments_EmptyTitleCreatesUntitled(t *testing.T) {
 		t.Fatalf("expected 201, got %d (%s)", w.Code, w.Body.String())
 	}
 
-	// Confirm the title was set to "Untitled"
+	// Confirm the title was set to "未命名"
 	var env struct {
 		Data map[string]any `json:"data"`
 	}
 	if err := json.Unmarshal(w.Body.Bytes(), &env); err != nil {
 		t.Fatalf("decode response: %v", err)
 	}
-	if title, _ := env.Data["title"].(string); title != "Untitled" {
-		t.Errorf("expected title=Untitled, got %q", title)
+	if title, _ := env.Data["title"].(string); title != "未命名" {
+		t.Errorf("expected title=未命名, got %q", title)
 	}
 }
 

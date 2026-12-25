@@ -333,13 +333,13 @@ func (s *Service) Create(ctx context.Context, in projectdom.CreateProjectInput) 
 func ptr[T any](v T) *T { return &v }
 
 // seedDefaultTaskTypes creates the built-in task types for a new project.
-// The "Task" type is the default. Epic is system-managed and read-only.
+// The "任务" type is the default. "史诗" is system-managed and read-only.
 func (s *Service) seedDefaultTaskTypes(ctx context.Context, projectID uuid.UUID, now time.Time) error {
 	defaults := []*taskdom.TaskType{
-		{ID: uuid.New(), ProjectID: projectID, Name: "Task", Icon: ptr("CheckSquare"), Color: ptr("#3b82f6"), Description: ptr("A general work item that needs to be completed"), IsDefault: true, CreatedAt: now, UpdatedAt: now},
-		{ID: uuid.New(), ProjectID: projectID, Name: "Bug", Icon: ptr("Bug"), Color: ptr("#ef4444"), Description: ptr("An issue or defect that needs to be fixed"), CreatedAt: now, UpdatedAt: now},
-		{ID: uuid.New(), ProjectID: projectID, Name: "Story", Icon: ptr("BookOpen"), Color: ptr("#22c55e"), Description: ptr("A user-facing feature or requirement"), CreatedAt: now, UpdatedAt: now},
-		{ID: uuid.New(), ProjectID: projectID, Name: "Epic", Icon: ptr("Layers"), Color: ptr("#a855f7"), Description: ptr("A large body of work that can be broken down into smaller tasks"), IsSystem: true, CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "任务", Icon: ptr("CheckSquare"), Color: ptr("#3b82f6"), Description: ptr("需要完成的通用工作项"), IsDefault: true, CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "缺陷", Icon: ptr("Bug"), Color: ptr("#ef4444"), Description: ptr("需要修复的问题或缺陷"), CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "用户故事", Icon: ptr("BookOpen"), Color: ptr("#22c55e"), Description: ptr("面向用户的功能或需求"), CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "史诗", Icon: ptr("Layers"), Color: ptr("#a855f7"), Description: ptr("可拆分为更小任务的大型工作"), IsSystem: true, CreatedAt: now, UpdatedAt: now},
 	}
 	for _, tt := range defaults {
 		if err := s.taskRepo.CreateTaskType(ctx, tt); err != nil {

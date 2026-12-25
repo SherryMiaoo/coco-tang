@@ -836,7 +836,7 @@ function OverviewTab({
 									value={committerName}
 									onChange={(e) => setCommitterName(e.target.value)}
 									disabled={!canWrite}
-									placeholder="paca-agent"
+									placeholder="cowoker-agent"
 								/>
 							</div>
 							<div className="space-y-1.5">
@@ -846,7 +846,7 @@ function OverviewTab({
 									value={committerEmail}
 									onChange={(e) => setCommitterEmail(e.target.value)}
 									disabled={!canWrite}
-									placeholder="paca-agent@users.noreply.github.com"
+									placeholder="cowoker-agent@users.noreply.github.com"
 								/>
 							</div>
 						</div>
@@ -1548,7 +1548,7 @@ function AddSkillDialog({
 								{t("agents.detail.skills.addDialog.skillContentLabel")}
 							</Label>
 							<Textarea
-								placeholder="# Code Reviewer&#10;&#10;You review pull requests for security, performance…"
+								placeholder="# 代码评审员&#10;&#10;评审拉取请求的安全性、性能…"
 								value={skillContent}
 								onChange={(e) => setSkillContent(e.target.value)}
 								rows={5}

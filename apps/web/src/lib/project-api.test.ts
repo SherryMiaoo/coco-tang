@@ -347,7 +347,7 @@ describe("project-api", () => {
 	// ── Task type role helpers ─────────────────────────────────────────────────
 
 	describe("isEpicType", () => {
-		it("returns true for a system type named Epic", () => {
+		it("returns true for a system type", () => {
 			const epic: TaskType = {
 				...mockTaskType,
 				name: "Epic",
@@ -365,13 +365,13 @@ describe("project-api", () => {
 			expect(isEpicType(nonSystem)).toBe(false);
 		});
 
-		it("returns false for a system type with a different name", () => {
-			const subtask: TaskType = {
+		it("returns true for a system type with a localized name", () => {
+			const epic: TaskType = {
 				...mockTaskType,
-				name: "Subtask",
+				name: "史诗",
 				is_system: true,
 			};
-			expect(isEpicType(subtask)).toBe(false);
+			expect(isEpicType(epic)).toBe(true);
 		});
 
 		it("returns false for null or undefined", () => {

@@ -278,7 +278,7 @@
 			"stepIndicator": "{{step}} / {{total}}",
 			"startFromPreset": "从预设开始",
 			"nameLabel": "名称",
-			"handleLabel": "Handle",
+			"handleLabel": "标识",
 			"handleHint": "自动根据名称生成，用于评论中的 @提及。",
 			"projectRoleLabel": "项目角色",
 			"projectRoleHint": "控制智能体在此项目中可以读取和修改的内容。",
@@ -341,13 +341,13 @@
 			"creating": "正在创建…",
 			"createAgent": "创建智能体",
 			"finish": "完成",
-			"namePlaceholder": "Dev Bot",
+			"namePlaceholder": "开发助手",
 			"systemPromptPlaceholder": "你是一名高级软件工程师…"
 		},
 		"card": {
 			"configure": "配置",
 			"delete": "删除",
-			"restricted": "Restricted",
+			"restricted": "受限",
 			"acpStatusConnected": "在线",
 			"acpStatusDisconnected": "离线",
 			"deleteDialog": {
@@ -370,8 +370,8 @@
 				"createFirstAgent": "创建您的第一个智能体"
 			},
 			"noPermission": {
-				"title": "You don't have permission to view agents",
-				"description": "Ask a project admin to grant you the agents.read permission."
+				"title": "你没有查看智能体的权限",
+				"description": "请联系项目管理员授予你 agents.read 权限。"
 			}
 		},
 		"acpSetup": {
@@ -699,8 +699,8 @@
 			"stop": "停止",
 			"notFound": "未找到对话",
 			"noPermission": {
-				"title": "You don't have permission to view this conversation",
-				"description": "Ask a project admin to grant you the conversations.read permission."
+				"title": "你没有查看此对话的权限",
+				"description": "请联系项目管理员授予你 conversations.read 权限。"
 			},
 			"chatSession": "聊天会话",
 			"taskSession": "任务会话",
@@ -835,22 +835,22 @@
 			"title": "环境",
 			"subtitle": "具名的长期运行沙盒，您的智能体可以在多次对话之间连接使用",
 			"newEnvironment": "新建环境",
-			"restricted": "Restricted",
+			"restricted": "受限",
 			"empty": {
 				"title": "暂无环境",
 				"description": "创建一个静态环境，让文件和后台进程在多次对话之间保持运行，而不是每次都使用一次性沙盒。",
 				"createFirstEnvironment": "创建您的第一个环境"
 			},
 			"noPermission": {
-				"title": "You don't have permission to view environments",
-				"description": "Ask a project admin to grant you the environments.read permission."
+				"title": "你没有查看环境的权限",
+				"description": "请联系项目管理员授予你 environments.read 权限。"
 			}
 		},
 		"createDialog": {
 			"title": "创建环境",
 			"description": "一个具名的长期运行沙盒，您的智能体可以连接使用。",
 			"nameLabel": "名称",
-			"namePlaceholder": "staging",
+			"namePlaceholder": "预发环境",
 			"dockerEnabledLabel": "Docker 访问权限",
 			"dockerEnabledHint": "为该环境提供专属的私有 Docker 守护进程，使智能体可以在其中构建和运行容器。默认关闭——环境创建后无法更改。",
 			"advanced": "高级选项",
@@ -927,8 +927,8 @@
 				"count_other": "已配置 {{count}} 个文件夹",
 				"addFolder": "添加文件夹",
 				"noPermission": {
-					"title": "You don't have access to this environment",
-					"description": "Ask a project admin to grant you access before you can view its folders."
+					"title": "你无权访问此环境",
+					"description": "请联系项目管理员授予你访问权限后再查看文件夹。"
 				},
 				"deleteFailed": "删除文件夹失败，请重试。",
 				"empty": {
@@ -959,8 +959,8 @@
 				"count_other": "{{count}} 个端口转发",
 				"add": "添加端口转发",
 				"noPermission": {
-					"title": "You don't have access to this environment",
-					"description": "Ask a project admin to grant you access before you can view its port forwards."
+					"title": "你无权访问此环境",
+					"description": "请联系项目管理员授予你访问权限后再查看端口转发。"
 				},
 				"deleteFailed": "删除端口转发失败，请重试。",
 				"containerPort": "容器端口 {{port}}",
@@ -1043,7 +1043,7 @@
 				"connect": "连接",
 				"notRunning": "请先启动环境再连接。",
 				"readOnly": "您没有权限在此环境中打开终端。",
-				"restricted": "This environment is restricted — ask a project admin to grant you access before you can open a terminal.",
+				"restricted": "此环境受限，请联系项目管理员授予访问权限后再打开终端。",
 				"hint": "将在新的全屏标签页中打开。",
 				"pageTitle": "{{name}} — 终端",
 				"pageTitleLoading": "终端",
@@ -1055,7 +1055,7 @@
 				"step2Title": "从终端连接",
 				"step2Description": "在终端中运行以下命令：",
 				"notRunning": "请先启动环境再连接。",
-				"restricted": "This environment is restricted — ask a project admin to grant you access before you can connect via SSH."
+				"restricted": "此环境受限，请联系项目管理员授予访问权限后再通过 SSH 连接。"
 			}
 		}
 	},
@@ -1066,8 +1066,8 @@
 				"description": "该文档可能已被删除，或链接无效。"
 			},
 			"noPermission": {
-				"title": "You don't have permission to view this document",
-				"description": "Ask a project admin to grant you the docs.read permission."
+				"title": "你没有查看此文档的权限",
+				"description": "请联系项目管理员授予你 docs.read 权限。"
 			},
 			"unsaved": "未保存",
 			"saving": "正在保存…",
@@ -1156,16 +1156,16 @@
 				"description": "为此项目的成员和智能体授予任意角色，或撤销角色"
 			},
 			"settingsTaskTypesWrite": {
-				"label": "Manage Task Types",
-				"description": "Create, edit, delete, and set the default task type"
+				"label": "管理任务类型",
+				"description": "创建、编辑、删除任务类型并设置默认任务类型"
 			},
 			"settingsTaskStatusesWrite": {
-				"label": "Manage Task Statuses",
-				"description": "Create, edit, delete, reorder, and set the default task status"
+				"label": "管理任务状态",
+				"description": "创建、编辑、删除、排序任务状态并设置默认任务状态"
 			},
 			"settingsCustomFieldsWrite": {
-				"label": "Manage Custom Fields",
-				"description": "Create, edit, and delete custom field definitions"
+				"label": "管理自定义字段",
+				"description": "创建、编辑和删除自定义字段定义"
 			},
 			"tasksRead": {
 				"label": "查看任务",
@@ -1184,12 +1184,12 @@
 				"description": "创建、更新和结束冲刺"
 			},
 			"viewsRead": {
-				"label": "View Boards",
-				"description": "Browse saved board and list views"
+				"label": "查看看板",
+				"description": "浏览已保存的看板和列表视图"
 			},
 			"viewsWrite": {
-				"label": "Manage Boards",
-				"description": "Create, edit, delete, and reorder board and list views"
+				"label": "管理看板",
+				"description": "创建、编辑、删除和排序看板及列表视图"
 			},
 			"docsRead": {
 				"label": "查看文档",
@@ -1228,16 +1228,16 @@
 				"description": "在运行中的环境内打开交互式终端会话"
 			},
 			"annotationsRead": {
-				"label": "View Annotations",
-				"description": "View page comments pinned via the browser extension"
+				"label": "查看页面标注",
+				"description": "查看通过浏览器扩展添加的页面评论"
 			},
 			"annotationsWrite": {
-				"label": "Manage Annotations",
-				"description": "Create, edit, and delete page annotations"
+				"label": "管理页面标注",
+				"description": "创建、编辑和删除页面标注"
 			},
 			"annotationsResolve": {
-				"label": "Resolve Annotations",
-				"description": "Mark a page annotation resolved or reopen it, without authoring or deleting one"
+				"label": "解决页面标注",
+				"description": "将页面标注标记为已解决或重新打开，但不能创建或删除标注"
 			},
 			"workflowsRead": {
 				"label": "查看自动化",
@@ -1279,15 +1279,15 @@
 		"permissionGroups": {
 			"project": "项目",
 			"members": "成员",
-			"settings": "Settings",
+			"settings": "设置",
 			"tasks": "任务",
 			"sprints": "冲刺",
-			"views": "Views",
+			"views": "视图",
 			"documents": "文档",
 			"aiAgents": "AI 智能体",
 			"conversations": "对话",
 			"environments": "环境",
-			"annotations": "Annotations",
+			"annotations": "标注",
 			"workflows": "自动化",
 			"plugins": "插件",
 			"git": "Git"
@@ -1346,8 +1346,8 @@
 			},
 			"systemRolesNote": "来自工作区的共享角色只能在工作区的角色设置中修改。",
 			"noPermission": {
-				"title": "You don't have permission to view roles",
-				"description": "Ask a project admin to grant you the project.roles.read permission."
+				"title": "你没有查看角色的权限",
+				"description": "请联系项目管理员授予你 project.roles.read 权限。"
 			},
 			"noDescription": "无描述"
 		},
@@ -1373,8 +1373,8 @@
 			"deleteStatus": "删除状态",
 			"deleteDefaultDisabled": "无法删除默认状态。请先将其他状态设为默认。",
 			"noPermission": {
-				"title": "You don't have permission to view task statuses",
-				"description": "Ask a project admin to grant you the project.settings.task_statuses.read permission."
+				"title": "你没有查看任务状态的权限",
+				"description": "请联系项目管理员授予你 project.settings.task_statuses.read 权限。"
 			}
 		},
 		"taskTypes": {
@@ -1398,8 +1398,8 @@
 			"deleteType": "删除类型",
 			"deleteDefaultDisabled": "无法删除默认类型。请先将其他类型设为默认。",
 			"noPermission": {
-				"title": "You don't have permission to view task types",
-				"description": "Ask a project admin to grant you the project.settings.task_types.read permission."
+				"title": "你没有查看任务类型的权限",
+				"description": "请联系项目管理员授予你 project.settings.task_types.read 权限。"
 			}
 		},
 		"customFields": {
@@ -1477,8 +1477,8 @@
 				"deleteField": "删除字段"
 			},
 			"noPermission": {
-				"title": "You don't have permission to view custom fields",
-				"description": "Ask a project admin to grant you the project.settings.custom_fields.read permission."
+				"title": "你没有查看自定义字段的权限",
+				"description": "请联系项目管理员授予你 project.settings.custom_fields.read 权限。"
 			},
 			"rowsLabel": "可见行数",
 			"rowsHint": "编辑时显示的行数（{{min}}–{{max}}）。"
@@ -1693,8 +1693,8 @@
 			"remove": "移除"
 		},
 		"noPermission": {
-			"title": "You don't have permission to view members",
-			"description": "Ask a project admin to grant you the project.members.read permission."
+			"title": "你没有查看成员的权限",
+			"description": "请联系项目管理员授予你 project.members.read 权限。"
 		},
 		"descriptionChip": {
 			"edit": "编辑描述",
@@ -1779,8 +1779,8 @@
 			"projectFallback": "项目"
 		},
 		"noPermission": {
-			"title": "You don't have permission to view this task",
-			"description": "Ask a project admin to grant you the tasks.read permission."
+			"title": "你没有查看此任务的权限",
+			"description": "请联系项目管理员授予你 tasks.read 权限。"
 		},
 		"header": {
 			"created": "创建于 {{date}}",
@@ -2091,8 +2091,8 @@
 			"backToEnvironment": "返回环境"
 		},
 		"noPermission": {
-			"title": "You don't have access to this environment",
-			"description": "Ask a project admin to grant you access before you can view this port forward."
+			"title": "你无权访问此环境",
+			"description": "请联系项目管理员授予你访问权限后再查看此端口转发。"
 		},
 		"tabs": {
 			"overview": "概览",
@@ -2140,8 +2140,8 @@
 			"backToPortForward": "返回端口转发"
 		},
 		"noPermission": {
-			"title": "You don't have permission to view this comment",
-			"description": "Ask a project admin to grant you the annotations.read permission."
+			"title": "你没有查看此评论的权限",
+			"description": "请联系项目管理员授予你 annotations.read 权限。"
 		},
 		"header": {
 			"createdAt": "评论于 {{date}}"
@@ -2243,7 +2243,7 @@
 				"dueDate": "截止日期",
 				"epic": "需求主题",
 				"created": "创建时间",
-				"waiting": "Waiting",
+				"waiting": "等待中",
 				"tags": "标签"
 			},
 			"unassigned": "未分配",
@@ -2319,8 +2319,8 @@
 		},
 		"list": {
 			"noPermission": {
-				"title": "You don't have permission to view conversations",
-				"description": "Ask a project admin to grant you the conversations.read permission."
+				"title": "你没有查看对话的权限",
+				"description": "请联系项目管理员授予你 conversations.read 权限。"
 			},
 			"empty": {
 				"title": "暂无对话",
@@ -2702,8 +2702,8 @@
 			"noDescription": "暂无描述",
 			"updated": "更新于 {{time}}",
 			"noPermission": {
-				"title": "You don't have permission to view automations",
-				"description": "Ask a project admin to grant you the workflows.read permission."
+				"title": "你没有查看自动化的权限",
+				"description": "请联系项目管理员授予你 workflows.read 权限。"
 			}
 		},
 		"status": {

@@ -91,18 +91,16 @@ export interface AgentProviderInfo {
 	cliProvider?: string | null;
 }
 
-/** The Paca mark, the last-resort avatar for service accounts. */
-export const PACA_AVATAR_LIGHT = "/paca-logo.svg";
-export const PACA_AVATAR_DARK = "/paca-logo-dark.svg";
+/** The built-in mark, the last-resort avatar for service accounts. */
+export const DEFAULT_LOGO = "/default-logo.png";
 
 /** The last-resort avatar for agents whose provider has no logo. */
 export const AGENT_FALLBACK_AVATAR = "/provider-logos/deepseek.svg";
 
 /**
  * Resolves the image to show for an avatar, or undefined when the chain ends
- * in initials (humans only) or in the Paca mark (service accounts; see
- * EntityAvatar, which draws the mark itself so it can follow the light/dark
- * theme).
+ * in initials (humans only) or in the built-in mark (service accounts; see
+ * EntityAvatar, which draws the mark itself).
  */
 export function resolveAvatarSrc(
 	type: AvatarSubject,

@@ -20,7 +20,7 @@ export const STYLES = /* css */ `
 	inset: 0;
 	pointer-events: none;
 	z-index: 2147483647;
-	font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-family: "Microsoft YaHei", "微软雅黑", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	font-size: 14px;
 
 	--background: #ffffff;
@@ -126,12 +126,7 @@ export const STYLES = /* css */ `
 	display: flex; align-items: center; gap: 6px;
 	font-weight: 600; font-size: 14px; padding: 0 8px 0 6px;
 }
-.toolbar .brand svg { flex-shrink: 0; }
-.toolbar .brand .logo-dark { display: none; }
-@media (prefers-color-scheme: dark) {
-	.toolbar .brand .logo-light { display: none; }
-	.toolbar .brand .logo-dark { display: inline-flex; }
-}
+.toolbar .brand .logo { width: 20px; height: 20px; flex-shrink: 0; }
 .toolbar .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--border); }
 .toolbar .count {
 	min-width: 16px; height: 16px; padding: 0 4px;

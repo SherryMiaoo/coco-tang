@@ -3,21 +3,21 @@
     {
       "name": "SUPER_ADMIN",
       "kind": "platform",
-      "description": "Full access to everything in the workspace.",
+      "description": "拥有工作区内所有内容的完整访问权限。",
       "policy": "policies/super_admin.json",
       "system": true
     },
     {
       "name": "ADMIN",
       "kind": "platform",
-      "description": "Full access to the workspace and every project, except managing users, workspace roles, service accounts, SSO and security settings, which it can only view or not at all.",
+      "description": "拥有工作区及所有项目的完整访问权限，但不能管理用户、工作区角色、服务账号、SSO 和安全设置（仅可查看或不可见）。",
       "policy": "policies/admin.json",
       "system": true
     },
     {
       "name": "USER",
       "kind": "platform",
-      "description": "The role every new account starts with.",
+      "description": "每个新账号默认拥有的角色。",
       "policy": "policies/user.json",
       "system": true,
       "default": true
@@ -25,26 +25,26 @@
     {
       "name": "Admin",
       "kind": "project",
-      "description": "Full access inside the project.",
+      "description": "拥有项目内的完整访问权限。",
       "policy": "policies/project_admin.json",
       "system": true
     },
     {
       "name": "Editor",
       "kind": "project",
-      "description": "Create and edit project content.",
+      "description": "创建和编辑项目内容。",
       "policy": "policies/project_editor.json"
     },
     {
       "name": "Analyst",
       "kind": "project",
-      "description": "Create and refine draft tasks in Refinement; read code.",
+      "description": "在需求草稿中创建和细化草稿任务；读取代码。",
       "policy": "policies/project_analyst.json"
     },
     {
       "name": "Viewer",
       "kind": "project",
-      "description": "Read-only access to the project.",
+      "description": "对项目只有只读权限。",
       "policy": "policies/project_viewer.json"
     }
   ]

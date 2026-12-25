@@ -104,7 +104,7 @@ func TestE2ETaskFilters_EpicIgnoresParentsFromOtherProjects(t *testing.T) {
 
 	epicTypeOf := func(project string) string {
 		for _, tt := range listTaskTypesViaAPI(t, env, client, token, project) {
-			if tt["name"] == "Epic" && tt["is_system"] == true {
+			if tt["is_system"] == true {
 				return idOf(tt)
 			}
 		}

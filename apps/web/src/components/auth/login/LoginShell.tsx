@@ -11,7 +11,7 @@ export function LoginShell({ children }: { children: ReactNode }) {
 				<div className="flex items-center gap-3 text-2xl font-bold tracking-tight">
 					<img
 						src={
-							branding?.logo_thumb_url ?? branding?.logo_url ?? "/tang-logo.png"
+							branding?.logo_thumb_url ?? branding?.logo_url ?? "/default-logo.png"
 						}
 						alt=""
 						className="size-9 object-contain"

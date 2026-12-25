@@ -11,7 +11,7 @@ import {
 	SEND_ICON_SVG,
 	SQUARE_CHECK_BIG_ICON_SVG,
 } from "./icons";
-import { PACA_LOGO_DARK_SVG, PACA_LOGO_LIGHT_SVG } from "./logo";
+import { DEFAULT_LOGO_HTML } from "./logo";
 import { resolveElement } from "./selector";
 import { STYLES } from "./styles";
 
@@ -115,9 +115,9 @@ export class PacaOverlay {
 
 		const brand = document.createElement("span");
 		brand.className = "brand";
-		brand.innerHTML = `<span class="logo-light">${PACA_LOGO_LIGHT_SVG}</span><span class="logo-dark">${PACA_LOGO_DARK_SVG}</span><span>Paca</span>`;
+		brand.innerHTML = `${DEFAULT_LOGO_HTML}<span>Cowoker</span>`;
 
-		const commentBtn = button("Comment", "btn-ghost", () =>
+		const commentBtn = button("评论", "btn-ghost", () =>
 			this.setCommentMode(!this.commentMode),
 		);
 
@@ -128,17 +128,17 @@ export class PacaOverlay {
 		const sep = div("sep");
 
 		let commentsVisible = true;
-		const visibilityBtn = button("Hide comments", "btn-ghost", () => {
+		const visibilityBtn = button("隐藏评论", "btn-ghost", () => {
 			commentsVisible = !commentsVisible;
 			visibilityBtn.textContent = commentsVisible
-				? "Hide comments"
-				: "Show comments";
+				? "隐藏评论"
+				: "显示评论";
 			visibilityBtn.classList.toggle("toggled", !commentsVisible);
 			this.pinsLayer.style.display = commentsVisible ? "" : "none";
 			if (!commentsVisible) this.closePanel();
 		});
 
-		const resolvedBtn = button("Show resolved", "btn-ghost", () => {
+		const resolvedBtn = button("显示已解决", "btn-ghost", () => {
 			this.showResolved = !this.showResolved;
 			resolvedBtn.classList.toggle("toggled", this.showResolved);
 			this.renderPins();
@@ -409,7 +409,7 @@ export class PacaOverlay {
 		titleEl.textContent = title;
 		const closeBtn = document.createElement("button");
 		closeBtn.className = "panel-close";
-		closeBtn.setAttribute("aria-label", "Close");
+		closeBtn.setAttribute("aria-label", "关闭");
 		closeBtn.innerHTML = CLOSE_ICON_SVG;
 		closeBtn.addEventListener("click", () => this.closePanel());
 		header.append(titleEl, closeBtn);
@@ -420,7 +420,7 @@ export class PacaOverlay {
 		const wrap = div("panel-close-wrap");
 		const closeBtn = document.createElement("button");
 		closeBtn.className = "panel-close";
-		closeBtn.setAttribute("aria-label", "Close");
+		closeBtn.setAttribute("aria-label", "关闭");
 		closeBtn.innerHTML = CLOSE_ICON_SVG;
 		closeBtn.addEventListener("click", () => this.closePanel());
 		wrap.appendChild(closeBtn);
@@ -469,17 +469,17 @@ export class PacaOverlay {
 		onSubmit: (result: ComposerResult) => void,
 	): void {
 		const panel = div("panel");
-		panel.appendChild(this.buildPanelHeader("New comment"));
+		panel.appendChild(this.buildPanelHeader("新建评论"));
 		const body = div("panel-body");
 
 		const replyRow = div("reply-row");
 		const textarea = document.createElement("textarea");
-		textarea.placeholder = "Leave a comment…";
+		textarea.placeholder = "写下评论…";
 		textarea.rows = 1;
 		const sendBtn = document.createElement("button");
 		sendBtn.className = "send-btn";
 		sendBtn.innerHTML = SEND_ICON_SVG;
-		sendBtn.setAttribute("aria-label", "Post comment");
+		sendBtn.setAttribute("aria-label", "发表评论");
 		const submit = () => {
 			const value = textarea.value.trim();
 			if (!value) return;
@@ -520,7 +520,7 @@ export class PacaOverlay {
 		header.appendChild(
 			iconButton(
 				resolved ? ROTATE_CCW_ICON_SVG : CHECK_CIRCLE_ICON_SVG,
-				resolved ? "Reopen" : "Resolve",
+				resolved ? "重新打开" : "解决",
 				"btn-secondary",
 				() =>
 					resolved
@@ -530,7 +530,7 @@ export class PacaOverlay {
 		);
 		const copyBtn = iconButton(
 			COPY_ICON_SVG,
-			"Copy link",
+			"复制链接",
 			"btn-secondary",
 			() => {
 				void handlers.onCopyLink(annotation).then((ok) => {
@@ -540,10 +540,10 @@ export class PacaOverlay {
 					// instead of a label swap. Only claims success once the copy
 					// actually landed -- see clipboard.ts for why it can fail.
 					copyBtn.innerHTML = ok ? CHECK_ICON_SVG : COPY_ICON_SVG;
-					copyBtn.title = ok ? "Copied!" : "Copy failed";
+					copyBtn.title = ok ? "已复制！" : "复制失败";
 					setTimeout(() => {
 						copyBtn.innerHTML = COPY_ICON_SVG;
-						copyBtn.title = "Copy link";
+						copyBtn.title = "复制链接";
 					}, 2000);
 				});
 			},
@@ -552,7 +552,7 @@ export class PacaOverlay {
 		header.appendChild(
 			iconButton(
 				EXTERNAL_LINK_ICON_SVG,
-				"Open comment page",
+				"打开评论页面",
 				"btn-secondary",
 				() => handlers.onOpen(annotation),
 			),
@@ -561,7 +561,7 @@ export class PacaOverlay {
 			? [
 					{
 						icon: SQUARE_CHECK_BIG_ICON_SVG,
-						label: "Task created",
+						label: "已创建任务",
 						onClick: () => {},
 						disabled: true,
 					},
@@ -569,16 +569,16 @@ export class PacaOverlay {
 			: [
 					{
 						icon: SQUARE_CHECK_BIG_ICON_SVG,
-						label: "Create task",
+						label: "创建任务",
 						onClick: () => handlers.onCreateTask(annotation),
 					},
 				];
 		createItems.push({
 			icon: MESSAGE_SQUARE_ICON_SVG,
-			label: "Create conversation",
+			label: "创建对话",
 			onClick: () => handlers.onCreateConversation(annotation),
 		});
-		header.appendChild(buildDropdown(PLUS_ICON_SVG, "Create", createItems));
+		header.appendChild(buildDropdown(PLUS_ICON_SVG, "创建", createItems));
 		thread.appendChild(header);
 
 		// Its own scroll area, separate from the header above and the reply
@@ -592,12 +592,12 @@ export class PacaOverlay {
 
 		const replyRow = div("reply-row");
 		const replyInput = document.createElement("textarea");
-		replyInput.placeholder = "Reply…";
+		replyInput.placeholder = "回复…";
 		replyInput.rows = 1;
 		const sendBtn = document.createElement("button");
 		sendBtn.className = "send-btn";
 		sendBtn.innerHTML = SEND_ICON_SVG;
-		sendBtn.setAttribute("aria-label", "Send reply");
+		sendBtn.setAttribute("aria-label", "发送回复");
 		const sendReply = () => {
 			const value = replyInput.value.trim();
 			if (!value) return;
@@ -698,7 +698,7 @@ export class PacaOverlay {
 
 		const closeBtn = document.createElement("button");
 		closeBtn.className = "toast-close";
-		closeBtn.setAttribute("aria-label", "Dismiss");
+		closeBtn.setAttribute("aria-label", "关闭");
 		closeBtn.innerHTML = CLOSE_ICON_SVG;
 		closeBtn.addEventListener("click", () => toast.remove());
 		toast.appendChild(closeBtn);
@@ -857,7 +857,7 @@ function renderCommentItem(item: AuthoredContent): HTMLElement {
 	const meta = document.createElement("span");
 	meta.className = "comment-meta";
 	meta.textContent = formatRelativeTime(item.created_at);
-	meta.title = new Date(item.created_at).toLocaleString();
+	meta.title = new Date(item.created_at).toLocaleString("zh-CN");
 	header.appendChild(meta);
 
 	const bodyEl = div("comment-body");
@@ -929,12 +929,12 @@ function renderAvatar(item: AuthoredContent): HTMLElement {
 function formatRelativeTime(iso: string): string {
 	const date = new Date(iso);
 	const diffSec = Math.round((Date.now() - date.getTime()) / 1000);
-	if (diffSec < 60) return "now";
+	if (diffSec < 60) return "刚刚";
 	const diffMin = Math.round(diffSec / 60);
-	if (diffMin < 60) return `${diffMin}m`;
+	if (diffMin < 60) return `${diffMin} 分钟`;
 	const diffHour = Math.round(diffMin / 60);
-	if (diffHour < 24) return `${diffHour}h`;
+	if (diffHour < 24) return `${diffHour} 小时`;
 	const diffDay = Math.round(diffHour / 24);
-	if (diffDay < 7) return `${diffDay}d`;
-	return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+	if (diffDay < 7) return `${diffDay} 天`;
+	return date.toLocaleDateString("zh-CN", { month: "short", day: "numeric" });
 }

@@ -335,7 +335,7 @@ export function DocumentPane({
 					void downloadDocMarkdown(
 						projectId,
 						docId,
-						`${doc?.title || "Untitled"}.md`,
+						`${doc?.title || "未命名"}.md`,
 					).catch((error) => notifyError(error))
 				}
 			>

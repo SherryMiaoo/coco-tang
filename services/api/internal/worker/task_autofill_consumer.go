@@ -848,7 +848,9 @@ func nearestBucketIndex(score float64, count int) int {
 // isEpicTaskType (Service.isEpicTaskType), which isn't exported.
 func findEpicTaskType(types []*taskdom.TaskType) *taskdom.TaskType {
 	for _, tt := range types {
-		if tt.IsSystem && tt.Name == "Epic" {
+		// The system-managed type is the Epic type; its display name is
+		// localized, so identify it by the system flag alone.
+		if tt.IsSystem {
 			return tt
 		}
 	}

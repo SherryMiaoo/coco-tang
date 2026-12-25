@@ -191,7 +191,7 @@ test.describe("Role badges on the users list", () => {
 		await expect(user).toHaveAccessibleDescription(/Built-in/);
 		await expect(user).toHaveAccessibleDescription(/Default/);
 		await expect(user).toHaveAccessibleDescription(
-			/The role every new account starts with\./,
+			/每个新账号默认拥有的角色。/,
 		);
 	});
 

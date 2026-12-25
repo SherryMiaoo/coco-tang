@@ -178,10 +178,10 @@ export function MentionSuggestionMenus({
 		groupContiguously([
 			...getDefaultReactSlashMenuItems(editor),
 			{
-				title: "Mermaid Diagram",
-				subtext: "Insert a Mermaid diagram",
+				title: "Mermaid 图表",
+				subtext: "插入 Mermaid 图表",
 				aliases: ["mermaid", "diagram", "flowchart", "graph", "sequence"],
-				group: "Advanced",
+				group: "高级",
 				icon: <Workflow size={18} />,
 				onItemClick: () => {
 					insertOrUpdateBlockForSlashMenu(editor, { type: "mermaid" });

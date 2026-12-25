@@ -33,14 +33,17 @@ export const LOCALE_LABELS: Record<SupportedLanguage, string> = {
 
 export const LOCALE_STORAGE_KEY = "locale";
 
-// "en" ships eagerly — it's the fallbackLng, so it must always be available
-// synchronously. Every other language is fetched on demand via loadLanguage()
-// below. Eagerly globbing all nine locales here used to bundle ~1.2MB of
-// translation JSON into main.tsx's entry chunk on every page load, regardless
-// of which single language a given session actually uses.
-const enModules = import.meta.glob("./locales/en/*.json", {
-	eager: true,
-}) as Record<string, { default: Record<string, unknown> }>;
+// zh-CN is the fallbackLng, so it must always be available synchronously;
+// en ships eagerly as well (it is both the second most common default and
+// what the unit tests run under). Every other language is fetched on demand
+// via loadLanguage() below. Eagerly globbing all ten locales here would
+// bundle ~1.2MB of translation JSON into main.tsx's entry chunk on every
+// page load, regardless of which single language a given session actually
+// uses.
+const eagerModules = import.meta.glob(
+	["./locales/en/*.json", "./locales/zh-CN/*.json"],
+	{ eager: true },
+) as Record<string, { default: Record<string, unknown> }>;
 
 const otherLocaleLoaders = import.meta.glob("./locales/*/*.json") as Record<
 	string,
@@ -51,9 +54,17 @@ function namespaceFromPath(path: string): string {
 	return path.match(/\/([^/]+)\.json$/)?.[1] ?? "";
 }
 
-const enResources: Record<string, Record<string, unknown>> = {};
-for (const [path, mod] of Object.entries(enModules)) {
-	enResources[namespaceFromPath(path)] = mod.default;
+function languageFromPath(path: string): string {
+	return path.match(/\/locales\/([^/]+)\//)?.[1] ?? "";
+}
+
+const eagerResources: Record<string, Record<string, Record<string, unknown>>> =
+	{ en: {}, "zh-CN": {} };
+for (const [path, mod] of Object.entries(eagerModules)) {
+	const lang = languageFromPath(path);
+	if (!lang) continue;
+	eagerResources[lang] ??= {};
+	eagerResources[lang][namespaceFromPath(path)] = mod.default;
 }
 
 export function resolveLocale(language: string): SupportedLanguage {
@@ -62,15 +73,15 @@ export function resolveLocale(language: string): SupportedLanguage {
 
 	const base = language.split("-")[0];
 	const baseMatch = SUPPORTED_LANGUAGES.find((code) => code === base);
-	return baseMatch ?? "en";
+	return baseMatch ?? "zh-CN";
 }
 
-const loadedLanguages = new Set<SupportedLanguage>(["en"]);
+const loadedLanguages = new Set<SupportedLanguage>(["en", "zh-CN"]);
 
 /**
  * Fetches and registers a language's namespace bundles, once per language.
- * "en" is already loaded eagerly (see enResources above), so this is a no-op
- * for it.
+ * "en" and "zh-CN" are already loaded eagerly (see eagerResources above), so
+ * this is a no-op for them.
  */
 export async function loadLanguage(lang: SupportedLanguage): Promise<void> {
 	if (loadedLanguages.has(lang)) return;
@@ -91,10 +102,11 @@ export async function loadLanguage(lang: SupportedLanguage): Promise<void> {
 }
 
 function detectInitialLanguage(): SupportedLanguage {
-	if (typeof window === "undefined") return "en";
+	if (typeof window === "undefined") return "zh-CN";
 	const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
 	if (stored) return resolveLocale(stored);
-	return resolveLocale(window.navigator.language);
+	// Follow a supported browser language; unsupported ones fall back to zh-CN.
+	return resolveLocale(window.navigator.language || "zh-CN");
 }
 
 const initialLanguage = detectInitialLanguage();
@@ -103,9 +115,9 @@ i18next
 	.use(LanguageDetector)
 	.use(initReactI18next)
 	.init({
-		resources: { en: enResources },
+		resources: eagerResources,
 		lng: initialLanguage,
-		fallbackLng: "en",
+		fallbackLng: "zh-CN",
 		supportedLngs: SUPPORTED_LANGUAGES,
 		defaultNS: "common",
 		interpolation: {
@@ -118,12 +130,14 @@ i18next
 		},
 	});
 
-// Resolves once the *initial* language's resources are ready. "en" resolves
-// immediately since it's bundled eagerly; any other language waits on one
-// dynamic import. main.tsx awaits this before its first render so components
-// never flash untranslated/raw keys.
+// Resolves once the *initial* language's resources are ready. "en" and
+// "zh-CN" resolve immediately since they are bundled eagerly; any other
+// language waits on one dynamic import. main.tsx awaits this before its first
+// render so components never flash untranslated/raw keys.
 export const i18nReady: Promise<void> =
-	initialLanguage === "en" ? Promise.resolve() : loadLanguage(initialLanguage);
+	initialLanguage === "en" || initialLanguage === "zh-CN"
+		? Promise.resolve()
+		: loadLanguage(initialLanguage);
 
 if (typeof window !== "undefined") {
 	onStorageKeyChange(LOCALE_STORAGE_KEY, (event) => {

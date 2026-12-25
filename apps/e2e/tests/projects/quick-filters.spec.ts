@@ -78,7 +78,7 @@ async function epicTypeId(
 		id: string;
 		name: string;
 	}[];
-	const epic = types.find((type) => type.name === "Epic");
+	const epic = types.find((type) => type.name === "史诗");
 	expect(epic).toBeTruthy();
 	return (epic as { id: string }).id;
 }

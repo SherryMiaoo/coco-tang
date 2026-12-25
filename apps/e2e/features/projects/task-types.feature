@@ -3,13 +3,13 @@ Feature: Task types management
   Project members with the appropriate permissions can configure the set of
   task types used to categorise work in a project.  Types are managed from
   Settings > Task Types on the project settings page.  Each type has a
-  required name, an optional icon chosen from a preset library (Bug,
-  Feature, Story, Epic, Task, Idea, Security, Chore, Branch, Critical,
-  Important, Goal, Warning, Doc, Feedback, Package, Build, Test,
-  Improvement, Refactor, Generic, Ticket, Checklist), an optional colour,
+  required name, an optional icon chosen from a preset library (缺陷,
+  功能, 用户故事, 史诗, 任务, 想法, 安全, 杂务, 分支, 紧急,
+  重要, 目标, 警告, 文档, 反馈, 发布包, 构建, 测试,
+  改进, 重构, 通用, 工单, 清单), an optional colour,
   and an optional description.  A default set of user-manageable types
-  (Bug, Story, Task) is created with every new project.  Two system types
-  (Epic, Subtask) are also seeded at project creation; these are read-only
+  (缺陷, 用户故事, 任务) is created with every new project.  Two system types
+  (史诗, Subtask) are also seeded at project creation; these are read-only
   and cannot be created, edited, or deleted by users.
 
   @authenticated
@@ -27,14 +27,14 @@ Feature: Task types management
 
     Scenario: Default user-manageable task types are pre-populated for a new project
       When the user clicks "Task Types" in the settings sidebar
-      Then the task types table should contain a type named "Bug"
-      And the task types table should contain a type named "Story"
-      And the task types table should contain a type named "Task"
+      Then the task types table should contain a type named "缺陷"
+      And the task types table should contain a type named "用户故事"
+      And the task types table should contain a type named "任务"
 
     Scenario: System task types Epic and Subtask are shown in a separate read-only section
       When the user clicks "Task Types" in the settings sidebar
       Then a "System types" read-only section should be visible below the user-manageable types table
-      And the system types section should contain a type named "Epic"
+      And the system types section should contain a type named "史诗"
       And the system types section should contain a type named "Subtask"
       And the system types section should display a note that these types cannot be modified
 
@@ -49,8 +49,8 @@ Feature: Task types management
 
     Scenario: System type rows do not have Edit or Delete action buttons
       When the user clicks "Task Types" in the settings sidebar
-      Then the "Epic" system type row should not have an "Edit type" button
-      And the "Epic" system type row should not have a "Delete type" button
+      Then the "史诗" system type row should not have an "Edit type" button
+      And the "史诗" system type row should not have a "Delete type" button
       And the "Subtask" system type row should not have an "Edit type" button
       And the "Subtask" system type row should not have a "Delete type" button
 
@@ -86,10 +86,10 @@ Feature: Task types management
 
     Scenario: Icon picker lists the available preset icons
       When the user clicks the "New type" button
-      Then the icon picker should offer "Bug", "Feature", "Story", "Epic", "Task", "Idea",
-        "Security", "Chore", "Branch", "Critical", "Important", "Goal", "Warning", "Doc",
-        "Feedback", "Package", "Build", "Test", "Improvement", "Refactor", "Generic",
-        "Ticket", and "Checklist" icons
+      Then the icon picker should offer "缺陷", "功能", "用户故事", "史诗", "任务", "想法",
+        "安全", "杂务", "分支", "紧急", "重要", "目标", "警告", "文档",
+        "反馈", "发布包", "构建", "测试", "改进", "重构", "通用",
+        "工单", and "清单" icons
 
     Scenario: Creating a type with only a name succeeds
       When the user clicks the "New type" button
@@ -110,7 +110,7 @@ Feature: Task types management
     Scenario: Creating a type with a selected icon displays the icon in the table
       When the user clicks the "New type" button
       And the user fills the type name with "E2E Iconic Type"
-      And the user selects the "Epic" icon
+      And the user selects the "史诗" icon
       And the user clicks "Create type"
       Then the dialog should close
       And the task types table should contain a type named "E2E Iconic Type"

@@ -489,7 +489,7 @@ func (h *FileHandler) Roots(w http.ResponseWriter, r *http.Request) {
 	}
 	roots := make([]dto.FileRootResponse, 0, 8)
 	if allowed[0] {
-		roots = append(roots, dto.FileRootResponse{Kind: "general", Name: "General"})
+		roots = append(roots, dto.FileRootResponse{Kind: "general", Name: "通用"})
 	}
 	for i, p := range projects {
 		if allowed[i+1] {

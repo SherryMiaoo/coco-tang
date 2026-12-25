@@ -35,6 +35,7 @@ interface InteractionView {
 interface TaskType {
   id: string;
   name: string;
+  is_system?: boolean;
 }
 
 // ─── API Helpers ──────────────────────────────────────────────────────────────
@@ -165,7 +166,7 @@ test.describe('Opening task detail from board view', () => {
     projectId = await createProject(request, `${TEST_PROJECT_PREFIX}BOARD_${RUN_ID}`);
     statuses = await getTaskStatuses(request, projectId);
     const taskTypes = await getTaskTypes(request, projectId);
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     // Delete the auto-created default views so we control exactly which views exist
     const existingViews = await listBacklogViews(request, projectId);
     // Smart-delete: create new views before deleting old ones to avoid server auto-recreation

@@ -46,7 +46,7 @@ void queryClient.prefetchQuery(brandingQueryOptions);
 // app never mounts with untranslated/raw keys. Resolves immediately for the
 // "en" default since that locale ships eagerly. If the dynamic locale chunk
 // fails to load (stale chunk hash after a deploy, transient network error),
-// fall back to rendering anyway — i18next's fallbackLng ("en") covers any
+// fall back to rendering anyway — i18next's fallbackLng ("zh-CN") covers any
 // missing keys, which beats a permanently blank app.
 i18nReady
 	.catch((error) => {

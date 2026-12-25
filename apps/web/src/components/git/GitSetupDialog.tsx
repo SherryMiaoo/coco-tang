@@ -322,7 +322,7 @@ export function GitSetupDialog({
 											id="git-setup-name"
 											value={name}
 											maxLength={34}
-											placeholder="Paca"
+											placeholder="Cowoker"
 											onChange={(e) => setName(e.target.value)}
 										/>
 										<p className="text-xs text-muted-foreground">

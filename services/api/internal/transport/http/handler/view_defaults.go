@@ -57,7 +57,9 @@ func filterTaskTypeIDs(taskTypes []*taskdom.TaskType, include func(*taskdom.Task
 
 func defaultEpicTaskTypeIDs(taskTypes []*taskdom.TaskType) []string {
 	return filterTaskTypeIDs(taskTypes, func(taskType *taskdom.TaskType) bool {
-		return taskType.IsSystem && taskType.Name == "Epic"
+		// The system-managed type is the Epic type; its display name is
+		// localized, so identify it by the system flag alone.
+		return taskType.IsSystem
 	})
 }
 

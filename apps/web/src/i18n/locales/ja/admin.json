@@ -449,7 +449,9 @@
 				"updateFailed": "保存に失敗しました。もう一度お試しください。"
 			},
 			"feedbackLabel": "フィードバック",
-			"feedbackDescription": "ユーザーメニューに「フィードバックを送信」、エラー画面に「この問題を報告」を表示します。これらは入力済みの GitHub issue を開きます。プライベートまたはセルフホストのインスタンスではオフにしてください。"
+			"feedbackDescription": "ユーザーメニューに「フィードバックを送信」、エラー画面に「この問題を報告」を表示します。これらは入力済みの GitHub issue を開きます。プライベートまたはセルフホストのインスタンスではオフにしてください。",
+			"showDevtoolsLabel": "開発ツールを表示",
+			"showDevtoolsDescription": "開発ビルドでページ下部に TanStack Router と React Query のデバッグバーを表示します。既定ではオフ（非表示）です。"
 		},
 		"sso": {
 			"title": "シングルサインオン (SSO)",

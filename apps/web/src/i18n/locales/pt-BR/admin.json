@@ -449,7 +449,9 @@
 				"updateFailed": "Falha ao salvar. Tente novamente."
 			},
 			"feedbackLabel": "Feedback",
-			"feedbackDescription": "Mostra “Enviar feedback” no menu do usuário e “Relatar este problema” nas telas de erro, que abrem uma issue do GitHub pré-preenchida. Desative em instâncias privadas ou auto-hospedadas."
+			"feedbackDescription": "Mostra “Enviar feedback” no menu do usuário e “Relatar este problema” nas telas de erro, que abrem uma issue do GitHub pré-preenchida. Desative em instâncias privadas ou auto-hospedadas.",
+			"showDevtoolsLabel": "Mostrar ferramentas de desenvolvedor",
+			"showDevtoolsDescription": "Mostra as barras de depuração do TanStack Router e do React Query na parte inferior da página em builds de desenvolvimento. Desativado por padrão."
 		},
 		"sso": {
 			"title": "Login único (SSO)",

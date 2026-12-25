@@ -20,6 +20,8 @@ export interface BrandingResponse {
 	primary_color_dark?: string | null;
 	/** Absent (older API / cold cache) means enabled. */
 	feedback_enabled?: boolean;
+	/** Floating devtools overlays in development builds. Off by default. */
+	show_devtools?: boolean;
 }
 
 // Branding drives CSS variables/favicon/title applied on every page load —
@@ -72,6 +74,8 @@ export async function updateSettings(payload: {
 	primary_color_dark: string | null;
 	/** Omit to leave the setting unchanged. */
 	feedback_enabled?: boolean;
+	/** Omit to leave the setting unchanged. */
+	show_devtools?: boolean;
 }): Promise<BrandingResponse> {
 	const { data } = await apiClient.instance.patch<
 		SuccessEnvelope<BrandingResponse>

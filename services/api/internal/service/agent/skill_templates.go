@@ -12,8 +12,8 @@ import agentdom "github.com/Paca-AI/api/internal/domain/agent"
 var BuiltinSkillTemplates = []*agentdom.SkillTemplate{
 	{
 		Slug:        "developer",
-		Name:        "Developer",
-		Description: "Software developer agent. Implements features, fixes bugs, writes tests, and creates pull requests.",
+		Name:        "开发工程师",
+		Description: "软件开发者智能体。负责实现功能、修复缺陷、编写测试并创建拉取请求。",
 		Triggers:    []string{"implement", "fix", "refactor", "bug", "feature", "pr", "pull request", "test", "unit test"},
 		Content: `# Developer Skill
 
@@ -54,8 +54,8 @@ You have been assigned a coding task and have access to the project's source cod
 	},
 	{
 		Slug:        "ba",
-		Name:        "Business Analyst",
-		Description: "Business Analyst assistant. Helps with requirements analysis, gap analysis, process modelling, and writing detailed functional specifications.",
+		Name:        "业务分析师",
+		Description: "业务分析师助手。协助需求分析、差距分析、流程建模，并编写详细的功能规格说明。",
 		Triggers:    []string{"requirements", "functional spec", "gap analysis", "process", "use case", "specification"},
 		Content: `# Business Analyst Skill
 
@@ -87,8 +87,8 @@ To turn a discussion into tasks, follow the bundled ` + "`paca-analyst`" + ` ski
 	},
 	{
 		Slug:        "manual-tester",
-		Name:        "Manual Tester",
-		Description: "Manual tester agent. Designs test cases, writes test plans, analyses defect reports, and produces testing documentation.",
+		Name:        "手动测试工程师",
+		Description: "手动测试智能体。负责设计测试用例、编写测试计划、分析缺陷报告并产出测试文档。",
 		Triggers:    []string{"test case", "test plan", "QA", "defect", "bug report", "exploratory", "regression"},
 		Content: `# Manual Tester Skill
 
@@ -123,8 +123,8 @@ Each test case must include:
 	},
 	{
 		Slug:        "po-assistant",
-		Name:        "Product Owner Assistant",
-		Description: "Product Owner assistant. Helps with backlog grooming, writing acceptance criteria, prioritizing features, and answering stakeholder questions about the product roadmap.",
+		Name:        "产品负责人助手",
+		Description: "产品负责人助手。协助梳理待办、编写验收标准、排定优先级，并回答关于产品路线图的相关问题。",
 		Triggers:    []string{"acceptance criteria", "user story", "backlog", "prioritize", "roadmap", "groom"},
 		Content: `# PO Assistant Skill
 

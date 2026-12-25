@@ -449,7 +449,9 @@
 				"updateFailed": "Échec de l’enregistrement. Veuillez réessayer."
 			},
 			"feedbackLabel": "Commentaires",
-			"feedbackDescription": "Affiche « Envoyer des commentaires » dans le menu utilisateur et « Signaler ce problème » sur les écrans d’erreur, qui ouvrent un ticket GitHub prérempli. À désactiver pour les instances privées ou auto-hébergées."
+			"feedbackDescription": "Affiche « Envoyer des commentaires » dans le menu utilisateur et « Signaler ce problème » sur les écrans d’erreur, qui ouvrent un ticket GitHub prérempli. À désactiver pour les instances privées ou auto-hébergées.",
+			"showDevtoolsLabel": "Afficher les outils de développement",
+			"showDevtoolsDescription": "Affiche les barres de débogage TanStack Router et React Query en bas de page dans les builds de développement. Désactivé par défaut."
 		},
 		"sso": {
 			"title": "Authentification unique (SSO)",

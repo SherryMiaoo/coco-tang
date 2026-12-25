@@ -355,7 +355,7 @@ export function InteractionLayout({
 	const defaultPageTaskTypeIds = useMemo(() => {
 		const defaultTypes =
 			context === "timeline"
-				? taskTypes.filter((tt) => tt.is_system && tt.name === "Epic")
+				? taskTypes.filter((tt) => tt.is_system)
 				: taskTypes.filter((tt) => !tt.is_system);
 		return defaultTypes.map((tt) => tt.id);
 	}, [taskTypes, context]);

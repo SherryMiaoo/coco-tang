@@ -33,7 +33,7 @@ self.addEventListener("push", (event) => {
 				body: data.body || "",
 				tag,
 				data: { url: data.url || "/" },
-				icon: "/paca-logo.svg",
+				icon: "/default-logo.png",
 			});
 			if (appIsFocused) {
 				await new Promise((resolve) => setTimeout(resolve, FOCUSED_DISPLAY_MS));

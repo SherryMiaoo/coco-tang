@@ -47,6 +47,9 @@ export function BrandingSettings() {
 	const [feedbackEnabled, setFeedbackEnabled] = useState<boolean>(
 		branding?.feedback_enabled !== false,
 	);
+	const [showDevtools, setShowDevtools] = useState<boolean>(
+		branding?.show_devtools === true,
+	);
 	const [generalError, setGeneralError] = useState<string | null>(null);
 
 	const mutation = useMutation({
@@ -57,6 +60,7 @@ export function BrandingSettings() {
 				primary_color_light: colorLight,
 				primary_color_dark: colorDark,
 				feedback_enabled: feedbackEnabled,
+				show_devtools: showDevtools,
 			}),
 		onSuccess: (updated) => {
 			setBrandingQueryData(queryClient, (old) =>
@@ -73,7 +77,8 @@ export function BrandingSettings() {
 		brandName !== (branding?.brand_name ?? null) ||
 		colorLight !== (branding?.primary_color_light ?? null) ||
 		colorDark !== (branding?.primary_color_dark ?? null) ||
-		feedbackEnabled !== (branding?.feedback_enabled !== false);
+		feedbackEnabled !== (branding?.feedback_enabled !== false) ||
+		showDevtools !== (branding?.show_devtools === true);
 
 	// AvatarUpload's onChange delivers {avatar_url, avatar_thumb_url} — the
 	// generic shape the backend's logo/favicon endpoints deliberately mirror
@@ -227,6 +232,22 @@ export function BrandingSettings() {
 						id="feedback-enabled"
 						checked={feedbackEnabled}
 						onCheckedChange={setFeedbackEnabled}
+					/>
+				</div>
+
+				<div className="mt-4 flex items-start justify-between gap-4 border-t border-border/60 pt-4">
+					<div>
+						<Label htmlFor="show-devtools" className="text-sm font-medium">
+							{t("settings.general.showDevtoolsLabel")}
+						</Label>
+						<p className="mt-0.5 text-sm text-muted-foreground">
+							{t("settings.general.showDevtoolsDescription")}
+						</p>
+					</div>
+					<Switch
+						id="show-devtools"
+						checked={showDevtools}
+						onCheckedChange={setShowDevtools}
 					/>
 				</div>
 

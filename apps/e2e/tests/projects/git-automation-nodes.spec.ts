@@ -130,34 +130,34 @@ test.describe("Git nodes in the automation graph", () => {
 			const labels = (list: NodeType[]) => list.map((t) => t.label);
 			expect(labels(types.triggers)).toEqual(
 				expect.arrayContaining([
-					"Git: Pull Request Created",
-					"Git: Pull Request State Changed",
-					"Git: Pull Request Ready for Review",
-					"Git: Pull Request Review Submitted",
-					"Git: Pull Request Commented",
-					"Git: Pull Request CI Completed",
-					"Git: Branch Created",
-					"Git: Issue Created",
+					"Git: 拉取请求已创建",
+					"Git: 拉取请求状态变更",
+					"Git: 拉取请求可评审",
+					"Git: 拉取请求已提交评审",
+					"Git: 拉取请求有新评论",
+					"Git: 拉取请求 CI 完成",
+					"Git: 分支已创建",
+					"Git: 议题已创建",
 				]),
 			);
 			expect(labels(types.conditions)).toEqual(
 				expect.arrayContaining([
-					"Git: Pull Request State",
-					"Git: Pull Request CI Status",
-					"Git: Pull Request Draft",
-					"Git: Pull Request Target Branch",
-					"Git: Task Has Pull Request",
+					"Git: 拉取请求状态",
+					"Git: 拉取请求 CI 状态",
+					"Git: 拉取请求草稿",
+					"Git: 拉取请求目标分支",
+					"Git: 任务关联拉取请求",
 				]),
 			);
 			expect(labels(types.actions)).toEqual(
 				expect.arrayContaining([
-					"Git: Merge Pull Request",
-					"Git: Comment on Pull Request",
-					"Git: Close Pull Request",
-					"Git: Reopen Pull Request",
-					"Git: Mark Pull Request Ready for Review",
-					"Git: Add Labels to Pull Request",
-					"Git: Request Reviewers",
+					"Git: 合并拉取请求",
+					"Git: 评论拉取请求",
+					"Git: 关闭拉取请求",
+					"Git: 重新打开拉取请求",
+					"Git: 标记拉取请求为可评审",
+					"Git: 为拉取请求添加标签",
+					"Git: 请求评审人",
 				]),
 			);
 
@@ -207,12 +207,12 @@ test.describe("Git nodes in the automation graph", () => {
 			await page.getByRole("button", { name: "Add Trigger" }).click();
 			await expect(
 				page.getByRole("menuitem", {
-					name: "Pull Request State Changed",
+					name: "拉取请求状态变更",
 					exact: true,
 				}),
 			).toBeVisible();
 			await expect(
-				page.getByRole("menuitem", { name: "Issue Created", exact: true }),
+				page.getByRole("menuitem", { name: "议题已创建", exact: true }),
 			).toBeVisible();
 		});
 
@@ -230,11 +230,11 @@ test.describe("Git nodes in the automation graph", () => {
 
 			await page.getByRole("button", { name: "Add Trigger" }).click();
 			await page
-				.getByRole("menuitem", { name: "Issue Created", exact: true })
+				.getByRole("menuitem", { name: "议题已创建", exact: true })
 				.click();
 
 			await expect(
-				page.getByTitle("Git: Issue Created", { exact: true }),
+				page.getByTitle("Git: 议题已创建", { exact: true }),
 			).toBeVisible();
 		});
 	});

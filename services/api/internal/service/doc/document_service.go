@@ -258,7 +258,7 @@ func (s *Service) GetDocument(ctx context.Context, id uuid.UUID) (*docdom.Docume
 func (s *Service) CreateDocument(ctx context.Context, in docdom.CreateDocumentInput) (*docdom.Document, error) {
 	title := strings.TrimSpace(in.Title)
 	if title == "" {
-		title = "Untitled"
+		title = "未命名"
 	} else if strings.Contains(title, "/") {
 		return nil, docdom.ErrDocTitleInvalid
 	}

@@ -1919,7 +1919,7 @@ func TestE2EAutomationEngine_ConditionOnTaskType(t *testing.T) {
 	projID := createProjectForTasksViaAPI(t, env, ownerClient, ownerToken)
 
 	taskTypes := listTaskTypesViaAPI(t, env, ownerClient, ownerToken, projID)
-	bugTypeID := taskTypeIDByName(taskTypes, "Bug")
+	bugTypeID := taskTypeIDByName(taskTypes, "缺陷")
 	if bugTypeID == "" {
 		t.Fatal("expected a default 'Bug' task type")
 	}

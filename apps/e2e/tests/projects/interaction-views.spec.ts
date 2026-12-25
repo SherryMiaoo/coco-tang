@@ -34,6 +34,7 @@ interface InteractionView {
 interface TaskType {
   id: string;
   name: string;
+  is_system?: boolean;
 }
 
 // ─── API Helpers ──────────────────────────────────────────────────────────────
@@ -301,7 +302,7 @@ test.describe('Board view layout and task display', () => {
     const inProgressStatus = statuses.find((s) => s.name === 'In Progress') ?? statuses[2];
     if (!todoStatus || !inProgressStatus) { test.skip(); return; }
 
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}TASK_TODO`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}TASK_IP`, status_id: inProgressStatus.id, task_type_id: nonEpicType?.id });
 
@@ -317,7 +318,7 @@ test.describe('Board view layout and task display', () => {
   test('Unassigned tasks show an empty avatar placeholder', async ({ page, request }) => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}UNASSIGNED`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -341,7 +342,7 @@ test.describe('Board view layout and task display', () => {
   test('Clicking a task card opens the task detail panel', async ({ page, request }) => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}DETAIL_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -391,7 +392,7 @@ test.describe('Dragging tasks between board columns changes their status', () =>
     const inProgressStatus = statuses.find((s) => s.name === 'In Progress');
     if (!todoStatus || !inProgressStatus) { test.skip(); return; }
 
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}DRAG_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -465,7 +466,7 @@ test.describe('Table view layout and task display', () => {
   test('Tasks are displayed as rows grouped under their status heading', async ({ page, request }) => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}ROW_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -480,7 +481,7 @@ test.describe('Table view layout and task display', () => {
   test('Each status group heading shows the status name and task count', async ({ page, request }) => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}COUNT_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -495,7 +496,7 @@ test.describe('Table view layout and task display', () => {
   test('Column headers show Type, Priority, Title, Status, Assignee', async ({ page, request }) => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}COLS_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -514,7 +515,7 @@ test.describe('Table view layout and task display', () => {
   test('Status groups can be collapsed and expanded', async ({ page, request }) => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}COLLAPSE_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -542,7 +543,7 @@ test.describe('Table view layout and task display', () => {
   test('Clicking a task row opens the task detail panel', async ({ page, request }) => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}TABLE_DETAIL`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -557,7 +558,7 @@ test.describe('Table view layout and task display', () => {
   test('Done group is collapsed by default', async ({ page, request }) => {
     const doneStatus = statuses.find((s) => s.category === 'done');
     if (!doneStatus) { test.skip(); return; }
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}DONE_TASK`, status_id: doneStatus.id, task_type_id: nonEpicType?.id });
 
     await signIn(page);
@@ -1014,7 +1015,7 @@ test.describe('Filtering and searching tasks within a view', () => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
 
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}ALPHA_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}BETA_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 
@@ -1036,7 +1037,7 @@ test.describe('Filtering and searching tasks within a view', () => {
     const todoStatus = statuses.find((s) => s.category === 'todo');
     if (!todoStatus) { test.skip(); return; }
 
-    const nonEpicType = taskTypes.find((t) => t.name !== 'Epic');
+    const nonEpicType = taskTypes.find((t) => !t.is_system);
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}ALPHA2_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
     await createTask(request, projectId, { title: `${TEST_PROJECT_PREFIX}BETA2_TASK`, status_id: todoStatus.id, task_type_id: nonEpicType?.id });
 

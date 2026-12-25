@@ -14,6 +14,9 @@ type BrandingResponse struct {
 	PrimaryColorDark  *string `json:"primary_color_dark,omitempty"`
 	// FeedbackEnabled gates the in-app feedback entry points.
 	FeedbackEnabled bool `json:"feedback_enabled"`
+	// ShowDevtools allows the floating developer overlays to render in
+	// development builds. Off by default.
+	ShowDevtools bool `json:"show_devtools"`
 }
 
 // UpdateSettingsRequest is the body for PATCH /admin/settings. A nil or
@@ -24,6 +27,8 @@ type UpdateSettingsRequest struct {
 	PrimaryColorDark  *string `json:"primary_color_dark"`
 	// FeedbackEnabled is optional: omitted (null) leaves the setting unchanged.
 	FeedbackEnabled *bool `json:"feedback_enabled"`
+	// ShowDevtools is optional: omitted (null) leaves the setting unchanged.
+	ShowDevtools *bool `json:"show_devtools"`
 }
 
 // AvatarShapedImageResponse is the response body for the logo/favicon

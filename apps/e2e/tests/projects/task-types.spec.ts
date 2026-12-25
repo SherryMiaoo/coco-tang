@@ -107,10 +107,10 @@ test.describe('Task Types Management', () => {
       // When the user clicks "Task Types" in the settings sidebar
       await page.getByRole('button', { name: 'Task Types' }).click();
 
-      // The task types table should contain Bug, Story, Task
-      await expect(page.getByRole('table').getByText('Bug', { exact: true })).toBeVisible();
-      await expect(page.getByRole('table').getByText('Story', { exact: true })).toBeVisible();
-      await expect(page.getByRole('table').getByText('Task', { exact: true })).toBeVisible();
+      // The task types table should contain 缺陷, 用户故事, 任务
+      await expect(page.getByRole('table').getByText('缺陷', { exact: true })).toBeVisible();
+      await expect(page.getByRole('table').getByText('用户故事', { exact: true })).toBeVisible();
+      await expect(page.getByRole('table').getByText('任务', { exact: true })).toBeVisible();
     });
 
     test('Task types table shows the expected columns', async ({ page }) => {
@@ -173,7 +173,7 @@ test.describe('Task Types Management', () => {
       const dialog = page.getByRole('dialog', { name: 'Create task type' });
       await expect(dialog).toBeVisible();
       await expect(dialog.getByRole('textbox', { name: 'Name' })).toBeVisible();
-      await expect(dialog.getByRole('button', { name: 'Bug' })).toBeVisible();
+      await expect(dialog.getByRole('button', { name: '缺陷' })).toBeVisible();
       await expect(dialog.locator('label[title="Custom color"]')).toBeVisible();
       await expect(dialog.getByRole('textbox', { name: 'Description (optional)' })).toBeVisible();
     });
@@ -216,10 +216,10 @@ test.describe('Task Types Management', () => {
       const dialog = page.getByRole('dialog', { name: 'Create task type' });
 
       const icons = [
-        'Bug', 'Feature', 'Story', 'Epic', 'Task', 'Idea',
-        'Security', 'Chore', 'Branch', 'Critical', 'Important', 'Goal',
-        'Warning', 'Doc', 'Feedback', 'Package', 'Build', 'Test',
-        'Improvement', 'Refactor', 'Generic', 'Ticket', 'Checklist',
+        '缺陷', '功能', '用户故事', '史诗', '任务', '想法',
+        '安全', '杂务', '分支', '紧急', '重要', '目标',
+        '警告', '文档', '反馈', '发布包', '构建', '测试',
+        '改进', '重构', '通用', '工单', '清单',
       ];
       for (const icon of icons) {
         await expect(dialog.getByRole('button', { name: icon })).toBeVisible();
@@ -281,8 +281,8 @@ test.describe('Task Types Management', () => {
       // And the user fills the type name with "E2E Iconic Type"
       await dialog.getByRole('textbox', { name: 'Name' }).fill('E2E Iconic Type');
 
-      // And the user selects the "Epic" icon
-      await dialog.getByRole('button', { name: 'Epic' }).click();
+      // And the user selects the "史诗" icon
+      await dialog.getByRole('button', { name: '史诗' }).click();
 
       // And the user clicks "Create type"
       await dialog.getByRole('button', { name: 'Create type' }).click();
